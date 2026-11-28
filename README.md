@@ -17,11 +17,20 @@ Kampüs Sağlık ve İlk Yardım Bilgi Asistanı. Tanı koymaz, ilaç önermez.
 
 ## Problem ve hedef kullanıcı
 
-_(Ürün sahibi dolduracak: kim, bugün nasıl yapıyor, neden zor, uygulama neyi kolaylaştıracak.)_
+Kampüste biri yaralanınca öğrenciler ne yapacağını bilmiyor; panik anında yanlış ama “bilinen” yöntemler uygulanıyor
+ya da kimse müdahale etmeye cesaret edemiyor. Bu uygulama, kampüste en sık karşılaşılan acil durumları kısa ve
+anlaşılır kartlara dönüştürerek bu boşluğu doldurmayı amaçlıyor.
+Her kart birkaç adımda ne yapılması ve ne yapılmaması gerektiğini anlatıyor, ne zaman 112’nin aranması gerektiğini de
+açıkça belirtiyor. Uygulama özellikle ilk yardım eğitimi almamış öğrenciler, kulüp üyeleri ve kampüs personeli için
+tasarlandı; telefondan saniyeler içinde açılıp telaş anında bile kolayca takip edilebiliyor. Amaç profesyonel yardımın
+yerini almak değil, sağlık ekibi gelene kadar geçen kritik dakikalarda doğru ve güvenli adımları attırmak.
 
 ### Kullanıcı görevleri
 
-_(Ürün sahibi dolduracak: kullanıcının uygulamada yapacağı üç görev.)_
+1. Burkulma kartını bulun.
+2. Sağlık biriminin çalışma saatini öğrenin.
+3. Sor ekranında bir soru sorun.
+
 
 ## Canlı linkler
 
@@ -30,7 +39,7 @@ _(Ürün sahibi dolduracak: kullanıcının uygulamada yapacağı üç görev.)_
 - Tanıtım sayfası: https://burgedag21-hub.github.io/takim-2-site/
 - YouTube kanalı: https://www.youtube.com/@Tak%C4%B1m2Kamp%C3%BCsSa%C4%9Fl%C4%B1kAsistan%C4%B1
 - Short 1: https://www.youtube.com/shorts/ojJh-AvQC1M
-- Ekran akışı taslağı: _(Artifact linki)_
+- Ekran akışı taslağı:[docs/ekran-akisi.pdf](docs/ekran-akisi.pdf) (claude.ai'de Artifact olarak çizildi)
 
 ## Kurulum
 
@@ -40,9 +49,10 @@ Gerekenler: Git, Node.js (LTS), VS Code.
 git clone https://github.com/ismetbaran25/takim-2-ilk-yardim.git
 cd takim-2-ilk-yardim/uygulama
 npm install
-cp .env.example .env   # GEMINI_API_KEY değerini teknik liderden alın; .env asla commit edilmez
 npx expo start         # tarayıcıda açmak için w
 ```
+
+Ekranlar ve kartlar anahtar olmadan çalışır. Sor ekranını kendi bilgisayarınızda denemek isterseniz kendi ücretsiz Gemini anahtarınızı alın (aistudio.google.com → Get API key), `cp .env.example .env` ile dosyayı oluşturup `GEMINI_API_KEY` değerine yazın. Anahtar kimseyle paylaşılmaz; `.env` asla commit edilmez. Canlı sitedeki anahtar yalnızca EAS gizli değişkeninde durur.
 
 ### Çalışma akışı
 

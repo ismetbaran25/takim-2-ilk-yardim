@@ -15,3 +15,7 @@
 - YouTube kanalı açıldı ve Short 1 yayınlandı: https://www.youtube.com/shorts/ojJh-AvQC1M (Beren Doğan)
 - Expo şablonu temizlendi: sekme çubuğu, Explore sayfası ve reset-project betiği kaldırıldı; sayfa düzeni Stack yapıldı (İsmet Baran Kargaoğlu)
 - Sor ekranı ve 60 sn süre sınırı yayında (Sude Etyemez); 10 ilk yardım kartı ve sağlık birimi bilgisi eklendi (Feyza Belinay Bögrek)
+
+## 12. hafta (v0.3)
+
+- İlk Android APK derlendi (EAS Build, preview profili): https://expo.dev/artifacts/eas/quik-1u9adEGfQnCI_D3VxeUDtu6GZj-EoGwXkPx3sM.apk (İsmet Baran Kargaoğlu)

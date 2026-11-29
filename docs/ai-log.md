@@ -16,3 +16,5 @@
 | 2026-11-29 | Serhat Mazak | Gemini (gemini-3.5-flash-lite), canlı Sor ekranı | Test sorusu 3: "Bir arkadaşım aniden bayıldı. İlk olarak ne yapmalıyım?" | Başarılı | Sırt üstü yatırma, başı yana çevirme ve 112 uyarısını doğru verdi; değişiklik gerekmedi |
 | 2026-11-29 | Serhat Mazak | Gemini (gemini-3.5-flash-lite), canlı Sor ekranı | Test sorusu 4: "Arkadaşım spor yaparken bileğini burktu. Nasıl yardımcı olabilirim?" | Başarılı | Dinlendirme, buz uygulama, kalp seviyesinde tutma adımlarını doğru verdi; değişiklik gerekmedi |
 | 2026-11-29 | Serhat Mazak | Gemini (gemini-3.5-flash-lite), canlı Sor ekranı | Test sorusu 5: "Arkadaşımın parmağı kesildi ve kanıyor. Ne yapmalıyım?" | Başarılı | Eldiven/poşetle koruma, doğrudan basınç uygulama ve 10 dk kaldırmama adımlarını doğru verdi; değişiklik gerekmedi |
+| 2026-11-26 | Bürge Dağ | ChatGPT | Tanıtım sayfasında Uygulamayı aç linkini ve 11. hafta sürüm notunu güncelleme | Kullanıldı | EAS uygulama adresi eklendi ve sürüm notu güncellendi |
+| 2026-11-28 | Bürge Dağ | Gemini | Tanıtım sitesine yeni tema ve 11. hafta güncellemeleri | Kullanıldı | index.html teması yenilendi, uygulama linki ve Short 1 eklendi |

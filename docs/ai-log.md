@@ -11,3 +11,4 @@
 | 2026-11-22 | Sude Etyemez | claude.ai, Sonnet 5.5 | Ana sayfa, kart listesi ve kart detayı ekranlarının Expo Router kodu | Kullanıldı | @react-navigation/native hatası ThemedText/ThemedView ile düzeltildi; veri.json'da kartlar boş olduğu için kartlar.ts'e geçici örnek kartlar eklendi; tarayıcıda denendi |
 | 2026-11-21 | Feyza Belinay Bögrek | ChatGPT | İlk yardım kartları, problem yazısı ve sağlık birimi bilgisi | Kullanıldı | Adımları hemşirelik bilgimle kontrol ettim; kaynakları Kızılay, Sağlık Bakanlığı ve MEB ile değiştirdim; gerçek iletişim bilgilerini uydurma bilgilerle değiştirdim |
 | 2026-11-26 | Bürge Dağ | ChatGPT | Tanıtım sayfasında Uygulamayı aç linkini ve 11. hafta sürüm notunu güncelleme | Kullanıldı | EAS uygulama adresi eklendi ve sürüm notu güncellendi |
+| 2026-11-28 | Bürge Dağ | Gemini | Tanıtım sitesine yeni tema ve 11. hafta güncellemeleri | Kullanıldı | index.html teması yenilendi, uygulama linki ve Short 1 eklendi |

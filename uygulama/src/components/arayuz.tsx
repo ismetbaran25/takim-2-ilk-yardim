@@ -1,7 +1,7 @@
 // src/components/arayuz.tsx
 // Tanıtım sayfasının görünümünü uygulamaya taşıyan ortak parçalar:
 // ışıklı zemin, cam panel, geçişli düğme, etiket (chip) ve giriş animasyonu.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode, type Ref } from 'react';
 import {
   Animated,
   Platform,
@@ -10,6 +10,7 @@ import {
   StyleSheet,
   View,
   type PressableProps,
+  type ScrollViewInstance,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
@@ -23,11 +24,11 @@ const camEfekti = Platform.select<ViewStyle>({
 });
 
 /** Işık halkalı zeminle kaydırılabilir ekran. */
-export function Ekran({ children }: { children: ReactNode }) {
+export function Ekran({ children, kaydirma }: { children: ReactNode; kaydirma?: Ref<ScrollViewInstance> }) {
   const t = useTheme();
   return (
     <View style={[styles.flex, { backgroundColor: t.background, backgroundImage: t.glow }]}>
-      <ScrollView contentContainerStyle={styles.icerik} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={kaydirma} contentContainerStyle={styles.icerik} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
     </View>
@@ -95,6 +96,29 @@ export function GradientDugme({
       ]}>
       {children}
     </Pressable>
+  );
+}
+
+/** İlk yardım işareti: kırmızı kare içinde beyaz artı. */
+export function IlkYardimIsareti({ boyut = 72 }: { boyut?: number }) {
+  const t = useTheme();
+  const kalinlik = boyut * 0.2;
+  const uzunluk = boyut * 0.58;
+  return (
+    <View
+      style={{
+        width: boyut,
+        height: boyut,
+        borderRadius: boyut * 0.28,
+        backgroundColor: t.primary,
+        backgroundImage: t.gradient,
+        boxShadow: t.buttonShadow,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}>
+      <View style={{ position: 'absolute', width: uzunluk, height: kalinlik, borderRadius: 3, backgroundColor: t.onPrimary }} />
+      <View style={{ position: 'absolute', width: kalinlik, height: uzunluk, borderRadius: 3, backgroundColor: t.onPrimary }} />
+    </View>
   );
 }
 

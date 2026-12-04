@@ -1,6 +1,6 @@
 import { Link, type Href } from 'expo-router';
 import { Linking, StyleSheet, View } from 'react-native';
-import { BolumBasligi, Belir, Ekran, Etiket, GradientDugme, Panel, PanelDugme } from '@/components/arayuz';
+import { BolumBasligi, Belir, Ekran, Etiket, GradientDugme, IlkYardimIsareti, Panel, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import veri from '@/data/veri.json';
@@ -42,11 +42,13 @@ export default function AnaSayfa() {
     <Ekran>
       <Belir>
         <Panel style={styles.hero}>
-          <Etiket>Takım 2 · Kampüs Sağlık</Etiket>
+          <View style={styles.heroUst}>
+            <IlkYardimIsareti boyut={64} />
+            <Etiket>Takım 2 · Kampüs Sağlık</Etiket>
+          </View>
           <ThemedText style={styles.heroBaslik}>
             İlk yardım bilgisi,{'\n'}
-            <ThemedText style={[styles.heroBaslik, { color: t.primaryText }]}>her an </ThemedText>
-            <ThemedText style={[styles.heroBaslik, { color: t.accent }]}>yanınızda.</ThemedText>
+            <ThemedText style={[styles.heroBaslik, { color: t.primary }]}>her an yanınızda.</ThemedText>
           </ThemedText>
           <ThemedText style={[styles.heroAlt, { color: t.textSecondary }]}>
             Kampüste karşılaşabileceğiniz durumlar için adım adım ilk yardım kartları, sağlık birimi bilgisi ve
@@ -101,6 +103,7 @@ export default function AnaSayfa() {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   hero: { padding: 24, gap: 14 },
+  heroUst: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   heroBaslik: { fontSize: 30, lineHeight: 36, fontWeight: '800', letterSpacing: -0.6 },
   heroAlt: { fontSize: 15.5, lineHeight: 24 },
   dugmeMetin: { fontSize: 16, fontWeight: '700' },

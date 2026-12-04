@@ -1,7 +1,7 @@
 // src/components/arayuz.tsx
 // Tanıtım sayfasının görünümünü uygulamaya taşıyan ortak parçalar:
 // ışıklı zemin, cam panel, geçişli düğme, etiket (chip) ve giriş animasyonu.
-import { useEffect, useState, type ReactNode, type Ref } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   Animated,
   Platform,
@@ -10,7 +10,6 @@ import {
   StyleSheet,
   View,
   type PressableProps,
-  type ScrollViewInstance,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
@@ -24,11 +23,11 @@ const camEfekti = Platform.select<ViewStyle>({
 });
 
 /** Işık halkalı zeminle kaydırılabilir ekran. */
-export function Ekran({ children, kaydirma }: { children: ReactNode; kaydirma?: Ref<ScrollViewInstance> }) {
+export function Ekran({ children }: { children: ReactNode }) {
   const t = useTheme();
   return (
     <View style={[styles.flex, { backgroundColor: t.background, backgroundImage: t.glow }]}>
-      <ScrollView ref={kaydirma} contentContainerStyle={styles.icerik} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.icerik} keyboardShouldPersistTaps="handled">
         {children}
       </ScrollView>
     </View>

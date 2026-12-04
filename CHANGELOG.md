@@ -23,4 +23,4 @@
 - Uygulamanın tasarımı yenilendi: açık/koyu tema renkleri, her ekranda sağlık uyarısı, kart arama, detayda "Ne yapılır / Ne yapılmaz / 112" kutuları, Sor ekranında örnek sorular (Sude Etyemez)
 - Uygulamanın teması tanıtım sayfasıyla aynı renklere getirildi: ışıklı zemin, cam paneller, geçişli düğmeler, numaralı ilk yardım adımları ve giriş animasyonları (Sude Etyemez)
 - Sor ekranında Enter ile gönderme eklendi; web'de Shift+Enter yeni satır (Sude Etyemez)
-- Tema beyaz-kırmızı ilk yardım temasına çevrildi; Sor ekranına kartlardan 3 rastgele örnek vaka eklendi, vakaya dokununca asistan otomatik yanıtlar (Sude Etyemez)
+- Tema beyaz-kırmızı ilk yardım temasına çevrildi; başlık çubuğu kırmızı, ana sayfada ilk yardım işareti (Sude Etyemez)

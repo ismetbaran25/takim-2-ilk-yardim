@@ -19,3 +19,4 @@
 ## 12. hafta (v0.3)
 
 - İlk Android APK derlendi (EAS Build, preview profili): https://expo.dev/artifacts/eas/quik-1u9adEGfQnCI_D3VxeUDtu6GZj-EoGwXkPx3sM.apk (İsmet Baran Kargaoğlu)
+- Kart detayına "Benzer kartlar" alanı eklendi; ana sayfadaki "Sağlık Birimini Ara" düğmesi önce onay istiyor (Sude Etyemez)

@@ -1,7 +1,20 @@
 import { Link } from 'expo-router';
-import { Pressable, StyleSheet } from 'react-native';
+import { Linking, Pressable, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import veri from '@/data/veri.json';
+import { onayIste } from '@/lib/onay';
+
+// Numara yalnızca veri.json'daki sağlık birimi bilgisinden alınır; içindeki rakamlar dışında her şey atılır.
+const birim = veri.birim;
+const birimNumarasi = (birim.iletisim.match(/Telefon:\s*([\d\s]+)/)?.[1] ?? '').replace(/\D/g, '');
+
+function birimiAra() {
+  if (!birimNumarasi) return;
+  onayIste(`${birim.ad} aranacak (${birim.saatler}). Devam etmek istiyor musunuz?`, () => {
+    Linking.openURL(`tel:${birimNumarasi}`);
+  });
+}
 
 export default function AnaSayfa() {
   return (
@@ -22,6 +35,12 @@ export default function AnaSayfa() {
         </Pressable>
       </Link>
 
+      {birimNumarasi !== '' && (
+        <Pressable style={[styles.button, styles.birimButton]} onPress={birimiAra}>
+          <ThemedText style={styles.buttonText}>Sağlık Birimini Ara</ThemedText>
+        </Pressable>
+      )}
+
       <ThemedText style={styles.note}>
         Bu uygulama teşhis koymaz, ilaç önermez. Acil durumda 112'yi arayın.
       </ThemedText>
@@ -40,6 +59,7 @@ const styles = StyleSheet.create({
     minWidth: 240,
     alignItems: 'center',
   },
+  birimButton: { backgroundColor: '#059669' },
   buttonText: { color: '#fff', fontWeight: '600' },
   note: { textAlign: 'center', marginTop: 24 },
 });

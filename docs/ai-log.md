@@ -18,3 +18,4 @@
 | 2026-11-29 | Serhat Mazak | Gemini (gemini-3.5-flash-lite), canlı Sor ekranı | Test sorusu 5: "Arkadaşımın parmağı kesildi ve kanıyor. Ne yapmalıyım?" | Başarılı | Eldiven/poşetle koruma, doğrudan basınç uygulama ve 10 dk kaldırmama adımlarını doğru verdi; değişiklik gerekmedi |
 | 2026-11-26 | Bürge Dağ | ChatGPT | Tanıtım sayfasında Uygulamayı aç linkini ve 11. hafta sürüm notunu güncelleme | Kullanıldı | EAS uygulama adresi eklendi ve sürüm notu güncellendi |
 | 2026-11-28 | Bürge Dağ | Gemini | Tanıtım sitesine yeni tema ve 11. hafta güncellemeleri | Kullanıldı | index.html teması yenilendi, uygulama linki ve Short 1 eklendi |
+| 2026-12-04 | Sude Etyemez | Claude Code, Opus 5.5 | Kart detayına "Benzer kartlar" alanı, src/lib/onay.ts ve ana sayfaya onaylı "Sağlık Birimini Ara" düğmesi | Kullanıldı | benzerler.json geçici olarak elle yazıldı (EmbeddingGemma 2 çıktısı gelince değiştirilecek); numara yalnızca veri.json'dan alınır; tsc ve web derlemesi denendi |

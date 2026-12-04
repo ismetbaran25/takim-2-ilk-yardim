@@ -19,3 +19,8 @@
 ## 12. hafta (v0.3)
 
 - İlk Android APK derlendi (EAS Build, preview profili): https://expo.dev/artifacts/eas/quik-1u9adEGfQnCI_D3VxeUDtu6GZj-EoGwXkPx3sM.apk (İsmet Baran Kargaoğlu)
+- Kart detayına "Benzer kartlar" alanı eklendi; ana sayfadaki "Sağlık Birimini Ara" düğmesi önce onay istiyor (Sude Etyemez)
+- Uygulamanın tasarımı yenilendi: açık/koyu tema renkleri, her ekranda sağlık uyarısı, kart arama, detayda "Ne yapılır / Ne yapılmaz / 112" kutuları, Sor ekranında örnek sorular (Sude Etyemez)
+- Uygulamanın teması tanıtım sayfasıyla aynı renklere getirildi: ışıklı zemin, cam paneller, geçişli düğmeler, numaralı ilk yardım adımları ve giriş animasyonları (Sude Etyemez)
+- Sor ekranında Enter ile gönderme eklendi; web'de Shift+Enter yeni satır (Sude Etyemez)
+- Tema beyaz-kırmızı ilk yardım temasına çevrildi; başlık çubuğu kırmızı, ana sayfada ilk yardım işareti (Sude Etyemez)

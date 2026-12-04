@@ -7,21 +7,41 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// İlk yardım teması: beyaz zemin, kırmızı vurgu.
+// Uygulama telefonun koyu modunda da aynı beyaz-kırmızı görünümü korur (light ve dark aynı).
+const BeyazKirmizi = {
+  text: '#1F2937',
+  background: '#FFF6F6',
+  backgroundElement: '#FFFFFF',
+  backgroundSelected: '#FDE2E2',
+  textSecondary: '#6B7280',
+  border: 'rgba(220, 38, 38, 0.14)',
+  // Ana renk: ilk yardım kırmızısı
+  primary: '#DC2626',
+  primaryText: '#B91C1C',
+  onPrimary: '#FFFFFF',
+  primarySoft: 'rgba(220, 38, 38, 0.08)',
+  primaryBorder: 'rgba(220, 38, 38, 0.24)',
+  accent: '#DC2626',
+  // Bölüm renkleri: Ne yapılır / Ne yapılmaz / 112
+  success: '#15803D',
+  successSoft: 'rgba(22, 163, 74, 0.09)',
+  warning: '#B45309',
+  warningSoft: 'rgba(245, 158, 11, 0.12)',
+  danger: '#991B1B',
+  dangerSoft: 'rgba(220, 38, 38, 0.10)',
+  // Arka plandaki hafif kırmızı ışık, kırmızı geçişli düğme ve gölgeler
+  glow:
+    'radial-gradient(circle at 10% 0%, rgba(239, 68, 68, 0.14), transparent 40%), ' +
+    'radial-gradient(circle at 95% 25%, rgba(220, 38, 38, 0.08), transparent 38%)',
+  gradient: 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)',
+  buttonShadow: '0px 10px 22px -6px rgba(220, 38, 38, 0.45)',
+  panelShadow: '0px 12px 30px -14px rgba(153, 27, 27, 0.22)',
+};
+
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  light: BeyazKirmizi,
+  dark: BeyazKirmizi,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;

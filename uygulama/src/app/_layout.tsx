@@ -2,15 +2,27 @@
 // Stack: her sayfa üstte başlık ve "geri" düğmesiyle açılır.
 // src/app içine eklenen her dosya (ör. kartlar.tsx) kendiliğinden bir sayfa olur.
 // Sayfa başlığını değiştirmek için aşağıya <Stack.Screen name="..." options={{ title: '...' }} /> ekleyin.
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { Colors } from '@/constants/theme';
+
+// İlk yardım teması: kırmızı başlık çubuğu, beyaz yazı. Uygulama her zaman açık (beyaz) temadadır.
+const t = Colors.light;
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
+    <ThemeProvider value={DefaultTheme}>
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: t.primary },
+          headerTintColor: t.onPrimary,
+          headerTitleStyle: { color: t.onPrimary, fontWeight: '700' },
+          headerShadowVisible: false,
+          contentStyle: { backgroundColor: t.background },
+        }}>
         <Stack.Screen name="index" options={{ title: 'Kampüs Sağlık Asistanı' }} />
+        <Stack.Screen name="sor" options={{ title: 'Soru Sor' }} />
       </Stack>
     </ThemeProvider>
   );

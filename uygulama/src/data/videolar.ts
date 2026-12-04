@@ -1,0 +1,41 @@
+// src/data/videolar.ts
+// Takımın YouTube Shorts videoları (içerik ve yayın sorumlusu: Beren Doğan).
+// Yeni video yüklenince "url" alanına YouTube linkini yazmak yeterli; boş "url" ekranda "Yakında" olarak görünür.
+
+export type Video = {
+  baslik: string;
+  aciklama: string;
+  url: string;
+};
+
+export const KANAL_URL = 'https://www.youtube.com/@Tak%C4%B1m2Kamp%C3%BCsSa%C4%9Fl%C4%B1kAsistan%C4%B1';
+
+export const videolar: Video[] = [
+  {
+    baslik: 'İlk yardımda en sık yapılan 3 hata',
+    aciklama: 'Short 1 · Burun kanaması, yanık ve bayılmada yapılan yaygın hatalar',
+    url: 'https://www.youtube.com/shorts/ojJh-AvQC1M',
+  },
+  {
+    baslik: 'Bir kart uygulamada nasıl bulunur?',
+    aciklama: 'Short 2 · Uygulamada soru sorup yanıt almak',
+    url: '',
+  },
+  {
+    baslik: 'Öğrencinin kampüste bir günü',
+    aciklama: 'Tanıtım videosu · Uygulamanın tam akışı',
+    url: '',
+  },
+];
+
+/** YouTube linkinden video kimliğini çıkarır (shorts, watch?v= ve youtu.be biçimleri). */
+export function videoKimligi(url: string): string | null {
+  const m = url.match(/(?:shorts\/|watch\?v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : null;
+}
+
+/** Videonun YouTube kapak görseli. */
+export function kapakGorseli(url: string): string | null {
+  const id = videoKimligi(url);
+  return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}

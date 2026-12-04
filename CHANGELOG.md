@@ -24,3 +24,4 @@
 - Uygulamanın teması tanıtım sayfasıyla aynı renklere getirildi: ışıklı zemin, cam paneller, geçişli düğmeler, numaralı ilk yardım adımları ve giriş animasyonları (Sude Etyemez)
 - Sor ekranında Enter ile gönderme eklendi; web'de Shift+Enter yeni satır (Sude Etyemez)
 - Tema beyaz-kırmızı ilk yardım temasına çevrildi; başlık çubuğu kırmızı, ana sayfada ilk yardım işareti (Sude Etyemez)
+- Uygulamaya YouTube Shorts videoları için "Videolar" ekranı eklendi; videoya dokununca YouTube'da açılır (Sude Etyemez)

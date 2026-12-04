@@ -76,11 +76,14 @@ export default function AnaSayfa() {
       <Belir sira={3}>
         <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
       </Belir>
-
       <Belir sira={4}>
+        <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="Bir dakikalık ilk yardım videoları" />
+      </Belir>
+
+      <Belir sira={5}>
         <BolumBasligi>Sağlık birimi</BolumBasligi>
       </Belir>
-      <Belir sira={5}>
+      <Belir sira={6}>
         <Panel style={styles.birim}>
           <ThemedText style={styles.birimBaslik}>🏥  {birim.ad}</ThemedText>
           <View style={styles.birimSatirlar}>

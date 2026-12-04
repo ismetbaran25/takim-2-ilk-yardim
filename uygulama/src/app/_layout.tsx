@@ -23,6 +23,7 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="index" options={{ title: 'Kampüs Sağlık Asistanı' }} />
         <Stack.Screen name="sor" options={{ title: 'Soru Sor' }} />
+        <Stack.Screen name="videolar" options={{ title: 'Videolar' }} />
       </Stack>
     </ThemeProvider>
   );

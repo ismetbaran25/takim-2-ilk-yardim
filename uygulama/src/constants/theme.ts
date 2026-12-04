@@ -9,18 +9,40 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
+    text: '#111827',
+    background: '#F5F7F8',
+    backgroundElement: '#FFFFFF',
     backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
+    textSecondary: '#5B6470',
+    border: '#E3E7EA',
+    // Ana renk: sakin, güven veren camgöbeği yeşil
+    primary: '#0F766E',
+    onPrimary: '#FFFFFF',
+    primarySoft: '#D5F5EF',
+    // Bölüm renkleri: Ne yapılır / Ne yapılmaz / 112
+    success: '#166534',
+    successSoft: '#E3F7E9',
+    warning: '#92400E',
+    warningSoft: '#FDF1D8',
+    danger: '#B91C1C',
+    dangerSoft: '#FDE4E4',
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
+    text: '#F3F4F6',
+    background: '#0B0D10',
+    backgroundElement: '#17191D',
     backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
+    textSecondary: '#A4ABB5',
+    border: '#2A2E34',
+    primary: '#2DD4BF',
+    onPrimary: '#042F2E',
+    primarySoft: '#123B37',
+    success: '#86EFAC',
+    successSoft: '#0F2A1A',
+    warning: '#FCD34D',
+    warningSoft: '#33240A',
+    danger: '#FCA5A5',
+    dangerSoft: '#3A1214',
   },
 } as const;
 

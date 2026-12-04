@@ -1,5 +1,6 @@
 import { Link, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { BolumBasligi, Belir, Ekran, Etiket, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { kartlar } from '@/data/kartlar';
@@ -29,6 +30,33 @@ function bolumlere(metin: string): Bolum[] {
     });
 }
 
+// "1. ..." ile başlayan satırları numaralı adım olarak, diğerlerini düz metin olarak gösterir.
+function Govde({ metin, renk }: { metin: string; renk: string }) {
+  const satirlar = metin.split('\n').filter((s) => s.trim() !== '');
+  return (
+    <View style={styles.adimlar}>
+      {satirlar.map((s, i) => {
+        const adim = s.match(/^\s*(\d+)\.\s*(.*)$/);
+        if (!adim) {
+          return (
+            <ThemedText key={i} style={styles.metin}>
+              {s}
+            </ThemedText>
+          );
+        }
+        return (
+          <View key={i} style={styles.adim}>
+            <View style={[styles.adimNo, { borderColor: renk }]}>
+              <ThemedText style={[styles.adimNoMetin, { color: renk }]}>{adim[1]}</ThemedText>
+            </View>
+            <ThemedText style={[styles.metin, styles.flex]}>{adim[2]}</ThemedText>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
 export default function KartDetay() {
   const t = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -36,9 +64,9 @@ export default function KartDetay() {
 
   if (!kart) {
     return (
-      <View style={[styles.bos, { backgroundColor: t.background }]}>
+      <Ekran>
         <ThemedText>Kart bulunamadı.</ThemedText>
-      </View>
+      </Ekran>
     );
   }
 
@@ -51,71 +79,85 @@ export default function KartDetay() {
 
   const renk = (ton: Ton) =>
     ton === 'notr'
-      ? { kutu: t.backgroundElement, yazi: t.text }
-      : { kutu: t[`${ton}Soft`], yazi: t[ton] };
+      ? { kutu: t.backgroundElement, cizgi: t.border, yazi: t.text }
+      : { kutu: t[`${ton}Soft`], cizgi: t[ton], yazi: t[ton] };
 
   return (
-    <ScrollView style={{ backgroundColor: t.background }} contentContainerStyle={styles.container}>
+    <Ekran>
       <Stack.Screen options={{ title: kart.durum }} />
-      <ThemedText style={styles.baslik}>{kart.durum}</ThemedText>
+      <Belir>
+        <View style={styles.ust}>
+          <Etiket>İlk yardım kartı</Etiket>
+          <ThemedText style={styles.baslik}>{kart.durum}</ThemedText>
+        </View>
+      </Belir>
 
       {bolumlere(kart.metin).map((b, i) => {
         const r = renk(b.ton);
         return (
-          <View key={i} style={[styles.bolum, { backgroundColor: r.kutu }]}>
-            {b.baslik !== '' && (
-              <ThemedText style={[styles.bolumBaslik, { color: r.yazi }]}>
-                {b.ikon} {b.baslik}
-              </ThemedText>
-            )}
-            <ThemedText style={styles.bolumMetin}>{b.govde}</ThemedText>
-          </View>
+          <Belir key={i} sira={i + 1}>
+            <View style={[styles.bolum, { backgroundColor: r.kutu, borderColor: r.cizgi }]}>
+              {b.baslik !== '' && (
+                <ThemedText style={[styles.bolumBaslik, { color: r.yazi }]}>
+                  {b.ikon}  {b.baslik}
+                </ThemedText>
+              )}
+              <Govde metin={b.govde} renk={r.yazi} />
+            </View>
+          </Belir>
         );
       })}
 
-      <ThemedText style={[styles.kaynak, { color: t.textSecondary }]}>Kaynak: {kart.kaynak}</ThemedText>
+      <ThemedText style={[styles.kaynak, { color: t.textSecondary }]}>📚  Kaynak: {kart.kaynak}</ThemedText>
 
       {benzerKartlar.length > 0 && (
-        <View style={styles.benzerAlan}>
-          <ThemedText style={styles.benzerBaslik}>Benzer kartlar</ThemedText>
-          {benzerKartlar.map((b) => (
-            <Link key={String(b.id)} href={`/cards/${b.id}`} asChild>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.benzerKart,
-                  { backgroundColor: t.backgroundElement, borderColor: t.border, opacity: pressed ? 0.85 : 1 },
-                ]}>
-                <ThemedText style={styles.benzerAd}>{b.durum}</ThemedText>
-                <ThemedText style={[styles.ok, { color: t.primary }]}>›</ThemedText>
-              </Pressable>
-            </Link>
+        <>
+          <BolumBasligi>Benzer kartlar</BolumBasligi>
+          {benzerKartlar.map((b, i) => (
+            <Belir key={String(b.id)} sira={i + 4}>
+              <Link href={`/cards/${b.id}`} asChild>
+                <PanelDugme style={styles.benzerKart}>
+                  <ThemedText style={styles.benzerAd}>{b.durum}</ThemedText>
+                  <ThemedText style={[styles.ok, { color: t.primaryText }]}>›</ThemedText>
+                </PanelDugme>
+              </Link>
+            </Belir>
           ))}
-        </View>
+        </>
       )}
 
       <Uyari />
-    </ScrollView>
+    </Ekran>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 16, gap: 12, width: '100%', maxWidth: 560, alignSelf: 'center' },
-  bos: { flex: 1, padding: 24 },
-  baslik: { fontSize: 28, lineHeight: 34, fontWeight: '700', marginBottom: 4 },
-  bolum: { borderRadius: 14, padding: 14, gap: 6 },
-  bolumBaslik: { fontSize: 16, fontWeight: '700' },
-  bolumMetin: { fontSize: 16, lineHeight: 25 },
-  kaynak: { fontSize: 13, marginTop: 4 },
-  benzerAlan: { marginTop: 12, gap: 8 },
-  benzerBaslik: { fontSize: 19, fontWeight: '700' },
+  flex: { flex: 1 },
+  ust: { gap: 10, marginBottom: 2 },
+  baslik: { fontSize: 30, lineHeight: 36, fontWeight: '800', letterSpacing: -0.6 },
+  bolum: { borderRadius: 18, borderWidth: 1, borderLeftWidth: 4, padding: 16, gap: 10 },
+  bolumBaslik: { fontSize: 15, fontWeight: '800', letterSpacing: 0.2 },
+  adimlar: { gap: 10 },
+  adim: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
+  adimNo: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  adimNoMetin: { fontSize: 13, fontWeight: '800', lineHeight: 16 },
+  metin: { fontSize: 16, lineHeight: 25 },
+  kaynak: { fontSize: 13, lineHeight: 19 },
   benzerKart: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    borderRadius: 16,
   },
   benzerAd: { fontSize: 16, fontWeight: '600' },
   ok: { fontSize: 24, lineHeight: 26, fontWeight: '600' },

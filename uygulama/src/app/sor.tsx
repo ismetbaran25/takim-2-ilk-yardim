@@ -1,6 +1,7 @@
 // src/app/sor.tsx
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Belir, Ekran, Etiket, GradientDugme, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
@@ -17,6 +18,7 @@ export default function Sor() {
   const [soru, setSoru] = useState('');
   const [cevap, setCevap] = useState('');
   const [bekliyor, setBekliyor] = useState(false);
+  const [odak, setOdak] = useState(false);
   const gonderilebilir = soru.trim() !== '' && !bekliyor;
 
   async function gonder() {
@@ -45,77 +47,82 @@ export default function Sor() {
   }
 
   return (
-    <ScrollView
-      style={{ backgroundColor: t.background }}
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled">
-      <ThemedText style={[styles.aciklama, { color: t.textSecondary }]}>
-        Asistan yalnızca uygulamadaki ilk yardım kartlarına ve sağlık birimi bilgisine dayanarak yanıt verir.
-      </ThemedText>
+    <Ekran>
+      <Belir>
+        <Panel style={styles.panel}>
+          <Etiket>Yapay zekâ asistanı</Etiket>
+          <ThemedText style={styles.baslik}>Ne öğrenmek istersiniz?</ThemedText>
+          <ThemedText style={[styles.aciklama, { color: t.textSecondary }]}>
+            Asistan yalnızca uygulamadaki ilk yardım kartlarına ve sağlık birimi bilgisine dayanarak yanıt verir.
+          </ThemedText>
 
-      <TextInput
-        value={soru}
-        onChangeText={setSoru}
-        placeholder="Sorunuzu yazın…"
-        placeholderTextColor={t.textSecondary}
-        multiline
-        maxLength={2000}
-        style={[styles.girdi, { backgroundColor: t.backgroundElement, borderColor: t.border, color: t.text }]}
-      />
+          <TextInput
+            value={soru}
+            onChangeText={setSoru}
+            onFocus={() => setOdak(true)}
+            onBlur={() => setOdak(false)}
+            placeholder="Sorunuzu yazın…"
+            placeholderTextColor={t.textSecondary}
+            multiline
+            maxLength={2000}
+            style={[
+              styles.girdi,
+              {
+                backgroundColor: t.background,
+                borderColor: odak ? t.primary : t.border,
+                color: t.text,
+                boxShadow: odak ? `0px 0px 0px 3px ${t.primarySoft}` : undefined,
+              },
+            ]}
+          />
 
-      <View style={styles.ornekler}>
-        {ORNEK_SORULAR.map((o) => (
-          <Pressable
-            key={o}
-            onPress={() => setSoru(o)}
-            style={({ pressed }) => [styles.ornek, { backgroundColor: t.primarySoft, opacity: pressed ? 0.8 : 1 }]}>
-            <ThemedText style={[styles.ornekMetin, { color: t.primary }]}>{o}</ThemedText>
-          </Pressable>
-        ))}
-      </View>
+          <View style={styles.ornekler}>
+            {ORNEK_SORULAR.map((o) => (
+              <Pressable
+                key={o}
+                onPress={() => setSoru(o)}
+                style={({ pressed }) => [
+                  styles.ornek,
+                  { backgroundColor: t.primarySoft, borderColor: t.primaryBorder, opacity: pressed ? 0.75 : 1 },
+                ]}>
+                <ThemedText style={[styles.ornekMetin, { color: t.primaryText }]}>{o}</ThemedText>
+              </Pressable>
+            ))}
+          </View>
 
-      <Pressable
-        onPress={gonder}
-        disabled={!gonderilebilir}
-        style={({ pressed }) => [
-          styles.dugme,
-          { backgroundColor: t.primary, opacity: !gonderilebilir ? 0.5 : pressed ? 0.85 : 1 },
-        ]}>
-        {bekliyor && <ActivityIndicator color={t.onPrimary} />}
-        <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>
-          {bekliyor ? 'Yanıt bekleniyor…' : 'Gönder'}
-        </ThemedText>
-      </Pressable>
+          <GradientDugme onPress={gonder} disabled={!gonderilebilir}>
+            {bekliyor && <ActivityIndicator color={t.onPrimary} />}
+            <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>
+              {bekliyor ? 'Yanıt bekleniyor…' : 'Gönder'}
+            </ThemedText>
+          </GradientDugme>
+        </Panel>
+      </Belir>
 
       {cevap !== '' && (
-        <View style={[styles.cevapKutu, { backgroundColor: t.backgroundElement, borderColor: t.border }]}>
-          <ThemedText style={[styles.cevapEtiket, { color: t.primary }]}>💬 Asistanın yanıtı</ThemedText>
-          <ThemedText style={styles.cevapMetin}>{cevap}</ThemedText>
-        </View>
+        <Belir>
+          <Panel style={[styles.cevap, { borderLeftColor: t.primary }]}>
+            <ThemedText style={[styles.cevapEtiket, { color: t.primaryText }]}>💬  Asistanın yanıtı</ThemedText>
+            <ThemedText style={styles.cevapMetin}>{cevap}</ThemedText>
+          </Panel>
+        </Belir>
       )}
 
       <Uyari />
-    </ScrollView>
+    </Ekran>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, gap: 12, width: '100%', maxWidth: 560, alignSelf: 'center' },
-  aciklama: { fontSize: 14, lineHeight: 20 },
-  girdi: { borderWidth: 1, borderRadius: 14, padding: 14, fontSize: 16, minHeight: 96, textAlignVertical: 'top' },
+  panel: { padding: 22, gap: 14 },
+  baslik: { fontSize: 26, lineHeight: 32, fontWeight: '800', letterSpacing: -0.5 },
+  aciklama: { fontSize: 14.5, lineHeight: 21 },
+  girdi: { borderWidth: 1, borderRadius: 14, padding: 14, fontSize: 16, minHeight: 104, textAlignVertical: 'top' },
   ornekler: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  ornek: { borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12 },
+  ornek: { borderRadius: 999, borderWidth: 1, paddingVertical: 6, paddingHorizontal: 12 },
   ornekMetin: { fontSize: 13, fontWeight: '600' },
-  dugme: {
-    flexDirection: 'row',
-    gap: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 14,
-    paddingVertical: 14,
-  },
   dugmeMetin: { fontSize: 16, fontWeight: '700' },
-  cevapKutu: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },
+  cevap: { gap: 8, borderLeftWidth: 4 },
   cevapEtiket: { fontSize: 14, fontWeight: '700' },
   cevapMetin: { fontSize: 16, lineHeight: 25 },
 });

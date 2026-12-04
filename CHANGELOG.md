@@ -22,3 +22,4 @@
 - Kart detayına "Benzer kartlar" alanı eklendi; ana sayfadaki "Sağlık Birimini Ara" düğmesi önce onay istiyor (Sude Etyemez)
 - Uygulamanın tasarımı yenilendi: açık/koyu tema renkleri, her ekranda sağlık uyarısı, kart arama, detayda "Ne yapılır / Ne yapılmaz / 112" kutuları, Sor ekranında örnek sorular (Sude Etyemez)
 - Uygulamanın teması tanıtım sayfasıyla aynı renklere getirildi: ışıklı zemin, cam paneller, geçişli düğmeler, numaralı ilk yardım adımları ve giriş animasyonları (Sude Etyemez)
+- Sor ekranında Enter ile gönderme eklendi; web'de Shift+Enter yeni satır (Sude Etyemez)

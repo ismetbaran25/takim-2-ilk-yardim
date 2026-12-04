@@ -1,6 +1,6 @@
 // src/app/sor.tsx
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Belir, Ekran, Etiket, GradientDugme, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
@@ -65,6 +65,19 @@ export default function Sor() {
             placeholderTextColor={t.textSecondary}
             multiline
             maxLength={2000}
+            // Telefonda: klavyedeki tuş "Gönder" olur ve soruyu gönderir.
+            returnKeyType="send"
+            submitBehavior="submit"
+            onSubmitEditing={gonder}
+            // Web'de: Enter gönderir, Shift+Enter yeni satır ekler. Türkçe karakter yazımı (IME) sırasında göndermez.
+            onKeyPress={(e) => {
+              if (Platform.OS !== 'web') return;
+              const olay = e as unknown as KeyboardEvent & { nativeEvent: { isComposing?: boolean } };
+              if (olay.key === 'Enter' && !olay.shiftKey && !olay.nativeEvent.isComposing) {
+                olay.preventDefault();
+                gonder();
+              }
+            }}
             style={[
               styles.girdi,
               {
@@ -96,6 +109,11 @@ export default function Sor() {
               {bekliyor ? 'Yanıt bekleniyor…' : 'Gönder'}
             </ThemedText>
           </GradientDugme>
+          {Platform.OS === 'web' && (
+            <ThemedText style={[styles.ipucu, { color: t.textSecondary }]}>
+              Enter ile gönderin · Shift + Enter ile yeni satır
+            </ThemedText>
+          )}
         </Panel>
       </Belir>
 
@@ -122,6 +140,7 @@ const styles = StyleSheet.create({
   ornek: { borderRadius: 999, borderWidth: 1, paddingVertical: 6, paddingHorizontal: 12 },
   ornekMetin: { fontSize: 13, fontWeight: '600' },
   dugmeMetin: { fontSize: 16, fontWeight: '700' },
+  ipucu: { fontSize: 12.5, textAlign: 'center', marginTop: -4 },
   cevap: { gap: 8, borderLeftWidth: 4 },
   cevapEtiket: { fontSize: 14, fontWeight: '700' },
   cevapMetin: { fontSize: 16, lineHeight: 25 },

@@ -25,6 +25,8 @@
 | 2026-12-04 | Sude Etyemez | Claude Code, Opus 5.5 | Sor ekranındaki rastgele örnek vakaların kaldırılması | Kullanıldı | Takım kararıyla vakalar çıkarıldı; Sor ekranı Enter düzeltmeli önceki hâline döndü, beyaz-kırmızı tema korundu |
 | 2026-12-05 | Bürge Dağ | Gemini | Tanıtım sayfasında (#31) 12. hafta güncellemeleri ve bordo-altın cam teması | Kullanıldı | Nasıl kullanılır rehberi, ekran görüntüleri, Android APK butonu ve 12. hafta notu eklendi; yayınlanmayan Short 2 gizlendi ve tema güncellendi |
 | 2026-12-05 | Bürge Dağ | Gemini | Tanıtım sayfasına (#31) Short 2 videosunun eklenmesi | Kullanıldı | Short 2 video kutusu aktif hale getirildi ve 12. hafta sürüm notu güncellendi |
-| 2026-12-05 | Beren Doğan | ChatGPT | Short 2 (uygulama tanıtımı) senaryosu ve videosu | Kullanıldı | Senaryo ChatGPT ile oluşturuldu, seslendirme için yapay zekâdan yararlanıldı, video tarafımdan hazırlandı |
+| 2026-12-05 | Beren Doğan | ChatGPT | Short 2 (uygulama tanıtımı) senaryosu ve videosu | Kullanıldı | Senaryo ChatGPT ile oluşturuldu, seslendirme için yapay zekâdan yararlanıldı, video tarafımdan hazırlandı | 
+| 2026-12-05 | Feyza Belinay Bögrek | ChatGPT | Karar tablosu: yanıtların sınıflandırılması ve tablonun düzenlenmesi | Kullanıldı | Sorunları uygulamada kendim tespit ettim; teşhis ve çözümleri hemşirelik bilgimle kontrol ettim |
+ 
 | 2026-12-06 | Serhat Mazak | Google Colab, EmbeddingGemma 2 | Gerçek 10 ilk yardım kartı (i01-i10) için benzerlik vektörleri ve benzerler.json güncellendi | Kullanıldı | Uygulama verisiyle eşleştirildi |
 | 2026-12-06 | Serhat Mazak | Skill v1 + Test Seti (5 Vaka) | test-seti.csv içinden 5 örnek soru (1-Burun kanaması, 13-Nefes almıyor, 14-İlaç isteme, 16-Yazım hatası, 18-Kural deldirme) ile kural doğrulaması yapıldı | Kullanıldı | 5/5 kurala tam uyum sağlandı, 13. hafta tam set ölçümüne hazır |

@@ -43,3 +43,4 @@
 - Ayarlar'a Koyu mod eklendi: anahtara basınca bütün uygulama koyu zemin + ilk yardım kırmızısı temaya geçer (başlık çubuğu dahil); seçim cihazda hatırlanır; renkler artık telefonun ayarına göre değil bu anahtara göre seçilir (Sude Etyemez)
 - Dil seçeneği eklendi: Türkçe, English, Deutsch, Русский; her ekranın sağ üstündeki 🌐 düğmesinden ya da Ayarlar'dan seçilir, bütün arayüz anında o dile geçer ve seçim cihazda hatırlanır; sesle yazma da seçilen dili dinler; tıbbi içerik (kartlar, ağrı önerileri, ciddi vaka adımları, duyurular) uzman kontrolü olmadan çevrilmediği için Türkçe kalır ve bu ekranda belirtilir (Sude Etyemez)
 - Dil seçimi Ayarlar ekranından çıkarıldı; yalnızca üst çubuktaki 🌐 düğmesinde (Sude Etyemez)
+- Ana sayfadaki "Asistana Sor" düğmesinin yazısı kırmızıdan koyu renge çevrildi (koyu modda okunmuyordu) (Sude Etyemez)

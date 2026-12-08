@@ -53,7 +53,8 @@ export default function AnaSayfa() {
                 styles.heroDugme,
                 { backgroundColor: t.onPrimary, transform: [{ scale: pressed ? 0.97 : 1 }] },
               ]}>
-              <ThemedText style={[styles.heroDugmeMetin, { color: t.primaryText }]}>{c('💬  Asistana Sor')}</ThemedText>
+              {/* Düğme zemini her temada beyaz; yazı koyu renkte kalır ki iki modda da okunsun. */}
+              <ThemedText style={[styles.heroDugmeMetin, { color: '#1F2937' }]}>{c('💬  Asistana Sor')}</ThemedText>
             </Pressable>
           </Link>
         </View>

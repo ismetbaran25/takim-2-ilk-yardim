@@ -63,6 +63,7 @@ export default function AnaSayfa() {
         <View style={styles.hizliIzgara}>
           <MenuKarti href="/cards" ikon="🩹" baslik="Kartlar" aciklama="İlk yardım kartları" />
           <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
+          <MenuKarti href="/saglik-karti" ikon="🪪" baslik="Sağlık Kartım" aciklama="Alerji, kan grubu ve acil durum kişisi" />
           <MenuKarti href="/agri-haritasi" ikon="🧍" baslik="Ağrı Haritası" aciklama="Ağrıyan yeri seçin, öneri alın" />
           <MenuKarti href="/reels" ikon="📱" baslik="Reels" aciklama="Kaydırarak izlenen kısa videolar" />
           <MenuKarti href="/canta-kontrol" ikon="🧰" baslik="Çanta Kontrolü" aciklama="Çantanın fotoğrafını çekin, eksikleri görün" />

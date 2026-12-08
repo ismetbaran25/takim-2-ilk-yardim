@@ -38,3 +38,4 @@
 - Reels'te "Uygulama" sütunu yerine "Evde Bakım" sütunu eklendi; uygulama tanıtım videoları yalnızca Videolar ekranında kaldı (Sude Etyemez)
 - PROTOTİP: İlk yardım çantası kontrolü eklendi: kamerayla (ya da dosyadan) çantanın fotoğrafı çekilir, kullanıcı onaylayınca /api/canta ile Gemini'ye gönderilir; AI yalnızca 14 maddelik listeden görünen malzemeleri işaretler, eksikler ve nedenleri listeden gösterilir; kullanıcı sonucu dokunarak düzeltebilir; fotoğraf 1024 piksele küçültülür (konum bilgisi silinir), saklanmaz (Sude Etyemez)
 - Düzeltme: kart listesindeki ciddi vaka kutusu tarayıcıda hata veriyordu (Link içinde stil dizisi), düzeltildi (Sude Etyemez)
+- Sağlık Kartım ekranı eklendi: ad soyad, alerjiler, kan grubu, acil durumda aranacak kişi ve telefonu; bilgiler yalnızca cihazda (tarayıcının yerel deposunda) saklanır, sunucuya ve AI'a gönderilmez; acil kişiyi arama onay ister; bilgiler tek dokunuşla silinebilir (Sude Etyemez)

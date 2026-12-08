@@ -15,3 +15,23 @@ Sahne 5 (50–58 sn): Kapanış ve uygulama linki: Kırmızı ekranda beyaz art�
 
 Sağlık bilgileri Feyza Belinay Bögrek tarafından kontrol edildi.
 İçerikteki ilk yardım önerileri Türk Kızılay ilk yardım esaslarına dayanmaktadır; acil durumlarda önce 112 aranmalıdır.
+
+
+## Short 2:Kampüs sağlık asistanı uygulama tanıtımı
+Video: https://youtube.com/shorts/aFrXOAvttN4?si=WG2bBHljjn-0m9M3
+
+Sahne 1 (0–5 sn): Ana ekran tanıtımı: Kampüs Sağlık Asistanı uygulamasının ana ekranı gösterilir. Uygulamanın ilk yardım bilgisi ve her an yanınızda mesajı ekranda görülür. Hızlı erişim bölümündeki İlk Yardım Kartları ve Sor Sor seçenekleri tanıtılır.
+
+Sahne 2 (5–10 sn): İlk yardım kartları: İlk Yardım Kartları bölümüne girilir. Uygulamada bulunan ilk yardım konuları listelenir. Yanık, burun kanaması, bayılma ve diğer ilk yardım başlıkları gösterilir.
+
+Sahne 3 (10–18 sn): Yanık ilk yardım kartı: Yanık başlığı seçilerek ilgili bilgilendirme ekranı açılır. Ekranda yanık durumunda ne yapılması gerektiği, nelerin yapılmaması gerektiği ve hangi durumlarda 112’nin aranacağı gösterilir. Doğru ilk yardım uygulamalarının önemi vurgulanır.
+
+Sahne 4 (18–21 sn): Ana ekrana dönüş: Uygulamanın ana ekranına geri dönülür ve yapay zekâ destekli Sor Sor bölümü açılır.
+
+Sahne 5 (21–33 sn): Yapay zekâ asistanına soru sorma: Sor Sor ekranında yapay zekâ asistanının tanıtım alanı gösterilir. Soru kutusuna “Yanık durumunda ilk yardım yaparken nelere dikkat edilir?” sorusu yazılır ve gönderilmeye hazırlanır.
+
+Sahne 6 (33–39 sn): Yapay zekâ yanıtı: Gönder butonuna basılarak soru yapay zekâ asistanına iletilir. Asistanın verdiği yanıtta yanık bölgesinin serinletilmesi, takıların çıkarılması, bölgenin temiz tutulması ve doğru ilk yardım adımları açıklanır.
+
+Sahne 7 (39–45 sn): Kapanış: Yapay zekâ asistanının yanıtı ekranda gösterilir.
+
+Video, Kampüs Sağlık Asistanı uygulamasının tanıtımını yapmak amacıyla hazırlanmıştır. Uygulamadaki bilgiler profesyonel sağlık desteğinin yerine geçmez. Acil durumlarda 112 aranmalıdır.

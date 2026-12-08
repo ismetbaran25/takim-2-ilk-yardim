@@ -8,11 +8,12 @@ import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import type { CiddiVaka } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
-import { useYaziOlcegi } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri, useYaziOlcegi } from '@/lib/ayarlar';
 import { acilVakaBul } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
 
 // Örnek sorulara dokununca kutuya yazılır; gönderme yine kullanıcının elindedir.
+// Örnekler c() ile seçili dile çevrilir.
 const ORNEK_SORULAR = [
   'Burun kanamasında ne yapılır?',
   'Sağlık birimi kaçta açık?',
@@ -21,6 +22,8 @@ const ORNEK_SORULAR = [
 
 export default function Sor() {
   const t = useTheme();
+  const c = useCeviri();
+  const { dil } = useAyarlar();
   const olcek = useYaziOlcegi();
   const [soru, setSoru] = useState('');
   const [cevap, setCevap] = useState('');
@@ -59,7 +62,7 @@ export default function Sor() {
       const veri = await res.json();
       setCevap(veri.cevap ?? veri.hata);
     } catch {
-      setCevap('AI şu an yanıt veremiyor');
+      setCevap(c('AI şu an yanıt veremiyor'));
     } finally {
       clearTimeout(zamanAsimi);
       setBekliyor(false);
@@ -70,10 +73,11 @@ export default function Sor() {
     <Ekran>
       <Belir>
         <Panel style={styles.panel}>
-          <Etiket>Yapay zekâ asistanı</Etiket>
-          <ThemedText style={styles.baslik}>Ne öğrenmek istersiniz?</ThemedText>
+          <Etiket>{c('Yapay zekâ asistanı')}</Etiket>
+          <ThemedText style={styles.baslik}>{c('Ne öğrenmek istersiniz?')}</ThemedText>
           <ThemedText style={[styles.aciklama, { color: t.textSecondary }]}>
-            Asistan yalnızca uygulamadaki ilk yardım kartlarına ve sağlık birimi bilgisine dayanarak yanıt verir.
+            {c('Asistan yalnızca uygulamadaki ilk yardım kartlarına ve sağlık birimi bilgisine dayanarak yanıt verir.')}
+            {dil !== 'tr' ? ' ' + c('Asistanın yanıtları şimdilik Türkçe olabilir.') : ''}
           </ThemedText>
 
           <View>
@@ -82,7 +86,7 @@ export default function Sor() {
               onChangeText={setSoru}
               onFocus={() => setOdak(true)}
               onBlur={() => setOdak(false)}
-              placeholder={dikte.destek ? 'Sorunuzu yazın ya da 🎤 ile söyleyin…' : 'Sorunuzu yazın…'}
+              placeholder={dikte.destek ? c('Sorunuzu yazın ya da 🎤 ile söyleyin…') : c('Sorunuzu yazın…')}
               placeholderTextColor={t.textSecondary}
               multiline
               maxLength={2000}
@@ -119,7 +123,7 @@ export default function Sor() {
           </View>
           {dikte.dinliyor && (
             <ThemedText style={[styles.dikteDurum, { color: t.primaryText }]}>
-              ● Dinleniyor… Konuşun; bitince susun ya da ■ düğmesine basın.
+              {c('● Dinleniyor… Konuşun; bitince susun ya da ■ düğmesine basın.')}
             </ThemedText>
           )}
           {dikte.hata !== '' && !dikte.dinliyor && (
@@ -130,12 +134,12 @@ export default function Sor() {
             {ORNEK_SORULAR.map((o) => (
               <Pressable
                 key={o}
-                onPress={() => setSoru(o)}
+                onPress={() => setSoru(c(o))}
                 style={({ pressed }) => [
                   styles.ornek,
                   { backgroundColor: t.primarySoft, borderColor: t.primaryBorder, opacity: pressed ? 0.75 : 1 },
                 ]}>
-                <ThemedText style={[styles.ornekMetin, { color: t.primaryText }]}>{o}</ThemedText>
+                <ThemedText style={[styles.ornekMetin, { color: t.primaryText }]}>{c(o)}</ThemedText>
               </Pressable>
             ))}
           </View>
@@ -143,12 +147,12 @@ export default function Sor() {
           <GradientDugme onPress={gonder} disabled={!gonderilebilir}>
             {bekliyor && <ActivityIndicator color={t.onPrimary} />}
             <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>
-              {bekliyor ? 'Yanıt bekleniyor…' : 'Gönder'}
+              {bekliyor ? c('Yanıt bekleniyor…') : c('Gönder')}
             </ThemedText>
           </GradientDugme>
           {Platform.OS === 'web' && (
             <ThemedText style={[styles.ipucu, { color: t.textSecondary }]}>
-              Enter ile gönderin · Shift + Enter ile yeni satır
+              {c('Enter ile gönderin · Shift + Enter ile yeni satır')}
             </ThemedText>
           )}
         </Panel>
@@ -163,7 +167,7 @@ export default function Sor() {
       {cevap !== '' && (
         <Belir>
           <Panel style={[styles.cevap, { borderLeftColor: t.primary }]}>
-            <ThemedText style={[styles.cevapEtiket, { color: t.primaryText }]}>💬  Asistanın yanıtı</ThemedText>
+            <ThemedText style={[styles.cevapEtiket, { color: t.primaryText }]}>{c('💬  Asistanın yanıtı')}</ThemedText>
             <ThemedText style={styles.cevapMetin}>{cevap}</ThemedText>
           </Panel>
         </Belir>

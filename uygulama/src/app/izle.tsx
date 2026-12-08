@@ -17,6 +17,7 @@ import {
 import ReelOynatici from '@/components/ReelOynatici';
 import { ThemedText } from '@/components/themed-text';
 import { reelSirasi } from '@/data/videolar';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Reel = (typeof reelSirasi)[number];
 const WEB = Platform.OS === 'web';
@@ -31,6 +32,7 @@ export default function Izle() {
   const [durdu, setDurdu] = useState(false);
   const [sessiz, setSessiz] = useState(true);
   const liste = useRef<FlatList<Reel>>(null);
+  const c = useCeviri();
 
   // Masaüstünde video telefon ekranı oranında (9:16) ortada durur.
   const videoGenislik = Math.min(width, Math.round((height * 9) / 16));
@@ -79,9 +81,9 @@ export default function Izle() {
   if (reelSirasi.length === 0) {
     return (
       <View style={[styles.ekran, styles.orta]}>
-        <ThemedText style={styles.beyaz}>Henüz video yok.</ThemedText>
+        <ThemedText style={styles.beyaz}>{c('Henüz video yok.')}</ThemedText>
         <Pressable onPress={kapat} style={styles.bosKapat}>
-          <ThemedText style={styles.beyaz}>Geri dön</ThemedText>
+          <ThemedText style={styles.beyaz}>{c('Geri dön')}</ThemedText>
         </Pressable>
       </View>
     );
@@ -118,7 +120,7 @@ export default function Izle() {
                 {WEB && (
                   <Pressable
                     onPress={() => setDurdu((d) => !d)}
-                    accessibilityLabel={durdu ? 'Oynat' : 'Duraklat'}
+                    accessibilityLabel={durdu ? c('Oynat') : c('Duraklat')}
                     style={[StyleSheet.absoluteFill, styles.orta]}>
                     {buVideo && durdu && (
                       <View style={styles.buyukOynat}>
@@ -131,12 +133,12 @@ export default function Izle() {
                 {/* Alt bilgi: kategori, başlık, açıklama, sağlık uyarısı */}
                 <View style={styles.alt} pointerEvents="none">
                   <View style={styles.kategori}>
-                    <ThemedText style={styles.kategoriMetin}>{item.kategori}</ThemedText>
+                    <ThemedText style={styles.kategoriMetin}>{item.kategori ? c(item.kategori) : ''}</ThemedText>
                   </View>
                   <ThemedText style={styles.baslik}>{item.baslik}</ThemedText>
                   <ThemedText style={styles.aciklama}>{item.aciklama}</ThemedText>
                   <ThemedText style={styles.uyari}>
-                    ⚠️ Bu uygulama tanı veya tedavi önermez. Acil durumda hemen 112&apos;yi arayın.
+                    {c("⚠️ Bu uygulama tanı veya tedavi önermez. Acil durumda hemen 112'yi arayın.")}
                   </ThemedText>
                 </View>
               </View>
@@ -147,7 +149,7 @@ export default function Izle() {
 
       {/* Üst çubuk */}
       <View style={styles.ust} pointerEvents="box-none">
-        <Pressable onPress={kapat} accessibilityRole="button" accessibilityLabel="Kapat" style={styles.yuvarlak}>
+        <Pressable onPress={kapat} accessibilityRole="button" accessibilityLabel={c('Kapat')} style={styles.yuvarlak}>
           <ThemedText style={styles.yuvarlakIkon}>✕</ThemedText>
         </Pressable>
         <ThemedText style={styles.ustBaslik}>
@@ -162,7 +164,7 @@ export default function Izle() {
           <Pressable
             onPress={() => setSessiz((s) => !s)}
             accessibilityRole="button"
-            accessibilityLabel={sessiz ? 'Sesi aç' : 'Sesi kapat'}
+            accessibilityLabel={sessiz ? c('Sesi aç') : c('Sesi kapat')}
             style={styles.yuvarlak}>
             <ThemedText style={styles.yuvarlakIkon}>{sessiz ? '🔇' : '🔊'}</ThemedText>
           </Pressable>
@@ -170,7 +172,7 @@ export default function Izle() {
             onPress={() => git(aktif - 1)}
             disabled={aktif === 0}
             accessibilityRole="button"
-            accessibilityLabel="Önceki video"
+            accessibilityLabel={c('Önceki video')}
             style={[styles.yuvarlak, aktif === 0 && styles.soluk]}>
             <ThemedText style={styles.yuvarlakIkon}>▲</ThemedText>
           </Pressable>
@@ -178,7 +180,7 @@ export default function Izle() {
             onPress={() => git(aktif + 1)}
             disabled={aktif === reelSirasi.length - 1}
             accessibilityRole="button"
-            accessibilityLabel="Sonraki video"
+            accessibilityLabel={c('Sonraki video')}
             style={[styles.yuvarlak, aktif === reelSirasi.length - 1 && styles.soluk]}>
             <ThemedText style={styles.yuvarlakIkon}>▼</ThemedText>
           </Pressable>
@@ -187,7 +189,7 @@ export default function Izle() {
 
       {WEB && sessiz && (
         <Pressable onPress={() => setSessiz(false)} style={styles.sesIpucu} accessibilityRole="button">
-          <ThemedText style={styles.sesIpucuMetin}>🔇 Video sessiz başladı · sesi açmak için dokunun</ThemedText>
+          <ThemedText style={styles.sesIpucuMetin}>{c('🔇 Video sessiz başladı · sesi açmak için dokunun')}</ThemedText>
         </Pressable>
       )}
     </View>

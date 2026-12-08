@@ -8,7 +8,7 @@ import { Belir, Ekran, Etiket, GradientDugme, IlkYardimIsareti, Panel } from '@/
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
-import { useYaziOlcegi } from '@/lib/ayarlar';
+import { useCeviri, useYaziOlcegi } from '@/lib/ayarlar';
 import {
   BOS_KART,
   KAN_GRUPLARI,
@@ -65,6 +65,7 @@ function KartSatiri({ ikon, etiket, deger, vurgu }: { ikon: string; etiket: stri
 
 export default function SaglikKartiEkrani() {
   const t = useTheme();
+  const c = useCeviri();
   const [yuklendi, setYuklendi] = useState(false);
   const [kayitli, setKayitli] = useState<SaglikKarti | null>(null);
   const [form, setForm] = useState<SaglikKarti>(BOS_KART);
@@ -96,10 +97,10 @@ export default function SaglikKartiEkrani() {
       acilKisiAd: form.acilKisiAd.trim(),
       acilKisiTelefon: form.acilKisiTelefon.trim(),
     };
-    if (!temiz.ad || !temiz.soyad) return setHata('Ad ve soyad gerekli.');
+    if (!temiz.ad || !temiz.soyad) return setHata(c('Ad ve soyad gerekli.'));
     if (temiz.acilKisiTelefon && !telefonGecerliMi(temiz.acilKisiTelefon))
-      return setHata('Acil durum kişisinin telefon numarası geçerli görünmüyor (ör. 0532 000 00 00).');
-    if (temiz.acilKisiTelefon && !temiz.acilKisiAd) return setHata('Acil durum kişisinin adını da yazın.');
+      return setHata(c('Acil durum kişisinin telefon numarası geçerli görünmüyor (ör. 0532 000 00 00).'));
+    if (temiz.acilKisiTelefon && !temiz.acilKisiAd) return setHata(c('Acil durum kişisinin adını da yazın.'));
     setHata('');
     kartiKaydet(temiz);
     setKayitli(temiz);
@@ -108,7 +109,7 @@ export default function SaglikKartiEkrani() {
   }
 
   function sil() {
-    onayIste('Sağlık kartınızdaki tüm bilgiler bu cihazdan silinecek. Emin misiniz?', () => {
+    onayIste(c('Sağlık kartınızdaki tüm bilgiler bu cihazdan silinecek. Emin misiniz?'), () => {
       kartiSil();
       setKayitli(null);
       setForm(BOS_KART);
@@ -119,17 +120,17 @@ export default function SaglikKartiEkrani() {
   function acilKisiyiAra() {
     if (!kayitli?.acilKisiTelefon) return;
     const numara = telefonSadelestir(kayitli.acilKisiTelefon);
-    onayIste(`${kayitli.acilKisiAd} (${kayitli.acilKisiTelefon}) aranacak. Devam etmek istiyor musunuz?`, () => {
+    onayIste(c('{ad} ({tel}) aranacak. Devam etmek istiyor musunuz?', { ad: kayitli.acilKisiAd, tel: kayitli.acilKisiTelefon }), () => {
       Linking.openURL(`tel:${numara}`);
     });
   }
 
   const gizlilik = (
     <ThemedText style={[styles.gizlilik, { color: t.textSecondary }]}>
-      🔒 Bilgileriniz yalnızca bu cihazda saklanır; sunucuya ya da yapay zekâya gönderilmez.
+      {c('🔒 Bilgileriniz yalnızca bu cihazda saklanır; sunucuya ya da yapay zekâya gönderilmez.')}
       {kalici
-        ? ' Ortak kullanılan bir bilgisayarda kaydetmeyin.'
-        : ' Telefon uygulamasında şimdilik yalnızca uygulama açıkken tutulur.'}
+        ? c(' Ortak kullanılan bir bilgisayarda kaydetmeyin.')
+        : c(' Telefon uygulamasında şimdilik yalnızca uygulama açıkken tutulur.')}
     </ThemedText>
   );
 
@@ -144,7 +145,7 @@ export default function SaglikKartiEkrani() {
           <View style={[styles.kart, { backgroundColor: t.primary, backgroundImage: t.gradient, boxShadow: t.heroShadow }]}>
             <View style={styles.kartUst}>
               <View style={styles.flex}>
-                <ThemedText style={[styles.kartEtiket, { color: t.onPrimary }]}>SAĞLIK KARTI</ThemedText>
+                <ThemedText style={[styles.kartEtiket, { color: t.onPrimary }]}>{c('SAĞLIK KARTI')}</ThemedText>
                 <ThemedText style={[styles.kartAd, { color: t.onPrimary }]}>
                   {kayitli.ad} {kayitli.soyad.toLocaleUpperCase('tr')}
                 </ThemedText>
@@ -152,8 +153,8 @@ export default function SaglikKartiEkrani() {
               <IlkYardimIsareti boyut={44} ters />
             </View>
             <View style={styles.kanKutu}>
-              <ThemedText style={[styles.kanEtiket, { color: t.primaryText }]}>KAN GRUBU</ThemedText>
-              <ThemedText style={[styles.kanDeger, { color: t.primary }]}>{kayitli.kanGrubu || '—'}</ThemedText>
+              <ThemedText style={[styles.kanEtiket, { color: t.primaryText }]}>{c('KAN GRUBU')}</ThemedText>
+              <ThemedText style={[styles.kanDeger, { color: t.primary }]}>{kayitli.kanGrubu ? c(kayitli.kanGrubu) : '—'}</ThemedText>
             </View>
           </View>
         </Belir>
@@ -162,23 +163,23 @@ export default function SaglikKartiEkrani() {
           <Panel style={styles.bilgiler}>
             <KartSatiri
               ikon={alerjiVar ? '⚠️' : '✅'}
-              etiket="Alerjiler"
-              deger={alerjiVar ? kayitli.alerjiler : 'Bilinen alerji yok'}
+              etiket={c('Alerjiler')}
+              deger={alerjiVar ? kayitli.alerjiler : c('Bilinen alerji yok')}
               vurgu={alerjiVar}
             />
             <View style={[styles.ayrac, { backgroundColor: t.border }]} />
             <KartSatiri
               ikon="👤"
-              etiket="Acil durumda aranacak kişi"
-              deger={kayitli.acilKisiAd ? `${kayitli.acilKisiAd}\n${kayitli.acilKisiTelefon}` : 'Eklenmedi'}
+              etiket={c('Acil durumda aranacak kişi')}
+              deger={kayitli.acilKisiAd ? `${kayitli.acilKisiAd}\n${kayitli.acilKisiTelefon}` : c('Eklenmedi')}
             />
           </Panel>
         </Belir>
 
         {kayitli.acilKisiTelefon !== '' && (
           <Belir sira={2}>
-            <GradientDugme onPress={acilKisiyiAra} accessibilityLabel={`${kayitli.acilKisiAd} kişisini ara`}>
-              <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>📞  {kayitli.acilKisiAd} kişisini ara</ThemedText>
+            <GradientDugme onPress={acilKisiyiAra} accessibilityLabel={c('{ad} kişisini ara', { ad: kayitli.acilKisiAd })}>
+              <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>{c('📞  {ad} kişisini ara', { ad: kayitli.acilKisiAd })}</ThemedText>
             </GradientDugme>
           </Belir>
         )}
@@ -189,13 +190,13 @@ export default function SaglikKartiEkrani() {
               onPress={() => setDuzenle(true)}
               accessibilityRole="button"
               style={[styles.ikincil, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
-              <ThemedText style={[styles.ikincilMetin, { color: t.primaryText }]}>✏️  Düzenle</ThemedText>
+              <ThemedText style={[styles.ikincilMetin, { color: t.primaryText }]}>{c('✏️  Düzenle')}</ThemedText>
             </Pressable>
             <Pressable
               onPress={sil}
               accessibilityRole="button"
               style={[styles.ikincil, { borderColor: t.border, backgroundColor: t.backgroundElement }]}>
-              <ThemedText style={[styles.ikincilMetin, { color: t.danger }]}>🗑️  Bilgilerimi sil</ThemedText>
+              <ThemedText style={[styles.ikincilMetin, { color: t.danger }]}>{c('🗑️  Bilgilerimi sil')}</ThemedText>
             </Pressable>
           </View>
         </Belir>
@@ -211,22 +212,22 @@ export default function SaglikKartiEkrani() {
     <Ekran>
       <Belir>
         <Panel style={styles.panel}>
-          <Etiket>Sağlık Kartı</Etiket>
-          <ThemedText style={styles.baslik}>{kayitli ? 'Bilgilerinizi düzenleyin' : 'Sağlık kartınızı oluşturun'}</ThemedText>
+          <Etiket>{c('Sağlık Kartı')}</Etiket>
+          <ThemedText style={styles.baslik}>{kayitli ? c('Bilgilerinizi düzenleyin') : c('Sağlık kartınızı oluşturun')}</ThemedText>
           <ThemedText style={[styles.aciklama, { color: t.textSecondary }]}>
-            Acil bir durumda yardım eden kişinin bilmesi gerekenler: alerjileriniz, kan grubunuz ve kime haber verileceği.
+            {c('Acil bir durumda yardım eden kişinin bilmesi gerekenler: alerjileriniz, kan grubunuz ve kime haber verileceği.')}
           </ThemedText>
 
           <View style={styles.ikili}>
             <View style={styles.flex}>
-              <Alan etiket="Ad" value={form.ad} onChangeText={degis('ad')} placeholder="Adınız" maxLength={60} autoComplete="given-name" />
+              <Alan etiket={c('Ad')} value={form.ad} onChangeText={degis('ad')} placeholder={c('Adınız')} maxLength={60} autoComplete="given-name" />
             </View>
             <View style={styles.flex}>
               <Alan
-                etiket="Soyad"
+                etiket={c('Soyad')}
                 value={form.soyad}
                 onChangeText={degis('soyad')}
-                placeholder="Soyadınız"
+                placeholder={c('Soyadınız')}
                 maxLength={60}
                 autoComplete="family-name"
               />
@@ -234,16 +235,16 @@ export default function SaglikKartiEkrani() {
           </View>
 
           <Alan
-            etiket="Alerjisi olduğu şeyler"
+            etiket={c('Alerjisi olduğu şeyler')}
             value={form.alerjiler}
             onChangeText={degis('alerjiler')}
-            placeholder="Ör. penisilin, fıstık, arı sokması. Yoksa boş bırakın."
+            placeholder={c('Ör. penisilin, fıstık, arı sokması. Yoksa boş bırakın.')}
             multiline
             maxLength={300}
           />
 
           <View style={styles.alan}>
-            <ThemedText style={[styles.alanEtiket, { color: t.textSecondary }]}>Kan grubu</ThemedText>
+            <ThemedText style={[styles.alanEtiket, { color: t.textSecondary }]}>{c('Kan grubu')}</ThemedText>
             <View style={styles.kanSecenekler}>
               {KAN_GRUPLARI.map((k) => {
                 const secili = form.kanGrubu === k;
@@ -261,7 +262,7 @@ export default function SaglikKartiEkrani() {
                         borderColor: secili ? t.primary : t.border,
                       },
                     ]}>
-                    <ThemedText style={[styles.kanSecenekMetin, { color: secili ? t.onPrimary : t.text }]}>{k}</ThemedText>
+                    <ThemedText style={[styles.kanSecenekMetin, { color: secili ? t.onPrimary : t.text }]}>{c(k)}</ThemedText>
                   </Pressable>
                 );
               })}
@@ -269,16 +270,16 @@ export default function SaglikKartiEkrani() {
           </View>
 
           <View style={[styles.ayrac, { backgroundColor: t.border }]} />
-          <ThemedText style={styles.altBaslik}>Acil durumda aranacak kişi</ThemedText>
+          <ThemedText style={styles.altBaslik}>{c('Acil durumda aranacak kişi')}</ThemedText>
           <Alan
-            etiket="Adı soyadı"
+            etiket={c('Adı soyadı')}
             value={form.acilKisiAd}
             onChangeText={degis('acilKisiAd')}
-            placeholder="Ör. Ayşe Yılmaz (annem)"
+            placeholder={c('Ör. Ayşe Yılmaz (annem)')}
             maxLength={80}
           />
           <Alan
-            etiket="Telefon numarası"
+            etiket={c('Telefon numarası')}
             value={form.acilKisiTelefon}
             onChangeText={degis('acilKisiTelefon')}
             placeholder="0532 000 00 00"
@@ -290,7 +291,7 @@ export default function SaglikKartiEkrani() {
           {hata !== '' && <ThemedText style={[styles.hata, { color: t.danger }]}>{hata}</ThemedText>}
 
           <GradientDugme onPress={kaydet}>
-            <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>💾  Kaydet</ThemedText>
+            <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>{c('💾  Kaydet')}</ThemedText>
           </GradientDugme>
           {kayitli && (
             <Pressable
@@ -300,7 +301,7 @@ export default function SaglikKartiEkrani() {
                 setDuzenle(false);
               }}
               style={styles.vazgec}>
-              <ThemedText style={[styles.vazgecMetin, { color: t.textSecondary }]}>Vazgeç</ThemedText>
+              <ThemedText style={[styles.vazgecMetin, { color: t.textSecondary }]}>{c('Vazgeç')}</ThemedText>
             </Pressable>
           )}
           {gizlilik}

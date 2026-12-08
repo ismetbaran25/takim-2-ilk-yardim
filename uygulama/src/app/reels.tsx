@@ -9,6 +9,7 @@ import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { KATEGORILER, reelSirasi, videolar, type Kategori } from '@/data/videolar';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 const KATEGORI_IKONU: Record<Kategori, string> = {
   'İlk Yardım': '🩹',
@@ -18,6 +19,7 @@ const KATEGORI_IKONU: Record<Kategori, string> = {
 
 function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
   const t = useTheme();
+  const c = useCeviri();
   const router = useRouter();
   const liste = videolar.filter((v) => v.kategori === kategori);
 
@@ -26,7 +28,7 @@ function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
       <Belir sira={sira}>
         <View style={[styles.kategori, { backgroundColor: t.primary, backgroundImage: t.gradient }]}>
           <ThemedText style={[styles.kategoriMetin, { color: t.onPrimary }]} numberOfLines={1}>
-            {KATEGORI_IKONU[kategori]} {kategori}
+            {KATEGORI_IKONU[kategori]} {c(kategori)}
           </ThemedText>
         </View>
       </Belir>
@@ -35,7 +37,7 @@ function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
         <Belir sira={sira + 1}>
           <View style={[styles.reel, styles.yakinda, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
             <ThemedText style={styles.yakindaIkon}>🎬</ThemedText>
-            <ThemedText style={[styles.yakindaMetin, { color: t.primaryText }]}>Yakında</ThemedText>
+            <ThemedText style={[styles.yakindaMetin, { color: t.primaryText }]}>{c('Yakında')}</ThemedText>
           </View>
         </Belir>
       )}
@@ -47,7 +49,7 @@ function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
             <Belir key={v.baslik} sira={sira + i + 1}>
               <View style={[styles.reel, styles.yakinda, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
                 <ThemedText style={styles.yakindaIkon}>🎬</ThemedText>
-                <ThemedText style={[styles.yakindaMetin, { color: t.primaryText }]}>Yakında</ThemedText>
+                <ThemedText style={[styles.yakindaMetin, { color: t.primaryText }]}>{c('Yakında')}</ThemedText>
                 <ThemedText style={styles.yakindaBaslik} numberOfLines={3}>
                   {v.baslik}
                 </ThemedText>
@@ -61,7 +63,7 @@ function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
             <Pressable
               onPress={() => router.push({ pathname: '/izle', params: { i: String(sira2) } })}
               accessibilityRole="button"
-              accessibilityLabel={`${v.baslik} videosunu izle`}
+              accessibilityLabel={c('{b} videosunu izle', { b: v.baslik })}
               style={({ pressed }) => [
                 styles.reel,
                 { backgroundColor: '#111', boxShadow: t.panelShadow, transform: [{ scale: pressed ? 0.96 : 1 }] },
@@ -93,14 +95,15 @@ function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
 
 export default function Reels() {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <Ekran>
       <Belir>
         <Panel style={styles.ust}>
-          <Etiket>Takım 2 · Reels</Etiket>
-          <ThemedText style={styles.ustBaslik}>Kaydır, izle, öğren</ThemedText>
+          <Etiket>{c('Takım 2 · Reels')}</Etiket>
+          <ThemedText style={styles.ustBaslik}>{c('Kaydır, izle, öğren')}</ThemedText>
           <ThemedText style={[styles.ustAciklama, { color: t.textSecondary }]}>
-            Bir videoya dokunun; tam ekranda yukarı-aşağı kaydırarak diğer videolara geçin.
+            {c('Bir videoya dokunun; tam ekranda yukarı-aşağı kaydırarak diğer videolara geçin.')}
           </ThemedText>
         </Panel>
       </Belir>

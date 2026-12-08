@@ -4,17 +4,18 @@
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Props = { onCek: (jpegDataUrl: string) => void };
 
 export default function KameraCek(_: Props) {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <View style={[styles.kutu, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
       <ThemedText style={styles.ikon}>📷</ThemedText>
       <ThemedText style={[styles.metin, { color: t.primaryText }]}>
-        Kamera şimdilik yalnızca web sürümünde çalışıyor. Telefonunuzun tarayıcısından takim-2-ilk-yardim.expo.app adresini
-        açarak kullanabilirsiniz.
+        {c('Kamera şimdilik yalnızca web sürümünde çalışıyor. Telefonunuzun tarayıcısından takim-2-ilk-yardim.expo.app adresini açarak kullanabilirsiniz.')}
       </ThemedText>
     </View>
   );

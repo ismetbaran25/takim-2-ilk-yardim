@@ -6,16 +6,18 @@ import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { KANAL_URL, kapakGorseli, videolar, type Video } from '@/data/videolar';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 function VideoKarti({ video }: { video: Video }) {
   const t = useTheme();
+  const c = useCeviri();
   const kapak = video.url ? kapakGorseli(video.url) : null;
 
   if (!video.url) {
     return (
       <View style={[styles.kart, styles.yakinda, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
         <ThemedText style={styles.yakindaIkon}>🎬</ThemedText>
-        <ThemedText style={[styles.yakindaEtiket, { color: t.primaryText }]}>Yakında</ThemedText>
+        <ThemedText style={[styles.yakindaEtiket, { color: t.primaryText }]}>{c('Yakında')}</ThemedText>
         <ThemedText style={styles.yakindaBaslik}>{video.baslik}</ThemedText>
         <ThemedText style={[styles.yakindaAciklama, { color: t.textSecondary }]}>{video.aciklama}</ThemedText>
       </View>
@@ -26,7 +28,7 @@ function VideoKarti({ video }: { video: Video }) {
     <Pressable
       onPress={() => Linking.openURL(video.url)}
       accessibilityRole="link"
-      accessibilityLabel={`${video.baslik} videosunu YouTube'da aç`}
+      accessibilityLabel={c("{b} videosunu YouTube'da aç", { b: video.baslik })}
       style={({ pressed }) => [
         styles.kart,
         { backgroundColor: '#111', boxShadow: t.panelShadow, transform: [{ scale: pressed ? 0.97 : 1 }] },
@@ -40,7 +42,7 @@ function VideoKarti({ video }: { video: Video }) {
         ]}
       />
       <View style={[styles.shorts, { backgroundColor: t.primary }]}>
-        <ThemedText style={styles.shortsMetin}>▶ Shorts</ThemedText>
+        <ThemedText style={styles.shortsMetin}>{c('▶ Shorts')}</ThemedText>
       </View>
       <View style={[styles.oynat, { backgroundColor: t.primary, boxShadow: t.buttonShadow }]}>
         <ThemedText style={styles.oynatIkon}>▶</ThemedText>
@@ -59,14 +61,15 @@ function VideoKarti({ video }: { video: Video }) {
 
 export default function Videolar() {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <Ekran>
       <Belir>
         <Panel style={styles.ust}>
-          <Etiket>Takım 2 · YouTube</Etiket>
-          <ThemedText style={styles.ustBaslik}>Kısa videolarla ilk yardım</ThemedText>
+          <Etiket>{c('Takım 2 · YouTube')}</Etiket>
+          <ThemedText style={styles.ustBaslik}>{c('Kısa videolarla ilk yardım')}</ThemedText>
           <ThemedText style={[styles.ustAciklama, { color: t.textSecondary }]}>
-            {"Bir dakikadan kısa videolarla en sık karşılaşılan durumları öğrenin. Videoya dokununca YouTube'da açılır."}
+            {c("Bir dakikadan kısa videolarla en sık karşılaşılan durumları öğrenin. Videoya dokununca YouTube'da açılır.")}
           </ThemedText>
         </Panel>
       </Belir>
@@ -83,7 +86,7 @@ export default function Videolar() {
 
       <Belir sira={4}>
         <GradientDugme onPress={() => Linking.openURL(KANAL_URL)}>
-          <ThemedText style={[styles.kanalMetin, { color: t.onPrimary }]}>📺  YouTube kanalımıza gidin</ThemedText>
+          <ThemedText style={[styles.kanalMetin, { color: t.onPrimary }]}>{c('📺  YouTube kanalımıza gidin')}</ThemedText>
         </GradientDugme>
       </Belir>
 

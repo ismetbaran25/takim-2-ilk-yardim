@@ -8,11 +8,13 @@ import { ThemedText } from '@/components/themed-text';
 import type { CiddiVaka } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
 import { ara112 } from '@/lib/acil';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Props = { vaka: CiddiVaka; kartBaglantisi?: boolean };
 
 export default function AcilUyari({ vaka, kartBaglantisi = true }: Props) {
   const t = useTheme();
+  const c = useCeviri();
   const [nabiz] = useState(() => new Animated.Value(0));
 
   // 112 düğmesi hafifçe nabız gibi atar ki gözden kaçmasın.
@@ -35,22 +37,23 @@ export default function AcilUyari({ vaka, kartBaglantisi = true }: Props) {
       <View style={styles.ust}>
         <ThemedText style={styles.ikon}>🚨</ThemedText>
         <View style={styles.flex}>
-          <ThemedText style={[styles.etiket, { color: t.onPrimary }]}>ACİL DURUM</ThemedText>
-          <ThemedText style={[styles.baslik, { color: t.onPrimary }]}>Hemen 112 ile iletişime geçin</ThemedText>
+          <ThemedText style={[styles.etiket, { color: t.onPrimary }]}>{c('ACİL DURUM')}</ThemedText>
+          <ThemedText style={[styles.baslik, { color: t.onPrimary }]}>{c('Hemen 112 ile iletişime geçin')}</ThemedText>
         </View>
       </View>
       <ThemedText style={[styles.aciklama, { color: t.onPrimary }]}>
-        Anlattığınız durum ({vaka.durum.toLocaleLowerCase('tr')}) hayati tehlike taşıyabilir. Önce 112&apos;yi arayın;
-        görevlinin söylediklerini uygulayın.
+        {c("Anlattığınız durum ({durum}) hayati tehlike taşıyabilir. Önce 112'yi arayın; görevlinin söylediklerini uygulayın.", {
+          durum: vaka.durum.toLocaleLowerCase('tr'),
+        })}
       </ThemedText>
 
       <Animated.View style={{ transform: [{ scale: nabiz.interpolate({ inputRange: [0, 1], outputRange: [1, 1.03] }) }] }}>
         <Pressable
           onPress={ara112}
           accessibilityRole="button"
-          accessibilityLabel="112 Acil Çağrı Merkezini ara"
+          accessibilityLabel={c('112 Acil Çağrı Merkezini ara')}
           style={({ pressed }) => [styles.araDugme, { opacity: pressed ? 0.85 : 1 }]}>
-          <ThemedText style={[styles.araMetin, { color: t.primary }]}>📞  112&apos;yi Ara</ThemedText>
+          <ThemedText style={[styles.araMetin, { color: t.primary }]}>{c("📞  112'yi Ara")}</ThemedText>
         </Pressable>
       </Animated.View>
 
@@ -58,7 +61,7 @@ export default function AcilUyari({ vaka, kartBaglantisi = true }: Props) {
         <Link href={{ pathname: '/cards/[id]', params: { id: String(vaka.id) } }} asChild>
           <Pressable accessibilityRole="link" style={styles.kartLink}>
             <ThemedText style={[styles.kartLinkMetin, { color: t.onPrimary }]}>
-              Beklerken ne yapmalı? “{vaka.durum}” kartını aç ›
+              {c('Beklerken ne yapmalı? “{durum}” kartını aç ›', { durum: vaka.durum })}
             </ThemedText>
           </Pressable>
         </Link>

@@ -4,21 +4,23 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { ara112 } from '@/lib/acil';
+import { useCeviri } from '@/lib/ayarlar';
 
 export default function AcilSerit() {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <Pressable
       onPress={ara112}
       accessibilityRole="button"
-      accessibilityLabel="112 Acil Çağrı Merkezini ara"
+      accessibilityLabel={c('112 Acil Çağrı Merkezini ara')}
       style={({ pressed }) => [
         styles.serit,
         { backgroundColor: t.backgroundElement, borderColor: t.primary, transform: [{ scale: pressed ? 0.98 : 1 }] },
       ]}>
       <View style={styles.sol}>
-        <ThemedText style={[styles.baslik, { color: t.danger }]}>Acil durumda hemen arayın</ThemedText>
-        <ThemedText style={[styles.alt, { color: t.textSecondary }]}>Bilinç kaybı, nefes almama, ciddi kanama</ThemedText>
+        <ThemedText style={[styles.baslik, { color: t.danger }]}>{c('Acil durumda hemen arayın')}</ThemedText>
+        <ThemedText style={[styles.alt, { color: t.textSecondary }]}>{c('Bilinç kaybı, nefes almama, ciddi kanama')}</ThemedText>
       </View>
       <View style={[styles.rozet, { backgroundColor: t.primary, backgroundImage: t.gradient }]}>
         <ThemedText style={[styles.rozetMetin, { color: t.onPrimary }]}>112</ThemedText>

@@ -4,9 +4,11 @@ import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { useBirimAcik } from '@/lib/birim';
+import { useCeviri } from '@/lib/ayarlar';
 
 export default function BirimDurumu() {
   const t = useTheme();
+  const c = useCeviri();
   const acik = useBirimAcik();
   if (acik === null) return null;
 
@@ -15,7 +17,7 @@ export default function BirimDurumu() {
   return (
     <View style={[styles.rozet, { backgroundColor: zemin }]}>
       <View style={[styles.nokta, { backgroundColor: renk }]} />
-      <ThemedText style={[styles.metin, { color: renk }]}>{acik ? 'Şu an açık' : 'Şu an kapalı'}</ThemedText>
+      <ThemedText style={[styles.metin, { color: renk }]}>{acik ? c('Şu an açık') : c('Şu an kapalı')}</ThemedText>
     </View>
   );
 }

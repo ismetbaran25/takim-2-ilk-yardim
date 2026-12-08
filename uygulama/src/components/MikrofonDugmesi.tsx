@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Props = { dinliyor: boolean; onBaslat: () => void; onDurdur: () => void; boyut?: number };
 
 export default function MikrofonDugmesi({ dinliyor, onBaslat, onDurdur, boyut = 44 }: Props) {
   const t = useTheme();
+  const c = useCeviri();
   const [nabiz] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function MikrofonDugmesi({ dinliyor, onBaslat, onDurdur, boyut = 
     <Pressable
       onPress={dinliyor ? onDurdur : onBaslat}
       accessibilityRole="button"
-      accessibilityLabel={dinliyor ? 'Dinlemeyi durdur' : 'Sesle yaz'}
+      accessibilityLabel={dinliyor ? c('Dinlemeyi durdur') : c('Sesle yaz')}
       accessibilityState={{ selected: dinliyor }}
       hitSlop={6}
       style={{ width: boyut, height: boyut }}>

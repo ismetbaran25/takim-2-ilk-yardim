@@ -6,18 +6,20 @@ import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
 import { birim, birimiAra, birimNumarasi } from '@/lib/birim';
+import { useCeviri } from '@/lib/ayarlar';
 
 // Hızlı erişim kutusu: küçük, üç sütunlu ızgarada; açıklama ekran okuyucuya ipucu olarak verilir.
 function MenuKarti({ href, ikon, baslik, aciklama }: { href: Href; ikon: string; baslik: string; aciklama: string }) {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <Link href={href} asChild>
-      <PanelDugme style={styles.menuKarti} accessibilityLabel={baslik} accessibilityHint={aciklama}>
+      <PanelDugme style={styles.menuKarti} accessibilityLabel={c(baslik)} accessibilityHint={c(aciklama)}>
         <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
           <ThemedText style={styles.ikon}>{ikon}</ThemedText>
         </View>
         <ThemedText style={styles.menuBaslik} numberOfLines={1}>
-          {baslik}
+          {c(baslik)}
         </ThemedText>
       </PanelDugme>
     </Link>
@@ -26,6 +28,7 @@ function MenuKarti({ href, ikon, baslik, aciklama }: { href: Href; ikon: string;
 
 export default function AnaSayfa() {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <Ekran>
       {/* Kırmızı giriş bloğu */}
@@ -34,15 +37,15 @@ export default function AnaSayfa() {
           <View style={styles.heroUst}>
             <View style={styles.heroEtiket}>
               <View style={[styles.heroNokta, { backgroundColor: t.onPrimary }]} />
-              <ThemedText style={[styles.heroEtiketMetin, { color: t.onPrimary }]}>Takım 2 · Kampüs Sağlık</ThemedText>
+              <ThemedText style={[styles.heroEtiketMetin, { color: t.onPrimary }]}>{c('Takım 2 · Kampüs Sağlık')}</ThemedText>
             </View>
             <IlkYardimIsareti boyut={52} ters />
           </View>
           <ThemedText style={[styles.heroBaslik, { color: t.onPrimary }]}>
-            İlk yardım bilgisi,{'\n'}her an yanınızda.
+            {c('İlk yardım bilgisi,\nher an yanınızda.')}
           </ThemedText>
           <ThemedText style={styles.heroAlt}>
-            Adım adım ilk yardım kartları, sağlık birimi bilgisi ve kartlara dayanarak yanıt veren asistan.
+            {c('Adım adım ilk yardım kartları, sağlık birimi bilgisi ve kartlara dayanarak yanıt veren asistan.')}
           </ThemedText>
           <Link href="/sor" asChild>
             <Pressable
@@ -50,14 +53,14 @@ export default function AnaSayfa() {
                 styles.heroDugme,
                 { backgroundColor: t.onPrimary, transform: [{ scale: pressed ? 0.97 : 1 }] },
               ]}>
-              <ThemedText style={[styles.heroDugmeMetin, { color: t.primaryText }]}>💬  Asistana Sor</ThemedText>
+              <ThemedText style={[styles.heroDugmeMetin, { color: t.primaryText }]}>{c('💬  Asistana Sor')}</ThemedText>
             </Pressable>
           </Link>
         </View>
       </Belir>
 
       <Belir sira={2}>
-        <BolumBasligi>Hızlı erişim</BolumBasligi>
+        <BolumBasligi>{c('Hızlı erişim')}</BolumBasligi>
       </Belir>
       <Belir sira={3}>
         <View style={styles.hizliIzgara}>
@@ -69,12 +72,12 @@ export default function AnaSayfa() {
           <MenuKarti href="/canta-kontrol" ikon="🧰" baslik="Çanta Kontrolü" aciklama="Çantanın fotoğrafını çekin, eksikleri görün" />
           <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
           <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="YouTube Shorts videolarımız" />
-          <MenuKarti href="/ayarlar" ikon="⚙️" baslik="Ayarlar" aciklama="Büyük yazı modu" />
+          <MenuKarti href="/ayarlar" ikon="⚙️" baslik="Ayarlar" aciklama="Büyük yazı, koyu mod ve dil" />
         </View>
       </Belir>
 
       <Belir sira={7}>
-        <BolumBasligi>Sağlık birimi</BolumBasligi>
+        <BolumBasligi>{c('Sağlık birimi')}</BolumBasligi>
       </Belir>
       <Belir sira={8}>
         <View style={[styles.birim, { backgroundColor: t.backgroundElement, borderColor: t.border, boxShadow: t.panelShadow }]}>
@@ -83,18 +86,18 @@ export default function AnaSayfa() {
               <ThemedText style={styles.birimBaslik}>🏥  {birim.ad}</ThemedText>
               <ThemedText style={[styles.birimSatir, { color: t.textSecondary }]}>🕘  {birim.saatler}</ThemedText>
               <BirimDurumu />
-              <ThemedText style={[styles.birimDetay, { color: t.primaryText }]}>Konum ve iletişim ›</ThemedText>
+              <ThemedText style={[styles.birimDetay, { color: t.primaryText }]}>{c('Konum ve iletişim ›')}</ThemedText>
             </Pressable>
           </Link>
           {birimNumarasi !== '' && (
             <Pressable
               onPress={birimiAra}
-              accessibilityLabel="Sağlık birimini ara"
+              accessibilityLabel={c('Sağlık birimini ara')}
               style={({ pressed }) => [
                 styles.araDugme,
                 { backgroundColor: t.primary, backgroundImage: t.gradient, transform: [{ scale: pressed ? 0.96 : 1 }] },
               ]}>
-              <ThemedText style={[styles.araMetin, { color: t.onPrimary }]}>📞  Ara</ThemedText>
+              <ThemedText style={[styles.araMetin, { color: t.onPrimary }]}>{c('📞  Ara')}</ThemedText>
             </Pressable>
           )}
         </View>

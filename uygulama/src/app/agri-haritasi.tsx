@@ -21,14 +21,16 @@ import {
 import { ciddiVakalar } from '@/data/ciddiVakalar';
 import { kartlar } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
 function VucutFiguru({ secili, sec }: { secili: Bolge | null; sec: (b: Bolge) => void }) {
   const t = useTheme();
+  const c = useCeviri();
   const [uzerinde, setUzerinde] = useState<string | null>(null);
 
   return (
     <View style={styles.figurSarici}>
-      <ThemedText style={[styles.yon, { color: t.textSecondary }]}>Sağ</ThemedText>
+      <ThemedText style={[styles.yon, { color: t.textSecondary }]}>{c('Sağ')}</ThemedText>
       <View style={{ width: FIGUR_GENISLIK, height: FIGUR_YUKSEKLIK }}>
         {BOLGELER.map((b) => {
           const seciliMi = secili?.id === b.id;
@@ -41,7 +43,7 @@ function VucutFiguru({ secili, sec }: { secili: Bolge | null; sec: (b: Bolge) =>
               onHoverIn={() => setUzerinde(b.id)}
               onHoverOut={() => setUzerinde(null)}
               accessibilityRole="button"
-              accessibilityLabel={b.ad}
+              accessibilityLabel={c(b.ad)}
               accessibilityState={{ selected: seciliMi }}
               style={[
                 styles.bolge,
@@ -61,13 +63,15 @@ function VucutFiguru({ secili, sec }: { secili: Bolge | null; sec: (b: Bolge) =>
           );
         })}
       </View>
-      <ThemedText style={[styles.yon, { color: t.textSecondary }]}>Sol</ThemedText>
+      <ThemedText style={[styles.yon, { color: t.textSecondary }]}>{c('Sol')}</ThemedText>
     </View>
   );
 }
 
 function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
   const t = useTheme();
+  const c = useCeviri();
+  const { dil } = useAyarlar();
   const { oneri } = agri;
 
   const acilVaka = oneri.acilVakaId ? ciddiVakalar.find((v) => v.id === oneri.acilVakaId) : undefined;
@@ -83,13 +87,16 @@ function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
           <ThemedText style={styles.oneriIkonMetin}>🩹</ThemedText>
         </View>
         <View style={styles.flex}>
-          <ThemedText style={[styles.oneriEtiket, { color: t.primaryText }]}>{bolge.ad.toLocaleUpperCase('tr')}</ThemedText>
-          <ThemedText style={styles.oneriBaslik}>{agri.ad}: ne yapabilirsiniz?</ThemedText>
+          <ThemedText style={[styles.oneriEtiket, { color: t.primaryText }]}>{c(bolge.ad).toLocaleUpperCase(dil)}</ThemedText>
+          <ThemedText style={styles.oneriBaslik}>{c('{a}: ne yapabilirsiniz?', { a: c(agri.ad) })}</ThemedText>
         </View>
       </View>
 
+      {dil !== 'tr' && (
+        <ThemedText style={[styles.not, { color: t.textSecondary }]}>{c('Bu bölümün içeriği şimdilik yalnızca Türkçe.')}</ThemedText>
+      )}
       <View style={[styles.kutu, { backgroundColor: t.successSoft, borderColor: t.success }]}>
-        <ThemedText style={[styles.kutuBaslik, { color: t.success }]}>✅  Ne yapılır</ThemedText>
+        <ThemedText style={[styles.kutuBaslik, { color: t.success }]}>{c('✅  Ne yapılır')}</ThemedText>
         {oneri.yapilir.map((a, i) => (
           <View key={i} style={styles.adim}>
             <View style={[styles.adimNo, { borderColor: t.success }]}>
@@ -101,7 +108,7 @@ function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
       </View>
 
       <View style={[styles.kutu, { backgroundColor: t.warningSoft, borderColor: t.warning }]}>
-        <ThemedText style={[styles.kutuBaslik, { color: t.warning }]}>⛔  Ne yapılmaz</ThemedText>
+        <ThemedText style={[styles.kutuBaslik, { color: t.warning }]}>{c('⛔  Ne yapılmaz')}</ThemedText>
         {oneri.yapilmaz.map((a, i) => (
           <ThemedText key={i} style={styles.adimMetin}>
             •  {a}
@@ -111,7 +118,7 @@ function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
 
       <View style={[styles.kutu, { backgroundColor: t.dangerSoft, borderColor: t.danger }]}>
         <ThemedText style={[styles.kutuBaslik, { color: t.danger }]}>
-          {acilIfade ? '🚑  Ne zaman sağlık birimi / 112' : '🏥  Ne zaman sağlık birimi'}
+          {acilIfade ? c('🚑  Ne zaman sağlık birimi / 112') : c('🏥  Ne zaman sağlık birimi')}
         </ThemedText>
         <ThemedText style={styles.adimMetin}>{oneri.neZaman}</ThemedText>
       </View>
@@ -120,7 +127,7 @@ function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
         <Link href={{ pathname: '/cards/[id]', params: { id: String(ilgiliKart.id) } }} asChild>
           <PanelDugme style={styles.kartLink}>
             <ThemedText style={styles.flex}>
-              📇  İlgili ilk yardım kartı: <ThemedText style={styles.kalin}>{ilgiliKart.durum}</ThemedText>
+              {c('📇  İlgili ilk yardım kartı: ')}<ThemedText style={styles.kalin}>{ilgiliKart.durum}</ThemedText>
             </ThemedText>
             <ThemedText style={[styles.ok, { color: t.primaryText }]}>›</ThemedText>
           </PanelDugme>
@@ -128,7 +135,7 @@ function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
       )}
 
       <ThemedText style={[styles.not, { color: t.textSecondary }]}>
-        Bu öneriler genel ilk yardım bilgisidir; tanı ya da tedavi yerine geçmez. Ağrı geçmezse sağlık birimine başvurun.
+        {c('Bu öneriler genel ilk yardım bilgisidir; tanı ya da tedavi yerine geçmez. Ağrı geçmezse sağlık birimine başvurun.')}
       </ThemedText>
     </Panel>
   );
@@ -136,6 +143,7 @@ function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
 
 export default function AgriHaritasi() {
   const t = useTheme();
+  const c = useCeviri();
   const [bolge, setBolge] = useState<Bolge | null>(null);
   const [agri, setAgri] = useState<AgriTuru | null>(null);
 
@@ -152,10 +160,10 @@ export default function AgriHaritasi() {
     <Ekran>
       <Belir>
         <Panel style={styles.panel}>
-          <Etiket>Ağrı Haritası · Prototip</Etiket>
-          <ThemedText style={styles.baslik}>Neresi ağrıyor?</ThemedText>
+          <Etiket>{c('Ağrı Haritası · Prototip')}</Etiket>
+          <ThemedText style={styles.baslik}>{c('Neresi ağrıyor?')}</ThemedText>
           <ThemedText style={[styles.aciklama, { color: t.textSecondary }]}>
-            Figürde ağrıyan bölgeye dokunun, ardından ağrının türünü seçin. Altta o bölge için öneri kartı çıkar.
+            {c('Figürde ağrıyan bölgeye dokunun, ardından ağrının türünü seçin. Altta o bölge için öneri kartı çıkar.')}
           </ThemedText>
 
           <VucutFiguru secili={bolge} sec={bolgeSec} />
@@ -172,7 +180,7 @@ export default function AgriHaritasi() {
               { opacity: pressed ? 0.8 : 1 },
             ]}>
             <ThemedText style={[styles.sirtMetin, { color: bolge?.id === SIRT.id ? t.onPrimary : t.primaryText }]}>
-              ↩︎  Sırt ve bel
+              {c('↩︎  Sırt ve bel')}
             </ThemedText>
           </Pressable>
         </Panel>
@@ -180,7 +188,7 @@ export default function AgriHaritasi() {
 
       {bolge && (
         <Belir key={bolge.id}>
-          <BolumBasligi>{`${bolge.ad}: ağrı türü`}</BolumBasligi>
+          <BolumBasligi>{c('{b}: ağrı türü', { b: c(bolge.ad) })}</BolumBasligi>
           <View style={styles.secenekler}>
             {secenekler.map((a) => {
               const secili = agri?.id === a.id && agri.ad === a.ad;
@@ -199,9 +207,9 @@ export default function AgriHaritasi() {
                       transform: [{ scale: pressed ? 0.97 : 1 }],
                     },
                   ]}>
-                  <ThemedText style={[styles.secenekAd, { color: secili ? t.onPrimary : t.text }]}>{a.ad}</ThemedText>
+                  <ThemedText style={[styles.secenekAd, { color: secili ? t.onPrimary : t.text }]}>{c(a.ad)}</ThemedText>
                   <ThemedText style={[styles.secenekAciklama, { color: secili ? t.onPrimary : t.textSecondary }]}>
-                    {a.aciklama}
+                    {c(a.aciklama)}
                   </ThemedText>
                 </Pressable>
               );

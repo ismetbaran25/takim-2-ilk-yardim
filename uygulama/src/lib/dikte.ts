@@ -4,6 +4,7 @@
 // Not: Tarayıcı, konuşmayı metne çevirmek için sesi kendi sunucusuna (Google veya Apple) gönderebilir.
 import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
+import { DILLER, c, gecerliDiliAl } from '@/i18n/diller';
 
 type TanimaSonucu = { isFinal: boolean; 0: { transcript: string } };
 type TanimaOlayi = { resultIndex: number; results: ArrayLike<TanimaSonucu> };
@@ -62,7 +63,8 @@ export function useDikte(metniYaz: (metin: string) => void) {
     const Sinif = tanimaSinifi();
     if (!Sinif || dinliyor) return;
     const r = new Sinif();
-    r.lang = 'tr-TR';
+    // Konuşma tanıma dili, uygulamanın seçili diline uyar.
+    r.lang = DILLER.find((d) => d.id === gecerliDiliAl())?.konusma ?? 'tr-TR';
     r.interimResults = true; // konuşurken metin canlı olarak görünsün
     r.continuous = false; // kullanıcı susunca kendiliğinden durur
     r.onresult = (olay) => {
@@ -71,7 +73,7 @@ export function useDikte(metniYaz: (metin: string) => void) {
       geriCagri.current(metin.trim());
     };
     r.onerror = (olay) => {
-      if (olay.error !== 'aborted') setHata(HATA_METINLERI[olay.error] ?? 'Ses tanıma şu an çalışmıyor.');
+      if (olay.error !== 'aborted') setHata(c(HATA_METINLERI[olay.error] ?? 'Ses tanıma şu an çalışmıyor.'));
     };
     r.onend = () => {
       setDinliyor(false);
@@ -83,7 +85,7 @@ export function useDikte(metniYaz: (metin: string) => void) {
       r.start();
       setDinliyor(true);
     } catch {
-      setHata('Ses tanıma başlatılamadı.');
+      setHata(c('Ses tanıma başlatılamadı.'));
       tanima.current = null;
     }
   }

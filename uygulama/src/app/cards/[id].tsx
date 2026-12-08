@@ -8,6 +8,7 @@ import { kartlar } from '@/data/kartlar';
 import benzerler from '@/data/benzerler.json';
 import { ciddiVakalar } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Ton = 'success' | 'warning' | 'danger' | 'notr';
 type Bolum = { baslik: string; govde: string; ton: Ton; ikon: string };
@@ -61,13 +62,14 @@ function Govde({ metin, renk }: { metin: string; renk: string }) {
 
 export default function KartDetay() {
   const t = useTheme();
+  const c = useCeviri();
   const { id } = useLocalSearchParams<{ id: string }>();
   const kart = kartlar.find((k) => String(k.id) === id);
 
   if (!kart) {
     return (
       <Ekran>
-        <ThemedText>Kart bulunamadı.</ThemedText>
+        <ThemedText>{c('Kart bulunamadı.')}</ThemedText>
       </Ekran>
     );
   }
@@ -92,7 +94,7 @@ export default function KartDetay() {
       <Stack.Screen options={{ title: kart.durum }} />
       <Belir>
         <View style={styles.ust}>
-          <Etiket>İlk yardım kartı</Etiket>
+          <Etiket>{c('İlk yardım kartı')}</Etiket>
           <ThemedText style={styles.baslik}>{kart.durum}</ThemedText>
         </View>
       </Belir>
@@ -119,11 +121,11 @@ export default function KartDetay() {
         );
       })}
 
-      <ThemedText style={[styles.kaynak, { color: t.textSecondary }]}>📚  Kaynak: {kart.kaynak}</ThemedText>
+      <ThemedText style={[styles.kaynak, { color: t.textSecondary }]}>{c('📚  Kaynak: {k}', { k: kart.kaynak })}</ThemedText>
 
       {benzerKartlar.length > 0 && (
         <>
-          <BolumBasligi>Benzer kartlar</BolumBasligi>
+          <BolumBasligi>{c('Benzer kartlar')}</BolumBasligi>
           {benzerKartlar.map((b, i) => (
             <Belir key={String(b.id)} sira={i + 4}>
               <Link href={`/cards/${b.id}`} asChild>

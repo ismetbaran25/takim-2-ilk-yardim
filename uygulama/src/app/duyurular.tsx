@@ -8,6 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import veri from '@/data/veri.json';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Duyuru = { id: string; baslik: string; tarih: string; metin: string };
 
@@ -29,6 +30,7 @@ function DuyuruKarti({ duyuru, enYeni }: { duyuru: Duyuru; enYeni: boolean }) {
   const t = useTheme();
   const [acik, setAcik] = useState(false);
   const { gun, ay, yil } = tarihParcala(duyuru.tarih);
+  const c = useCeviri();
 
   return (
     <Pressable
@@ -46,20 +48,20 @@ function DuyuruKarti({ duyuru, enYeni }: { duyuru: Duyuru; enYeni: boolean }) {
       ]}>
       <View style={[styles.tarih, { backgroundColor: t.primarySoft }]}>
         <ThemedText style={[styles.tarihGun, { color: t.primary }]}>{gun}</ThemedText>
-        <ThemedText style={[styles.tarihAy, { color: t.primaryText }]}>{ay}</ThemedText>
+        <ThemedText style={[styles.tarihAy, { color: t.primaryText }]}>{c(ay)}</ThemedText>
         <ThemedText style={[styles.tarihYil, { color: t.textSecondary }]}>{yil}</ThemedText>
       </View>
       <View style={styles.govde}>
         {enYeni && (
           <View style={[styles.yeni, { backgroundColor: t.primary }]}>
-            <ThemedText style={[styles.yeniMetin, { color: t.onPrimary }]}>EN YENİ</ThemedText>
+            <ThemedText style={[styles.yeniMetin, { color: t.onPrimary }]}>{c('EN YENİ')}</ThemedText>
           </View>
         )}
         <ThemedText style={styles.baslik}>{duyuru.baslik}</ThemedText>
         <ThemedText style={[styles.metin, { color: t.textSecondary }]} numberOfLines={acik ? undefined : 3}>
           {duyuru.metin}
         </ThemedText>
-        <ThemedText style={[styles.devam, { color: t.primaryText }]}>{acik ? 'Daha az göster' : 'Devamını oku'}</ThemedText>
+        <ThemedText style={[styles.devam, { color: t.primaryText }]}>{acik ? c('Daha az göster') : c('Devamını oku')}</ThemedText>
       </View>
     </Pressable>
   );
@@ -67,14 +69,15 @@ function DuyuruKarti({ duyuru, enYeni }: { duyuru: Duyuru; enYeni: boolean }) {
 
 export default function Duyurular() {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <Ekran>
       <Belir>
         <Panel style={styles.ust}>
-          <Etiket>Kampüs Sağlık Birimi</Etiket>
-          <ThemedText style={styles.ustBaslik}>Duyurular</ThemedText>
+          <Etiket>{c('Kampüs Sağlık Birimi')}</Etiket>
+          <ThemedText style={styles.ustBaslik}>{c('Duyurular')}</ThemedText>
           <ThemedText style={[styles.ustAciklama, { color: t.textSecondary }]}>
-            Sağlık biriminden en güncel duyurular en üstte. Ayrıntı için duyuruya dokunun.
+            {c('Sağlık biriminden en güncel duyurular en üstte. Ayrıntı için duyuruya dokunun.')}
           </ThemedText>
         </Panel>
       </Belir>
@@ -83,9 +86,9 @@ export default function Duyurular() {
         <Belir sira={1}>
           <View style={[styles.bos, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
             <ThemedText style={styles.bosIkon}>📭</ThemedText>
-            <ThemedText style={styles.bosBaslik}>Henüz duyuru yok</ThemedText>
+            <ThemedText style={styles.bosBaslik}>{c('Henüz duyuru yok')}</ThemedText>
             <ThemedText style={[styles.bosMetin, { color: t.textSecondary }]}>
-              Sağlık birimi yeni bir duyuru yayınladığında burada görünecek.
+              {c('Sağlık birimi yeni bir duyuru yayınladığında burada görünecek.')}
             </ThemedText>
           </View>
         </Belir>

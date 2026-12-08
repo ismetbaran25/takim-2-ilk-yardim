@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 import veri from '@/data/veri.json';
+import { c } from '@/i18n/diller';
 import { onayIste } from '@/lib/onay';
 
 export const birim = veri.birim;
@@ -13,7 +14,7 @@ export const birimEposta = birim.iletisim.match(/E-posta:\s*([^\s()]+@[^\s()]+)/
 
 export function birimiAra() {
   if (!birimNumarasi) return;
-  onayIste(`${birim.ad} aranacak (${birim.saatler}). Devam etmek istiyor musunuz?`, () => {
+  onayIste(c('{ad} aranacak ({saatler}). Devam etmek istiyor musunuz?', { ad: birim.ad, saatler: birim.saatler }), () => {
     Linking.openURL(`tel:${birimNumarasi}`);
   });
 }

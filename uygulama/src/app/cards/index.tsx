@@ -8,7 +8,7 @@ import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import { kartlar } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
-import { useYaziOlcegi } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri, useYaziOlcegi } from '@/lib/ayarlar';
 import { acilVakaBul, ciddiMi } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
 
@@ -22,6 +22,8 @@ const kucuk = (s: string) => s.toLocaleLowerCase('tr');
 
 export default function KartListesi() {
   const t = useTheme();
+  const c = useCeviri();
+  const { dil } = useAyarlar();
   const olcek = useYaziOlcegi();
   const [arama, setArama] = useState('');
   const [odak, setOdak] = useState(false);
@@ -36,7 +38,7 @@ export default function KartListesi() {
 
   return (
     <View style={[styles.flex, { backgroundColor: t.background, backgroundImage: t.glow }]}>
-      <Stack.Screen options={{ title: 'İlk Yardım Kartları' }} />
+      <Stack.Screen options={{ title: c('İlk Yardım Kartları') }} />
       <FlatList
         data={sonuc}
         keyExtractor={(item) => String(item.id)}
@@ -44,14 +46,14 @@ export default function KartListesi() {
         keyboardShouldPersistTaps="handled"
         ListHeaderComponent={
           <View style={styles.ust}>
-            <Etiket>{`${kartlar.length} ilk yardım kartı`}</Etiket>
+            <Etiket>{c('{n} ilk yardım kartı', { n: kartlar.length })}</Etiket>
             <View>
               <TextInput
                 value={arama}
                 onChangeText={setArama}
                 onFocus={() => setOdak(true)}
                 onBlur={() => setOdak(false)}
-                placeholder={dikte.destek ? '🔍  Kart ara ya da 🎤 ile söyle' : '🔍  Kart ara (ör. burkulma, yanık)'}
+                placeholder={dikte.destek ? c('🔍  Kart ara ya da 🎤 ile söyle') : c('🔍  Kart ara (ör. burkulma, yanık)')}
                 placeholderTextColor={t.textSecondary}
                 style={[
                   styles.arama,
@@ -72,17 +74,22 @@ export default function KartListesi() {
               )}
             </View>
             {dikte.dinliyor && (
-              <ThemedText style={[styles.dikteDurum, { color: t.primaryText }]}>● Dinleniyor… Aradığınız durumu söyleyin.</ThemedText>
+              <ThemedText style={[styles.dikteDurum, { color: t.primaryText }]}>{c('● Dinleniyor… Aradığınız durumu söyleyin.')}</ThemedText>
             )}
             {dikte.hata !== '' && !dikte.dinliyor && (
               <ThemedText style={[styles.dikteDurum, { color: t.danger }]}>{dikte.hata}</ThemedText>
+            )}
+            {dil !== 'tr' && (
+              <ThemedText style={[styles.dikteDurum, { color: t.textSecondary }]}>
+                {c('Kart içerikleri şimdilik yalnızca Türkçe; arama da Türkçe kelimelerle yapılır.')}
+              </ThemedText>
             )}
             {acilVaka && <AcilUyari vaka={acilVaka} />}
           </View>
         }
         ListEmptyComponent={
           <ThemedText style={[styles.bos, { color: t.textSecondary }]}>
-            Bu aramayla eşleşen kart yok. Sor ekranından sorabilir ya da sağlık birimine başvurabilirsiniz.
+            {c('Bu aramayla eşleşen kart yok. Sor ekranından sorabilir ya da sağlık birimine başvurabilirsiniz.')}
           </ThemedText>
         }
         ListFooterComponent={<Uyari />}
@@ -105,7 +112,7 @@ export default function KartListesi() {
                   </View>
                   <View style={styles.flex}>
                     {ciddi && (
-                      <ThemedText style={[styles.cokAcil, { color: t.primary }]}>ÇOK ACİL · 112</ThemedText>
+                      <ThemedText style={[styles.cokAcil, { color: t.primary }]}>{c('ÇOK ACİL · 112')}</ThemedText>
                     )}
                     <ThemedText style={styles.baslik}>{item.durum}</ThemedText>
                     <ThemedText numberOfLines={2} style={[styles.onizleme, { color: t.textSecondary }]}>

@@ -8,6 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
 import { birim, birimEposta, birimiAra, birimNumarasi } from '@/lib/birim';
+import { useCeviri } from '@/lib/ayarlar';
 
 const telefonGorunen = birim.iletisim.match(/Telefon:\s*([\d\s]+)/)?.[1]?.trim() ?? '';
 const ornekVeri = /örnek/i.test(birim.iletisim);
@@ -29,6 +30,7 @@ function BilgiSatiri({ ikon, etiket, deger }: { ikon: string; etiket: string; de
 
 export default function SaglikBirimi() {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <Ekran>
       <Belir>
@@ -43,24 +45,24 @@ export default function SaglikBirimi() {
 
       <Belir sira={1}>
         <Panel style={styles.bilgiler}>
-          <BilgiSatiri ikon="🕘" etiket="Çalışma saatleri" deger={birim.saatler} />
+          <BilgiSatiri ikon="🕘" etiket={c('Çalışma saatleri')} deger={birim.saatler} />
           <View style={[styles.ayrac, { backgroundColor: t.border }]} />
-          <BilgiSatiri ikon="📍" etiket="Konum" deger={birim.konum} />
+          <BilgiSatiri ikon="📍" etiket={c('Konum')} deger={birim.konum} />
           {telefonGorunen !== '' && (
             <>
               <View style={[styles.ayrac, { backgroundColor: t.border }]} />
-              <BilgiSatiri ikon="📞" etiket="Telefon" deger={telefonGorunen} />
+              <BilgiSatiri ikon="📞" etiket={c('Telefon')} deger={telefonGorunen} />
             </>
           )}
           {birimEposta !== '' && (
             <>
               <View style={[styles.ayrac, { backgroundColor: t.border }]} />
-              <BilgiSatiri ikon="✉️" etiket="E-posta" deger={birimEposta} />
+              <BilgiSatiri ikon="✉️" etiket={c('E-posta')} deger={birimEposta} />
             </>
           )}
           {ornekVeri && (
             <ThemedText style={[styles.ornek, { color: t.textSecondary }]}>
-              Bu bilgiler ders projesi için hazırlanmış örnek bilgilerdir.
+              {c('Bu bilgiler ders projesi için hazırlanmış örnek bilgilerdir.')}
             </ThemedText>
           )}
         </Panel>
@@ -71,7 +73,7 @@ export default function SaglikBirimi() {
           <Pressable
             onPress={birimiAra}
             accessibilityRole="button"
-            accessibilityLabel="Sağlık birimini ara"
+            accessibilityLabel={c('Sağlık birimini ara')}
             style={({ pressed }) => [
               styles.araDugme,
               {
@@ -81,13 +83,13 @@ export default function SaglikBirimi() {
                 transform: [{ scale: pressed ? 0.97 : 1 }],
               },
             ]}>
-            <ThemedText style={[styles.araMetin, { color: t.onPrimary }]}>📞  Sağlık Birimini Ara</ThemedText>
+            <ThemedText style={[styles.araMetin, { color: t.onPrimary }]}>{c('📞  Sağlık Birimini Ara')}</ThemedText>
           </Pressable>
         </Belir>
       )}
 
       <Belir sira={3}>
-        <BolumBasligi>Acil durum</BolumBasligi>
+        <BolumBasligi>{c('Acil durum')}</BolumBasligi>
       </Belir>
       <Belir sira={4}>
         <AcilSerit />

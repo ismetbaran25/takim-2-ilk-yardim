@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Props = { onCek: (jpegDataUrl: string) => void };
 
@@ -22,6 +23,7 @@ function kucult(kaynak: CanvasImageSource, w: number, h: number) {
 
 export default function KameraCek({ onCek }: Props) {
   const t = useTheme();
+  const c = useCeviri();
   const video = useRef<HTMLVideoElement | null>(null);
   const dosya = useRef<HTMLInputElement | null>(null);
   const [akis, setAkis] = useState<MediaStream | null>(null);
@@ -46,7 +48,7 @@ export default function KameraCek({ onCek }: Props) {
       const a = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
       setAkis(a);
     } catch {
-      setHata('Kameraya erişilemedi. Tarayıcıdan kamera izni verin ya da "Fotoğraf seç" ile yükleyin.');
+      setHata(c('Kameraya erişilemedi. Tarayıcıdan kamera izni verin ya da "Fotoğraf seç" ile yükleyin.'));
     }
   }
 
@@ -62,7 +64,7 @@ export default function KameraCek({ onCek }: Props) {
     e.target.value = '';
     if (!f) return;
     if (!f.type.startsWith('image/')) {
-      setHata('Lütfen bir fotoğraf seçin.');
+      setHata(c('Lütfen bir fotoğraf seçin.'));
       return;
     }
     const url = URL.createObjectURL(f);
@@ -72,7 +74,7 @@ export default function KameraCek({ onCek }: Props) {
       URL.revokeObjectURL(url);
     };
     img.onerror = () => {
-      setHata('Fotoğraf açılamadı.');
+      setHata(c('Fotoğraf açılamadı.'));
       URL.revokeObjectURL(url);
     };
     img.src = url;
@@ -85,9 +87,9 @@ export default function KameraCek({ onCek }: Props) {
           <video ref={video} playsInline muted style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           <View style={styles.kameraAlt}>
             <Pressable onPress={() => setAkis(null)} accessibilityRole="button" style={styles.ikincil}>
-              <ThemedText style={styles.ikincilMetin}>Vazgeç</ThemedText>
+              <ThemedText style={styles.ikincilMetin}>{c('Vazgeç')}</ThemedText>
             </Pressable>
-            <Pressable onPress={cek} accessibilityRole="button" accessibilityLabel="Fotoğraf çek" style={styles.deklansor}>
+            <Pressable onPress={cek} accessibilityRole="button" accessibilityLabel={c('Fotoğraf çek')} style={styles.deklansor}>
               <View style={styles.deklansorIc} />
             </Pressable>
             <View style={styles.bosluk} />
@@ -102,13 +104,13 @@ export default function KameraCek({ onCek }: Props) {
               styles.ana,
               { backgroundColor: t.primary, backgroundImage: t.gradient, boxShadow: t.buttonShadow, transform: [{ scale: pressed ? 0.97 : 1 }] },
             ]}>
-            <ThemedText style={[styles.anaMetin, { color: t.onPrimary }]}>📷  Kamerayı aç</ThemedText>
+            <ThemedText style={[styles.anaMetin, { color: t.onPrimary }]}>{c('📷  Kamerayı aç')}</ThemedText>
           </Pressable>
           <Pressable
             onPress={() => dosya.current?.click()}
             accessibilityRole="button"
             style={[styles.ikinciDugme, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
-            <ThemedText style={[styles.ikinciMetin, { color: t.primaryText }]}>🖼️  Fotoğraf seç</ThemedText>
+            <ThemedText style={[styles.ikinciMetin, { color: t.primaryText }]}>{c('🖼️  Fotoğraf seç')}</ThemedText>
           </Pressable>
         </View>
       )}

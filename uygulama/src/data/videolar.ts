@@ -3,15 +3,15 @@
 // Yeni video yüklenince "url" alanına YouTube linkini yazmak yeterli; boş "url" ekranda "Yakında" olarak görünür.
 
 // Reels ekranındaki üç sütun. Sıra, ekrandaki soldan sağa sıradır.
-export const KATEGORILER = ['İlk Yardım', 'Acil Durumlar', 'Uygulama'] as const;
+export const KATEGORILER = ['İlk Yardım', 'Acil Durumlar', 'Evde Tedaviler'] as const;
 export type Kategori = (typeof KATEGORILER)[number];
 
 export type Video = {
   baslik: string;
   aciklama: string;
   url: string;
-  /** Reels ekranında hangi sütunda görüneceği. */
-  kategori: Kategori;
+  /** Reels ekranında hangi sütunda görüneceği; boşsa video yalnızca Videolar ekranında görünür. */
+  kategori?: Kategori;
 };
 
 export const KANAL_URL = 'https://www.youtube.com/@Tak%C4%B1m2Kamp%C3%BCsSa%C4%9Fl%C4%B1kAsistan%C4%B1';
@@ -27,13 +27,12 @@ export const videolar: Video[] = [
     baslik: 'Kampüs Sağlık Asistanı tanıtımı',
     aciklama: 'Short 2 · Uygulamanın ekranları ve kullanımı',
     url: 'https://www.youtube.com/shorts/aFrXOAvttN4',
-    kategori: 'Uygulama',
+    // Uygulama tanıtımı: Reels kategorilerine girmez, yalnızca Videolar ekranında.
   },
   {
     baslik: 'Öğrencinin kampüste bir günü',
     aciklama: 'Tanıtım videosu · Uygulamanın tam akışı',
     url: '',
-    kategori: 'Uygulama',
   },
 ];
 

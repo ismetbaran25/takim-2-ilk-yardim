@@ -35,3 +35,4 @@
 - PROTOTİP: Ağrı Haritası ekranı eklendi: insan figüründe 22 bölge ve sırt/bel seçilebilir; bölge seçilince ağrı türleri (kas ağrısı, kramp, tendon ağrısı, burkulma, darbe vb.) çıkar, seçilen ağrı için altta ilk yardım öneri kartı gösterilir; göğüs ağrısında doğrudan 112 uyarısı çıkar; ilaç önerilmez, içerik ekibinin kontrolünü bekliyor (Sude Etyemez)
 - Ana sayfadaki Hızlı erişim küçültüldü: 3 sütunlu küçük kutular (Sude Etyemez)
 - Reels ekranı eklendi: videolar 3 kategori sütununda (İlk Yardım, Acil Durumlar, Uygulama); dokununca tam ekran oynatıcı açılır, yukarı-aşağı kaydırarak sonraki videoya geçilir; web'de youtube-nocookie gömülü oynatıcı, telefonda YouTube'da açılır; yeni paket yok (Sude Etyemez)
+- Reels'te "Uygulama" sütunu yerine "Evde Tedaviler" sütunu eklendi; uygulama tanıtım videoları yalnızca Videolar ekranında kaldı (Sude Etyemez)

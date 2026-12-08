@@ -43,7 +43,7 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Çantanın fotoğrafını çekin, eksikleri görün', 'Photograph your kit, see what is missing', 'Koffer fotografieren, Fehlendes sehen', 'Сфотографируйте аптечку и узнайте, чего не хватает'],
   ['Kampüs sağlık birimi duyuruları', 'Campus health unit announcements', 'Mitteilungen der Campus-Gesundheitsstelle', 'Объявления медпункта кампуса'],
   ['YouTube Shorts videolarımız', 'Our YouTube Shorts', 'Unsere YouTube Shorts', 'Наши YouTube Shorts'],
-  ['Büyük yazı, koyu mod ve dil', 'Large text, dark mode and language', 'Große Schrift, Dunkelmodus und Sprache', 'Крупный шрифт, тёмная тема и язык'],
+  ['Büyük yazı ve koyu mod', 'Large text and dark mode', 'Große Schrift und Dunkelmodus', 'Крупный шрифт и тёмная тема'],
   ['Sağlık birimi', 'Health unit', 'Gesundheitsstelle', 'Медпункт'],
   ['Konum ve iletişim ›', 'Location and contact ›', 'Ort und Kontakt ›', 'Адрес и контакты ›'],
   ['Sağlık birimini ara', 'Call the health unit', 'Gesundheitsstelle anrufen', 'Позвонить в медпункт'],

@@ -1,8 +1,7 @@
 // src/app/ayarlar.tsx
-// Ayarlar: koyu mod ve yaşlılar için büyük yazı. Seçimler anında tüm uygulamaya uygulanır ve bu cihazda hatırlanır.
+// Ayarlar: koyu mod ve yaşlılar için büyük yazı (dil seçimi üst çubuktaki 🌐 düğmesinde). Seçimler anında tüm uygulamaya uygulanır ve bu cihazda hatırlanır.
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
 import { Belir, BolumBasligi, Ekran, Etiket, Panel } from '@/components/arayuz';
-import DilSecici from '@/components/DilSecici';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
@@ -24,13 +23,6 @@ export default function Ayarlar() {
             {c('Seçimleriniz bütün ekranlara hemen uygulanır ve bu cihazda hatırlanır.')}
           </ThemedText>
         </Panel>
-      </Belir>
-
-      <Belir sira={1}>
-        <BolumBasligi>{`🌐  ${c('Dil / Language')}`}</BolumBasligi>
-      </Belir>
-      <Belir sira={1}>
-        <DilSecici />
       </Belir>
 
       <Belir sira={1}>

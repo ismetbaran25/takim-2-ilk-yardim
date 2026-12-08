@@ -88,7 +88,7 @@ export default function KartListesi() {
           return (
             <Belir sira={index}>
               <Link href={{ pathname: '/cards/[id]', params: { id: String(item.id) } }} asChild>
-                <PanelDugme style={[styles.card, ciddi && { borderColor: t.primary, borderWidth: 1.5 }]}>
+                <PanelDugme style={StyleSheet.flatten([styles.card, ciddi && { borderColor: t.primary, borderWidth: 1.5 }])}>
                   <View
                     style={[
                       styles.rozet,

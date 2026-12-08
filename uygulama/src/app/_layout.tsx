@@ -28,6 +28,7 @@ export default function RootLayout() {
         <Stack.Screen name="saglik-birimi" options={{ title: 'Sağlık Birimi' }} />
         <Stack.Screen name="agri-haritasi" options={{ title: 'Ağrı Haritası' }} />
         <Stack.Screen name="reels" options={{ title: 'Reels' }} />
+        <Stack.Screen name="canta-kontrol" options={{ title: 'Çanta Kontrolü' }} />
         <Stack.Screen name="izle" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>
     </ThemeProvider>

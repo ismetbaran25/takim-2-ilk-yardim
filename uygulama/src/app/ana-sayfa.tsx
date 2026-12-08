@@ -65,6 +65,7 @@ export default function AnaSayfa() {
           <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
           <MenuKarti href="/agri-haritasi" ikon="🧍" baslik="Ağrı Haritası" aciklama="Ağrıyan yeri seçin, öneri alın" />
           <MenuKarti href="/reels" ikon="📱" baslik="Reels" aciklama="Kaydırarak izlenen kısa videolar" />
+          <MenuKarti href="/canta-kontrol" ikon="🧰" baslik="Çanta Kontrolü" aciklama="Çantanın fotoğrafını çekin, eksikleri görün" />
           <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
           <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="YouTube Shorts videolarımız" />
         </View>
@@ -122,7 +123,7 @@ const styles = StyleSheet.create({
   heroDugme: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
   heroDugmeMetin: { fontSize: 16, fontWeight: '800' },
   hizliIzgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  menuKarti: { flexGrow: 1, flexBasis: '30%', alignItems: 'center', gap: 6, paddingVertical: 12, paddingHorizontal: 6, borderRadius: 16 },
+  menuKarti: { flexGrow: 1, flexBasis: '30%', maxWidth: '33%', alignItems: 'center', gap: 6, paddingVertical: 12, paddingHorizontal: 6, borderRadius: 16 },
   ikonKutu: {
     width: 38,
     height: 38,

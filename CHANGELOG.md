@@ -36,3 +36,5 @@
 - Ana sayfadaki Hızlı erişim küçültüldü: 3 sütunlu küçük kutular (Sude Etyemez)
 - Reels ekranı eklendi: videolar 3 kategori sütununda (İlk Yardım, Acil Durumlar, Uygulama); dokununca tam ekran oynatıcı açılır, yukarı-aşağı kaydırarak sonraki videoya geçilir; web'de youtube-nocookie gömülü oynatıcı, telefonda YouTube'da açılır; yeni paket yok (Sude Etyemez)
 - Reels'te "Uygulama" sütunu yerine "Evde Bakım" sütunu eklendi; uygulama tanıtım videoları yalnızca Videolar ekranında kaldı (Sude Etyemez)
+- PROTOTİP: İlk yardım çantası kontrolü eklendi: kamerayla (ya da dosyadan) çantanın fotoğrafı çekilir, kullanıcı onaylayınca /api/canta ile Gemini'ye gönderilir; AI yalnızca 14 maddelik listeden görünen malzemeleri işaretler, eksikler ve nedenleri listeden gösterilir; kullanıcı sonucu dokunarak düzeltebilir; fotoğraf 1024 piksele küçültülür (konum bilgisi silinir), saklanmaz (Sude Etyemez)
+- Düzeltme: kart listesindeki ciddi vaka kutusu tarayıcıda hata veriyordu (Link içinde stil dizisi), düzeltildi (Sude Etyemez)

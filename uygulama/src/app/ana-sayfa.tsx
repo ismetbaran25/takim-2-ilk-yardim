@@ -7,19 +7,18 @@ import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
 import { birim, birimiAra, birimNumarasi } from '@/lib/birim';
 
+// Hızlı erişim kutusu: küçük, üç sütunlu ızgarada; açıklama ekran okuyucuya ipucu olarak verilir.
 function MenuKarti({ href, ikon, baslik, aciklama }: { href: Href; ikon: string; baslik: string; aciklama: string }) {
   const t = useTheme();
   return (
     <Link href={href} asChild>
-      <PanelDugme style={styles.menuKarti}>
+      <PanelDugme style={styles.menuKarti} accessibilityLabel={baslik} accessibilityHint={aciklama}>
         <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
           <ThemedText style={styles.ikon}>{ikon}</ThemedText>
         </View>
-        <View style={styles.flex}>
-          <ThemedText style={styles.menuBaslik}>{baslik}</ThemedText>
-          <ThemedText style={[styles.menuAciklama, { color: t.textSecondary }]}>{aciklama}</ThemedText>
-        </View>
-        <ThemedText style={[styles.ok, { color: t.primary }]}>›</ThemedText>
+        <ThemedText style={styles.menuBaslik} numberOfLines={1}>
+          {baslik}
+        </ThemedText>
       </PanelDugme>
     </Link>
   );
@@ -61,19 +60,14 @@ export default function AnaSayfa() {
         <BolumBasligi>Hızlı erişim</BolumBasligi>
       </Belir>
       <Belir sira={3}>
-        <MenuKarti href="/cards" ikon="🩹" baslik="İlk Yardım Kartları" aciklama="Burkulma, yanık, bayılma ve daha fazlası" />
-      </Belir>
-      <Belir sira={4}>
-        <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
-      </Belir>
-      <Belir sira={4}>
-        <MenuKarti href="/agri-haritasi" ikon="🧍" baslik="Ağrı Haritası" aciklama="Ağrıyan yeri figürde seçin, öneri alın" />
-      </Belir>
-      <Belir sira={5}>
-        <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
-      </Belir>
-      <Belir sira={6}>
-        <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="Bir dakikalık ilk yardım videoları" />
+        <View style={styles.hizliIzgara}>
+          <MenuKarti href="/cards" ikon="🩹" baslik="Kartlar" aciklama="İlk yardım kartları" />
+          <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
+          <MenuKarti href="/agri-haritasi" ikon="🧍" baslik="Ağrı Haritası" aciklama="Ağrıyan yeri seçin, öneri alın" />
+          <MenuKarti href="/reels" ikon="📱" baslik="Reels" aciklama="Kaydırarak izlenen kısa videolar" />
+          <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
+          <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="YouTube Shorts videolarımız" />
+        </View>
       </Belir>
 
       <Belir sira={7}>
@@ -127,19 +121,18 @@ const styles = StyleSheet.create({
   heroAlt: { fontSize: 15, lineHeight: 22, color: '#FEE2E2' },
   heroDugme: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
   heroDugmeMetin: { fontSize: 16, fontWeight: '800' },
-  menuKarti: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 },
+  hizliIzgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  menuKarti: { flexGrow: 1, flexBasis: '30%', alignItems: 'center', gap: 6, paddingVertical: 12, paddingHorizontal: 6, borderRadius: 16 },
   ikonKutu: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  ikon: { fontSize: 23, lineHeight: 29 },
-  menuBaslik: { fontSize: 16.5, fontWeight: '700' },
-  menuAciklama: { fontSize: 13.5, lineHeight: 19 },
-  ok: { fontSize: 28, lineHeight: 30, fontWeight: '600' },
+  ikon: { fontSize: 19, lineHeight: 24 },
+  menuBaslik: { fontSize: 13, fontWeight: '700' },
   birim: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 22, padding: 16 },
   birimBilgi: { flex: 1, gap: 6 },
   birimBaslik: { fontSize: 16.5, fontWeight: '700' },

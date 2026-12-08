@@ -35,7 +35,7 @@ export default function SaglikBirimi() {
         <View style={[styles.hero, { backgroundColor: t.primary, backgroundImage: t.gradient, boxShadow: t.heroShadow }]}>
           <IlkYardimIsareti boyut={48} ters />
           <ThemedText style={[styles.heroBaslik, { color: t.onPrimary }]}>{birim.ad}</ThemedText>
-          <View style={styles.heroDurum}>
+          <View style={[styles.heroDurum, { backgroundColor: t.backgroundElement }]}>
             <BirimDurumu />
           </View>
         </View>
@@ -101,7 +101,7 @@ export default function SaglikBirimi() {
 const styles = StyleSheet.create({
   hero: { borderRadius: 24, padding: 22, gap: 10, alignItems: 'flex-start' },
   heroBaslik: { fontSize: 26, lineHeight: 32, fontWeight: '800', letterSpacing: -0.5 },
-  heroDurum: { backgroundColor: '#FFFFFF', borderRadius: 999 },
+  heroDurum: { borderRadius: 999 },
   bilgiler: { gap: 12 },
   satir: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   satirIkon: { width: 44, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },

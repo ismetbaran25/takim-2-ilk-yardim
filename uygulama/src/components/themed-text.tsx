@@ -2,7 +2,7 @@ import { Platform, StyleSheet, Text, type StyleProp, type TextProps, type TextSt
 
 import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { useYaziOlcegi } from '@/lib/yaziBoyutu';
+import { useYaziOlcegi } from '@/lib/ayarlar';
 
 export type ThemedTextProps = TextProps & {
   type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';

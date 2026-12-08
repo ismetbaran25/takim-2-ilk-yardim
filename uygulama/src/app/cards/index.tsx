@@ -8,7 +8,7 @@ import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import { kartlar } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
-import { useYaziOlcegi } from '@/lib/yaziBoyutu';
+import { useYaziOlcegi } from '@/lib/ayarlar';
 import { acilVakaBul, ciddiMi } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
 

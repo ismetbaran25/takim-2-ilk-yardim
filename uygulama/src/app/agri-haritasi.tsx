@@ -51,7 +51,7 @@ function VucutFiguru({ secili, sec }: { secili: Bolge | null; sec: (b: Bolge) =>
                   width: b.w,
                   height: b.h,
                   borderRadius: b.r,
-                  backgroundColor: seciliMi ? t.primary : isik ? 'rgba(220,38,38,0.22)' : ayniTur ? 'rgba(220,38,38,0.12)' : '#FDE8E8',
+                  backgroundColor: seciliMi ? t.primary : isik ? 'rgba(220,38,38,0.22)' : ayniTur ? 'rgba(220,38,38,0.12)' : t.backgroundSelected,
                   borderColor: seciliMi || isik ? t.primary : t.primaryBorder,
                   boxShadow: seciliMi ? '0px 0px 0px 4px rgba(220,38,38,0.22)' : undefined,
                   zIndex: seciliMi ? 2 : 1,

@@ -8,7 +8,7 @@ import { Belir, Ekran, Etiket, GradientDugme, IlkYardimIsareti, Panel } from '@/
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
-import { useYaziOlcegi } from '@/lib/yaziBoyutu';
+import { useYaziOlcegi } from '@/lib/ayarlar';
 import {
   BOS_KART,
   KAN_GRUPLARI,

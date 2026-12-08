@@ -40,3 +40,4 @@
 - Düzeltme: kart listesindeki ciddi vaka kutusu tarayıcıda hata veriyordu (Link içinde stil dizisi), düzeltildi (Sude Etyemez)
 - Sağlık Kartım ekranı eklendi: ad soyad, alerjiler, kan grubu, acil durumda aranacak kişi ve telefonu; bilgiler yalnızca cihazda (tarayıcının yerel deposunda) saklanır, sunucuya ve AI'a gönderilmez; acil kişiyi arama onay ister; bilgiler tek dokunuşla silinebilir (Sude Etyemez)
 - Ayarlar ekranı ve her ekranın sağ üstünde ⚙️ Ayarlar düğmesi eklendi; yaşlılar için "Büyük yazı modu": açınca bütün yazılar (başlık çubuğu ve metin kutuları dahil) anında büyür; Normal / Büyük / Çok büyük seçenekleri; seçim cihazda hatırlanır (Sude Etyemez)
+- Ayarlar'a Koyu mod eklendi: anahtara basınca bütün uygulama koyu zemin + ilk yardım kırmızısı temaya geçer (başlık çubuğu dahil); seçim cihazda hatırlanır; renkler artık telefonun ayarına göre değil bu anahtara göre seçilir (Sude Etyemez)

@@ -2,14 +2,13 @@
 // Stack: her sayfa üstte başlık ve "geri" düğmesiyle açılır.
 // src/app içine eklenen her dosya (ör. kartlar.tsx) kendiliğinden bir sayfa olur.
 // Sayfa başlığını değiştirmek için aşağıya <Stack.Screen name="..." options={{ title: '...' }} /> ekleyin.
-import { DefaultTheme, Link, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Link, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Pressable, Text } from 'react-native';
-import { Colors } from '@/constants/theme';
-import { YaziBoyutuSaglayici, useYaziOlcegi } from '@/lib/yaziBoyutu';
+import { useTheme } from '@/hooks/use-theme';
+import { AyarlarSaglayici, useKoyuMod, useYaziOlcegi } from '@/lib/ayarlar';
 
-// İlk yardım teması: kırmızı başlık çubuğu, beyaz yazı. Uygulama her zaman açık (beyaz) temadadır.
-const t = Colors.light;
+// İlk yardım teması: kırmızı başlık çubuğu, beyaz yazı. Koyu mod Ayarlar'dan açılır.
 
 // Her ekranın sağ üstündeki ⚙️ Ayarlar düğmesi.
 function AyarlarDugmesi() {
@@ -24,16 +23,18 @@ function AyarlarDugmesi() {
 
 export default function RootLayout() {
   return (
-    <YaziBoyutuSaglayici>
+    <AyarlarSaglayici>
       <Gezinti />
-    </YaziBoyutuSaglayici>
+    </AyarlarSaglayici>
   );
 }
 
 function Gezinti() {
   const olcek = useYaziOlcegi();
+  const koyu = useKoyuMod();
+  const t = useTheme();
   return (
-    <ThemeProvider value={DefaultTheme}>
+    <ThemeProvider value={koyu ? DarkTheme : DefaultTheme}>
       <StatusBar style="light" />
       <Stack
         screenOptions={{

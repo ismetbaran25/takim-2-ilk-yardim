@@ -1,15 +1,15 @@
 // src/app/ayarlar.tsx
-// Ayarlar: yaşlılar için büyük yazı. Seçim anında tüm uygulamaya uygulanır ve bu cihazda hatırlanır.
+// Ayarlar: koyu mod ve yaşlılar için büyük yazı. Seçimler anında tüm uygulamaya uygulanır ve bu cihazda hatırlanır.
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
 import { Belir, BolumBasligi, Ekran, Etiket, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
-import { YAZI_SECENEKLERI, useYaziBoyutu } from '@/lib/yaziBoyutu';
+import { YAZI_SECENEKLERI, useAyarlar } from '@/lib/ayarlar';
 
 export default function Ayarlar() {
   const t = useTheme();
-  const { secim, sec } = useYaziBoyutu();
+  const { secim, sec, koyu, koyuSec } = useAyarlar();
   const buyukAcik = secim !== 'normal';
 
   return (
@@ -19,12 +19,40 @@ export default function Ayarlar() {
           <Etiket>Ayarlar</Etiket>
           <ThemedText style={styles.baslik}>Görünüm</ThemedText>
           <ThemedText style={[styles.aciklama, { color: t.textSecondary }]}>
-            Seçiminiz bütün ekranlara hemen uygulanır ve bu cihazda hatırlanır.
+            Seçimleriniz bütün ekranlara hemen uygulanır ve bu cihazda hatırlanır.
           </ThemedText>
         </Panel>
       </Belir>
 
       <Belir sira={1}>
+        <Pressable
+          onPress={() => koyuSec(!koyu)}
+          accessibilityRole="switch"
+          accessibilityState={{ checked: koyu }}
+          accessibilityLabel="Koyu mod"
+          style={({ pressed }) => [
+            styles.anahtarKart,
+            {
+              backgroundColor: koyu ? t.primarySoft : t.backgroundElement,
+              borderColor: koyu ? t.primary : t.border,
+              boxShadow: t.panelShadow,
+              transform: [{ scale: pressed ? 0.98 : 1 }],
+            },
+          ]}>
+          <View style={[styles.ikonKutu, { backgroundColor: koyu ? t.primary : t.primarySoft }]}>
+            <ThemedText style={styles.ikon}>{koyu ? '🌙' : '☀️'}</ThemedText>
+          </View>
+          <View style={styles.flex}>
+            <ThemedText style={styles.anahtarBaslik}>Koyu mod</ThemedText>
+            <ThemedText style={[styles.anahtarAlt, { color: t.textSecondary }]}>
+              Karanlıkta göz yormayan koyu renkler. Kırmızı acil renkleri aynı kalır.
+            </ThemedText>
+          </View>
+          <Switch value={koyu} onValueChange={koyuSec} trackColor={{ false: '#D1D5DB', true: t.primary }} thumbColor="#FFFFFF" />
+        </Pressable>
+      </Belir>
+
+      <Belir sira={2}>
         <Pressable
           onPress={() => sec(buyukAcik ? 'normal' : 'buyuk')}
           accessibilityRole="switch"
@@ -57,10 +85,10 @@ export default function Ayarlar() {
         </Pressable>
       </Belir>
 
-      <Belir sira={2}>
+      <Belir sira={3}>
         <BolumBasligi>Yazı boyutu</BolumBasligi>
       </Belir>
-      <Belir sira={3}>
+      <Belir sira={4}>
         <View style={styles.secenekler}>
           {YAZI_SECENEKLERI.map((s) => {
             const secili = secim === s.id;
@@ -92,7 +120,7 @@ export default function Ayarlar() {
         </View>
       </Belir>
 
-      <Belir sira={4}>
+      <Belir sira={5}>
         <Panel style={styles.onizleme}>
           <ThemedText style={[styles.onizlemeEtiket, { color: t.textSecondary }]}>Önizleme</ThemedText>
           <ThemedText style={styles.onizlemeBaslik}>Burun kanaması</ThemedText>

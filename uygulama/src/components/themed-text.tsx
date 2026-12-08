@@ -1,17 +1,39 @@
-import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
+import { Platform, StyleSheet, Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 
 import { Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useYaziOlcegi } from '@/lib/yaziBoyutu';
 
 export type ThemedTextProps = TextProps & {
   type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
   themeColor?: ThemeColor;
+  /** true ise Ayarlar'daki yazı boyutu bu metne uygulanmaz (ör. boyut önizlemeleri). */
+  sabitBoyut?: boolean;
 };
 
-export function ThemedText({ style, type = 'default', themeColor, ...rest }: ThemedTextProps) {
+export function ThemedText({ style, type = 'default', themeColor, sabitBoyut, ...rest }: ThemedTextProps) {
   const theme = useTheme();
+  const olcek = useYaziOlcegi();
+  const birlesik: StyleProp<TextStyle> = [{ color: theme[themeColor ?? 'text'] }, styles[type], style];
 
-  return <Text style={[{ color: theme[themeColor ?? 'text'] }, styles[type], style]} {...rest} />;
+  // Ayarlar → "Büyük yazı": yazı boyutu ve satır yüksekliği aynı oranda büyütülür.
+  if (olcek !== 1 && !sabitBoyut) {
+    const duz: TextStyle = StyleSheet.flatten(birlesik) ?? {};
+    return (
+      <Text
+        style={[
+          duz,
+          {
+            fontSize: (duz.fontSize ?? 14) * olcek,
+            lineHeight: typeof duz.lineHeight === 'number' ? duz.lineHeight * olcek : undefined,
+          },
+        ]}
+        {...rest}
+      />
+    );
+  }
+
+  return <Text style={birlesik} {...rest} />;
 }
 
 const styles = StyleSheet.create({

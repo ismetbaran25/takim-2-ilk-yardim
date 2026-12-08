@@ -8,6 +8,7 @@ import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import type { CiddiVaka } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
+import { useYaziOlcegi } from '@/lib/yaziBoyutu';
 import { acilVakaBul } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
 
@@ -20,6 +21,7 @@ const ORNEK_SORULAR = [
 
 export default function Sor() {
   const t = useTheme();
+  const olcek = useYaziOlcegi();
   const [soru, setSoru] = useState('');
   const [cevap, setCevap] = useState('');
   const [bekliyor, setBekliyor] = useState(false);
@@ -99,6 +101,7 @@ export default function Sor() {
               }}
               style={[
                 styles.girdi,
+                { fontSize: 16 * olcek },
                 dikte.destek && styles.girdiMikrofonlu,
                 {
                   backgroundColor: t.background,

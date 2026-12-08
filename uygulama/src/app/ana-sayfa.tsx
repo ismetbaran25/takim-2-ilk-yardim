@@ -69,6 +69,7 @@ export default function AnaSayfa() {
           <MenuKarti href="/canta-kontrol" ikon="🧰" baslik="Çanta Kontrolü" aciklama="Çantanın fotoğrafını çekin, eksikleri görün" />
           <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
           <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="YouTube Shorts videolarımız" />
+          <MenuKarti href="/ayarlar" ikon="⚙️" baslik="Ayarlar" aciklama="Büyük yazı modu" />
         </View>
       </Belir>
 

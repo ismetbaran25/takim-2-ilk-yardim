@@ -8,6 +8,7 @@ import { Belir, Ekran, Etiket, GradientDugme, IlkYardimIsareti, Panel } from '@/
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
+import { useYaziOlcegi } from '@/lib/yaziBoyutu';
 import {
   BOS_KART,
   KAN_GRUPLARI,
@@ -23,6 +24,7 @@ import { onayIste } from '@/lib/onay';
 
 function Alan({ etiket, ...rest }: TextInputProps & { etiket: string }) {
   const t = useTheme();
+  const olcek = useYaziOlcegi();
   const [odak, setOdak] = useState(false);
   return (
     <View style={styles.alan}>
@@ -34,6 +36,7 @@ function Alan({ etiket, ...rest }: TextInputProps & { etiket: string }) {
         placeholderTextColor={t.textSecondary}
         style={[
           styles.girdi,
+          { fontSize: 16 * olcek },
           rest.multiline && styles.girdiCok,
           {
             backgroundColor: t.background,

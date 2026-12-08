@@ -8,6 +8,7 @@ import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import { kartlar } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
+import { useYaziOlcegi } from '@/lib/yaziBoyutu';
 import { acilVakaBul, ciddiMi } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
 
@@ -21,6 +22,7 @@ const kucuk = (s: string) => s.toLocaleLowerCase('tr');
 
 export default function KartListesi() {
   const t = useTheme();
+  const olcek = useYaziOlcegi();
   const [arama, setArama] = useState('');
   const [odak, setOdak] = useState(false);
   // Sesle arama: söylenen, aramanın yerine geçer (sondaki nokta vb. atılır).
@@ -53,6 +55,7 @@ export default function KartListesi() {
                 placeholderTextColor={t.textSecondary}
                 style={[
                   styles.arama,
+                  { fontSize: 16 * olcek },
                   dikte.destek && styles.aramaMikrofonlu,
                   {
                     backgroundColor: t.backgroundElement,

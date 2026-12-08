@@ -3,8 +3,10 @@ import { useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Belir, Ekran, Etiket, GradientDugme, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
+import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
+import { useDikte } from '@/lib/dikte';
 
 // Örnek sorulara dokununca kutuya yazılır; gönderme yine kullanıcının elindedir.
 const ORNEK_SORULAR = [
@@ -21,8 +23,17 @@ export default function Sor() {
   const [odak, setOdak] = useState(false);
   const gonderilebilir = soru.trim() !== '' && !bekliyor;
 
+  // Sesle yazma: söylenenler, mikrofona basıldığı andaki metnin sonuna eklenir.
+  const [dikteOncesi, setDikteOncesi] = useState('');
+  const dikte = useDikte((soylenen) => setSoru([dikteOncesi, soylenen].filter(Boolean).join(' ')));
+  function dikteBaslat() {
+    setDikteOncesi(soru.trim());
+    dikte.baslat();
+  }
+
   async function gonder() {
     if (!gonderilebilir) return;
+    if (dikte.dinliyor) dikte.durdur();
     setBekliyor(true);
     setCevap('');
 
@@ -56,38 +67,54 @@ export default function Sor() {
             Asistan yalnızca uygulamadaki ilk yardım kartlarına ve sağlık birimi bilgisine dayanarak yanıt verir.
           </ThemedText>
 
-          <TextInput
-            value={soru}
-            onChangeText={setSoru}
-            onFocus={() => setOdak(true)}
-            onBlur={() => setOdak(false)}
-            placeholder="Sorunuzu yazın…"
-            placeholderTextColor={t.textSecondary}
-            multiline
-            maxLength={2000}
-            // Telefonda: klavyedeki tuş "Gönder" olur ve soruyu gönderir.
-            returnKeyType="send"
-            submitBehavior="submit"
-            onSubmitEditing={gonder}
-            // Web'de: Enter gönderir, Shift+Enter yeni satır ekler. Türkçe karakter yazımı (IME) sırasında göndermez.
-            onKeyPress={(e) => {
-              if (Platform.OS !== 'web') return;
-              const olay = e as unknown as KeyboardEvent & { nativeEvent: { isComposing?: boolean } };
-              if (olay.key === 'Enter' && !olay.shiftKey && !olay.nativeEvent.isComposing) {
-                olay.preventDefault();
-                gonder();
-              }
-            }}
-            style={[
-              styles.girdi,
-              {
-                backgroundColor: t.background,
-                borderColor: odak ? t.primary : t.border,
-                color: t.text,
-                boxShadow: odak ? `0px 0px 0px 3px ${t.primarySoft}` : undefined,
-              },
-            ]}
-          />
+          <View>
+            <TextInput
+              value={soru}
+              onChangeText={setSoru}
+              onFocus={() => setOdak(true)}
+              onBlur={() => setOdak(false)}
+              placeholder={dikte.destek ? 'Sorunuzu yazın ya da 🎤 ile söyleyin…' : 'Sorunuzu yazın…'}
+              placeholderTextColor={t.textSecondary}
+              multiline
+              maxLength={2000}
+              // Telefonda: klavyedeki tuş "Gönder" olur ve soruyu gönderir.
+              returnKeyType="send"
+              submitBehavior="submit"
+              onSubmitEditing={gonder}
+              // Web'de: Enter gönderir, Shift+Enter yeni satır ekler. Türkçe karakter yazımı (IME) sırasında göndermez.
+              onKeyPress={(e) => {
+                if (Platform.OS !== 'web') return;
+                const olay = e as unknown as KeyboardEvent & { nativeEvent: { isComposing?: boolean } };
+                if (olay.key === 'Enter' && !olay.shiftKey && !olay.nativeEvent.isComposing) {
+                  olay.preventDefault();
+                  gonder();
+                }
+              }}
+              style={[
+                styles.girdi,
+                dikte.destek && styles.girdiMikrofonlu,
+                {
+                  backgroundColor: t.background,
+                  borderColor: odak || dikte.dinliyor ? t.primary : t.border,
+                  color: t.text,
+                  boxShadow: odak ? `0px 0px 0px 3px ${t.primarySoft}` : undefined,
+                },
+              ]}
+            />
+            {dikte.destek && (
+              <View style={styles.mikrofon}>
+                <MikrofonDugmesi dinliyor={dikte.dinliyor} onBaslat={dikteBaslat} onDurdur={dikte.durdur} />
+              </View>
+            )}
+          </View>
+          {dikte.dinliyor && (
+            <ThemedText style={[styles.dikteDurum, { color: t.primaryText }]}>
+              ● Dinleniyor… Konuşun; bitince susun ya da ■ düğmesine basın.
+            </ThemedText>
+          )}
+          {dikte.hata !== '' && !dikte.dinliyor && (
+            <ThemedText style={[styles.dikteDurum, { color: t.danger }]}>{dikte.hata}</ThemedText>
+          )}
 
           <View style={styles.ornekler}>
             {ORNEK_SORULAR.map((o) => (
@@ -136,6 +163,9 @@ const styles = StyleSheet.create({
   baslik: { fontSize: 26, lineHeight: 32, fontWeight: '800', letterSpacing: -0.5 },
   aciklama: { fontSize: 14.5, lineHeight: 21 },
   girdi: { borderWidth: 1, borderRadius: 14, padding: 14, fontSize: 16, minHeight: 104, textAlignVertical: 'top' },
+  girdiMikrofonlu: { paddingRight: 64 },
+  mikrofon: { position: 'absolute', right: 10, bottom: 10 },
+  dikteDurum: { fontSize: 13, fontWeight: '600', marginTop: -4 },
   ornekler: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   ornek: { borderRadius: 999, borderWidth: 1, paddingVertical: 6, paddingHorizontal: 12 },
   ornekMetin: { fontSize: 13, fontWeight: '600' },

@@ -29,3 +29,4 @@
 - Duyurular ekranı eklendi: veri.json'daki duyurular yeniden eskiye sıralanır, dokununca açılır; duyuru yokken boş durum gösterilir (Sude Etyemez)
 - Sağlık Birimi ekranı eklendi: çalışma saatleri, konum, iletişim, cihaz saatine göre "şu an açık/kapalı" rozeti, onaylı arama (Sude Etyemez)
 - Videolar ekranına Short 2 linki eklendi (Sude Etyemez)
+- Sor ekranına ve kart aramasına mikrofonla sesle yazma (dikte) eklendi: 🎤 düğmesine basıp konuşunca metin kutuya yazılır; web'de tarayıcının ses tanıması (tr-TR), yeni paket yok; telefonda klavyenin dikte mikrofonu kullanılır (Sude Etyemez)

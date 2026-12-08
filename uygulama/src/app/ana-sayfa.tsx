@@ -1,5 +1,6 @@
 import { Link, type Href } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import { BolumBasligi, Belir, Ekran, IlkYardimIsareti, PanelDugme } from '@/components/arayuz';
 import BirimDurumu from '@/components/BirimDurumu';
 import { ThemedText } from '@/components/themed-text';
@@ -8,13 +9,33 @@ import { useTheme } from '@/hooks/use-theme';
 import { birim, birimiAra, birimNumarasi } from '@/lib/birim';
 import { useCeviri } from '@/lib/ayarlar';
 
-// Hızlı erişim kutusu: küçük, üç sütunlu ızgarada; açıklama ekran okuyucuya ipucu olarak verilir.
-function MenuKarti({ href, ikon, baslik, aciklama }: { href: Href; ikon: string; baslik: string; aciklama: string }) {
+type Bolum = { href: Href; ikon: string; baslik: string; aciklama: string };
+
+// Hızlı erişimde görünen üç bölüm; diğerleri "Diğer" klasörünün içinde.
+const ONE_CIKANLAR: Bolum[] = [
+  { href: '/sor', ikon: '💬', baslik: 'Soru Sor', aciklama: 'Kartlara dayanarak yanıt veren asistan' },
+  { href: '/saglik-karti', ikon: '🪪', baslik: 'Sağlık Kartım', aciklama: 'Alerji, kan grubu ve acil durum kişisi' },
+  { href: '/agri-haritasi', ikon: '🧍', baslik: 'Ağrı Haritası', aciklama: 'Ağrıyan yeri seçin, öneri alın' },
+];
+const KLASOR: Bolum[] = [
+  { href: '/cards', ikon: '🩹', baslik: 'Kartlar', aciklama: 'İlk yardım kartları' },
+  { href: '/reels', ikon: '📱', baslik: 'Reels', aciklama: 'Kaydırarak izlenen kısa videolar' },
+  { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün' },
+  { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları' },
+  { href: '/videolar', ikon: '🎬', baslik: 'Videolar', aciklama: 'YouTube Shorts videolarımız' },
+  { href: '/ayarlar', ikon: '⚙️', baslik: 'Ayarlar', aciklama: 'Büyük yazı ve koyu mod' },
+];
+
+// Hızlı erişim kutusu; açıklama ekran okuyucuya ipucu olarak verilir.
+function MenuKarti({ href, ikon, baslik, aciklama, genislik }: Bolum & { genislik: ViewStyle }) {
   const t = useTheme();
   const c = useCeviri();
   return (
     <Link href={href} asChild>
-      <PanelDugme style={styles.menuKarti} accessibilityLabel={c(baslik)} accessibilityHint={c(aciklama)}>
+      <PanelDugme
+        style={StyleSheet.flatten([styles.menuKarti, genislik])}
+        accessibilityLabel={c(baslik)}
+        accessibilityHint={c(aciklama)}>
         <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
           <ThemedText style={styles.ikon}>{ikon}</ThemedText>
         </View>
@@ -26,9 +47,45 @@ function MenuKarti({ href, ikon, baslik, aciklama }: { href: Href; ikon: string;
   );
 }
 
+// "Diğer" klasörü: içindeki bölümlerin simgeleri küçük bir ızgarada önizlenir; dokununca açılır/kapanır.
+function KlasorKutusu({ acik, degistir }: { acik: boolean; degistir: () => void }) {
+  const t = useTheme();
+  const c = useCeviri();
+  return (
+    <PanelDugme
+      onPress={degistir}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: acik }}
+      accessibilityLabel={c('Diğer')}
+      accessibilityHint={c('Diğer bölümleri göster')}
+      style={StyleSheet.flatten([
+        styles.menuKarti,
+        styles.dortlu,
+        acik && { borderColor: t.primary, backgroundColor: t.primarySoft },
+      ])}>
+      <View
+        style={[
+          styles.ikonKutu,
+          styles.klasorOnizleme,
+          { backgroundColor: acik ? t.primary : t.primarySoft, borderColor: t.primaryBorder },
+        ]}>
+        {KLASOR.slice(0, 4).map((b) => (
+          <ThemedText key={b.baslik} sabitBoyut style={styles.klasorMiniIkon}>
+            {b.ikon}
+          </ThemedText>
+        ))}
+      </View>
+      <ThemedText style={styles.menuBaslik} numberOfLines={1}>
+        {`${acik ? '▾' : '▸'} ${c('Diğer')}`}
+      </ThemedText>
+    </PanelDugme>
+  );
+}
+
 export default function AnaSayfa() {
   const t = useTheme();
   const c = useCeviri();
+  const [klasorAcik, setKlasorAcik] = useState(false);
   return (
     <Ekran>
       {/* Kırmızı giriş bloğu */}
@@ -65,17 +122,25 @@ export default function AnaSayfa() {
       </Belir>
       <Belir sira={3}>
         <View style={styles.hizliIzgara}>
-          <MenuKarti href="/cards" ikon="🩹" baslik="Kartlar" aciklama="İlk yardım kartları" />
-          <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
-          <MenuKarti href="/saglik-karti" ikon="🪪" baslik="Sağlık Kartım" aciklama="Alerji, kan grubu ve acil durum kişisi" />
-          <MenuKarti href="/agri-haritasi" ikon="🧍" baslik="Ağrı Haritası" aciklama="Ağrıyan yeri seçin, öneri alın" />
-          <MenuKarti href="/reels" ikon="📱" baslik="Reels" aciklama="Kaydırarak izlenen kısa videolar" />
-          <MenuKarti href="/canta-kontrol" ikon="🧰" baslik="Çanta Kontrolü" aciklama="Çantanın fotoğrafını çekin, eksikleri görün" />
-          <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
-          <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="YouTube Shorts videolarımız" />
-          <MenuKarti href="/ayarlar" ikon="⚙️" baslik="Ayarlar" aciklama="Büyük yazı ve koyu mod" />
+          {ONE_CIKANLAR.map((b) => (
+            <MenuKarti key={b.baslik} {...b} genislik={styles.dortlu} />
+          ))}
+          <KlasorKutusu acik={klasorAcik} degistir={() => setKlasorAcik((a) => !a)} />
         </View>
       </Belir>
+
+      {klasorAcik && (
+        <Belir>
+          <View style={[styles.klasorIc, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
+            <ThemedText style={[styles.klasorBaslik, { color: t.primaryText }]}>{`📁  ${c('Diğer')}`}</ThemedText>
+            <View style={styles.hizliIzgara}>
+              {KLASOR.map((b) => (
+                <MenuKarti key={b.baslik} {...b} genislik={styles.uclu} />
+              ))}
+            </View>
+          </View>
+        </Belir>
+      )}
 
       <Belir sira={7}>
         <BolumBasligi>{c('Sağlık birimi')}</BolumBasligi>
@@ -129,7 +194,13 @@ const styles = StyleSheet.create({
   heroDugme: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
   heroDugmeMetin: { fontSize: 16, fontWeight: '800' },
   hizliIzgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  menuKarti: { flexGrow: 1, flexBasis: '30%', maxWidth: '33%', alignItems: 'center', gap: 6, paddingVertical: 12, paddingHorizontal: 6, borderRadius: 16 },
+  menuKarti: { flexGrow: 1, alignItems: 'center', gap: 6, paddingVertical: 12, paddingHorizontal: 4, borderRadius: 16 },
+  dortlu: { flexBasis: '22%', maxWidth: '25%' },
+  uclu: { flexBasis: '30%', maxWidth: '33%' },
+  klasorOnizleme: { flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', justifyContent: 'center', padding: 2 },
+  klasorMiniIkon: { fontSize: 11, lineHeight: 15, width: 16, textAlign: 'center' },
+  klasorIc: { borderWidth: 1, borderRadius: 20, padding: 12, gap: 10 },
+  klasorBaslik: { fontSize: 13, fontWeight: '800', letterSpacing: 0.3 },
   ikonKutu: {
     width: 38,
     height: 38,

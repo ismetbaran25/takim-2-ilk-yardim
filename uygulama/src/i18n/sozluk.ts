@@ -34,6 +34,8 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Adım adım ilk yardım kartları, sağlık birimi bilgisi ve kartlara dayanarak yanıt veren asistan.', 'Step-by-step first aid cards, health unit information and an assistant that answers based on the cards.', 'Schritt-für-Schritt-Erste-Hilfe-Karten, Infos zur Gesundheitsstelle und ein Assistent, der auf Basis der Karten antwortet.', 'Пошаговые карточки первой помощи, информация о медпункте и помощник, который отвечает по карточкам.'],
   ['💬  Asistana Sor', '💬  Ask the Assistant', '💬  Assistent fragen', '💬  Спросить помощника'],
   ['Hızlı erişim', 'Quick access', 'Schnellzugriff', 'Быстрый доступ'],
+  ['Diğer', 'More', 'Mehr', 'Ещё'],
+  ['Diğer bölümleri göster', 'Show other sections', 'Weitere Bereiche anzeigen', 'Показать другие разделы'],
   ['Kartlar', 'Cards', 'Karten', 'Карточки'],
   ['İlk yardım kartları', 'First aid cards', 'Erste-Hilfe-Karten', 'Карточки первой помощи'],
   ['Kartlara dayanarak yanıt veren asistan', 'Assistant that answers based on the cards', 'Assistent, der auf Basis der Karten antwortet', 'Помощник, отвечающий по карточкам'],

@@ -44,3 +44,4 @@
 - Dil seçeneği eklendi: Türkçe, English, Deutsch, Русский; her ekranın sağ üstündeki 🌐 düğmesinden ya da Ayarlar'dan seçilir, bütün arayüz anında o dile geçer ve seçim cihazda hatırlanır; sesle yazma da seçilen dili dinler; tıbbi içerik (kartlar, ağrı önerileri, ciddi vaka adımları, duyurular) uzman kontrolü olmadan çevrilmediği için Türkçe kalır ve bu ekranda belirtilir (Sude Etyemez)
 - Dil seçimi Ayarlar ekranından çıkarıldı; yalnızca üst çubuktaki 🌐 düğmesinde (Sude Etyemez)
 - Ana sayfadaki "Asistana Sor" düğmesinin yazısı kırmızıdan koyu renge çevrildi (koyu modda okunmuyordu) (Sude Etyemez)
+- Hızlı erişim sadeleştirildi: yalnızca Soru Sor, Sağlık Kartım ve Ağrı Haritası görünür; diğer bölümler (Kartlar, Reels, Çanta Kontrolü, Duyurular, Videolar, Ayarlar) yanlarındaki 📁 Diğer klasörüne dokununca açılır (Sude Etyemez)

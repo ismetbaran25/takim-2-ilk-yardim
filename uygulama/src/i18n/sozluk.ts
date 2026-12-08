@@ -149,6 +149,7 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Bir videoya dokunun; tam ekranda yukarı-aşağı kaydırarak diğer videolara geçin.', 'Tap a video; in full screen, swipe up or down to move between videos.', 'Tippen Sie auf ein Video; im Vollbild nach oben oder unten wischen, um zu wechseln.', 'Нажмите на видео; на полном экране листайте вверх-вниз, чтобы переключаться.'],
   ['Henüz video yok.', 'No videos yet.', 'Noch keine Videos.', 'Видео пока нет.'],
   ['Geri dön', 'Go back', 'Zurück', 'Назад'],
+  ['Geri', 'Back', 'Zurück', 'Назад'],
   ['Oynat', 'Play', 'Abspielen', 'Воспроизвести'],
   ['Duraklat', 'Pause', 'Pause', 'Пауза'],
   ['Kapat', 'Close', 'Schließen', 'Закрыть'],

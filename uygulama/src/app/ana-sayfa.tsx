@@ -1,6 +1,5 @@
 import { Link, type Href } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
-import AcilSerit from '@/components/AcilSerit';
 import { BolumBasligi, Belir, Ekran, IlkYardimIsareti, PanelDugme } from '@/components/arayuz';
 import BirimDurumu from '@/components/BirimDurumu';
 import { ThemedText } from '@/components/themed-text';
@@ -56,10 +55,6 @@ export default function AnaSayfa() {
             </Pressable>
           </Link>
         </View>
-      </Belir>
-
-      <Belir sira={1}>
-        <AcilSerit />
       </Belir>
 
       <Belir sira={2}>

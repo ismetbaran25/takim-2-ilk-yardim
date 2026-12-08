@@ -31,3 +31,4 @@
 - Videolar ekranına Short 2 linki eklendi (Sude Etyemez)
 - Sor ekranına ve kart aramasına mikrofonla sesle yazma (dikte) eklendi: 🎤 düğmesine basıp konuşunca metin kutuya yazılır; web'de tarayıcının ses tanıması (tr-TR), yeni paket yok; telefonda klavyenin dikte mikrofonu kullanılır (Sude Etyemez)
 - PROTOTİP: 6 çok ciddi vaka kartı eklendi (nefes almama, şiddetli kanama, inme, göğüs ağrısı, anafilaksi, zehirlenme); Sor ekranında ya da kart aramasında bu durumlar yazılınca AI yanıtı beklenmeden "Hemen 112 ile iletişime geçin" uyarısı ve onaylı 112 düğmesi çıkar; kart metinleri içerik ekibinin kontrolünü bekliyor (Sude Etyemez)
+- Ana sayfanın üstündeki 112 şeridi kaldırıldı; 112 uyarısı her ekranın altındaki sağlık uyarısında zaten var (Sude Etyemez)

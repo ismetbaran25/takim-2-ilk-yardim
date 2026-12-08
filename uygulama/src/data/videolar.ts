@@ -3,7 +3,7 @@
 // Yeni video yüklenince "url" alanına YouTube linkini yazmak yeterli; boş "url" ekranda "Yakında" olarak görünür.
 
 // Reels ekranındaki üç sütun. Sıra, ekrandaki soldan sağa sıradır.
-export const KATEGORILER = ['İlk Yardım', 'Acil Durumlar', 'Evde Tedaviler'] as const;
+export const KATEGORILER = ['İlk Yardım', 'Acil Durumlar', 'Evde Bakım'] as const;
 export type Kategori = (typeof KATEGORILER)[number];
 
 export type Video = {

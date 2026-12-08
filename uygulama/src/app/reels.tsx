@@ -13,7 +13,7 @@ import { useTheme } from '@/hooks/use-theme';
 const KATEGORI_IKONU: Record<Kategori, string> = {
   'İlk Yardım': '🩹',
   'Acil Durumlar': '🚑',
-  'Evde Tedaviler': '🏠',
+  'Evde Bakım': '🏠',
 };
 
 function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {

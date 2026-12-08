@@ -169,6 +169,35 @@ export default function AnaSayfa() {
         </View>
       </Belir>
 
+      {/* En altta: bölgedeki sağlık kuruluşları haritası */}
+      <Belir sira={9}>
+        <Link href="/saglik-kuruluslari" asChild>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={c('Bölgenizdeki sağlık kuruluşları')}
+            style={({ pressed }) => [
+              styles.kurulusKart,
+              {
+                backgroundColor: t.backgroundElement,
+                borderColor: t.primaryBorder,
+                boxShadow: t.panelShadow,
+                transform: [{ scale: pressed ? 0.98 : 1 }],
+              },
+            ]}>
+            <View style={[styles.kurulusIkon, { backgroundColor: t.primary, backgroundImage: t.gradient }]}>
+              <ThemedText sabitBoyut style={styles.kurulusIkonMetin}>🗺️</ThemedText>
+            </View>
+            <View style={styles.flex}>
+              <ThemedText style={styles.kurulusBaslik}>{c('Bölgenizdeki sağlık kuruluşları')}</ThemedText>
+              <ThemedText style={[styles.kurulusAlt, { color: t.textSecondary }]}>
+                {c('Alanya · hastane, aile sağlığı merkezi, eczane haritası')}
+              </ThemedText>
+            </View>
+            <ThemedText style={[styles.kurulusOk, { color: t.primary }]}>›</ThemedText>
+          </Pressable>
+        </Link>
+      </Belir>
+
       <Uyari />
     </Ekran>
   );
@@ -193,6 +222,12 @@ const styles = StyleSheet.create({
   heroAlt: { fontSize: 15, lineHeight: 22, color: '#FEE2E2' },
   heroDugme: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
   heroDugmeMetin: { fontSize: 16, fontWeight: '800' },
+  kurulusKart: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1.5, borderRadius: 20, padding: 14 },
+  kurulusIkon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  kurulusIkonMetin: { fontSize: 26, lineHeight: 32 },
+  kurulusBaslik: { fontSize: 16.5, fontWeight: '800' },
+  kurulusAlt: { fontSize: 13, lineHeight: 18, marginTop: 2 },
+  kurulusOk: { fontSize: 28, lineHeight: 30, fontWeight: '700' },
   hizliIzgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   menuKarti: { flexGrow: 1, alignItems: 'center', gap: 6, paddingVertical: 12, paddingHorizontal: 4, borderRadius: 16 },
   dortlu: { flexBasis: '22%', maxWidth: '25%' },

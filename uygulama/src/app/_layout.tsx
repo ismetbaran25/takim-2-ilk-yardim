@@ -65,6 +65,7 @@ function Gezinti() {
         <Stack.Screen name="reels" options={{ title: c('Reels') }} />
         <Stack.Screen name="canta-kontrol" options={{ title: c('Çanta Kontrolü') }} />
         <Stack.Screen name="saglik-karti" options={{ title: c('Sağlık Kartım') }} />
+        <Stack.Screen name="saglik-kuruluslari" options={{ title: c('Sağlık Kuruluşları') }} />
         <Stack.Screen name="ayarlar" options={{ title: c('Ayarlar'), headerRight: () => <UstDugmeler ayarlarDahil={false} /> }} />
         <Stack.Screen name="dil" options={{ title: c('Dil'), headerRight: () => null }} />
         <Stack.Screen name="izle" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />

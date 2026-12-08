@@ -312,6 +312,22 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['✏️  Düzenle', '✏️  Edit', '✏️  Bearbeiten', '✏️  Изменить'],
   ['🗑️  Bilgilerimi sil', '🗑️  Delete my data', '🗑️  Meine Daten löschen', '🗑️  Удалить мои данные'],
 
+  // ---- Sağlık kuruluşları ----
+  ['Sağlık Kuruluşları', 'Health Facilities', 'Gesundheitseinrichtungen', 'Медучреждения'],
+  ['Bölgenizdeki sağlık kuruluşları', 'Health facilities near you', 'Gesundheitseinrichtungen in Ihrer Nähe', 'Медучреждения рядом с вами'],
+  ['Alanya · hastane, aile sağlığı merkezi, eczane haritası', 'Alanya · map of hospitals, family health centres, pharmacies', 'Alanya · Karte mit Krankenhäusern, Hausarztzentren, Apotheken', 'Аланья · карта больниц, семейных поликлиник, аптек'],
+  ['Örnek veri', 'Sample data', 'Beispieldaten', 'Пример данных'],
+  ['Haritadaki bir işarete ya da listedeki bir kuruluşa dokunun. Haritayı sürükleyerek gezebilir, + / − ile yakınlaşabilirsiniz.', 'Tap a marker on the map or a facility in the list. Drag to move the map, use + / − to zoom.', 'Tippen Sie auf eine Markierung oder eine Einrichtung in der Liste. Karte ziehen zum Verschieben, + / − zum Zoomen.', 'Нажмите на метку на карте или на учреждение в списке. Перетаскивайте карту, + / − — масштаб.'],
+  ['⚠️ Bu kuruluşlar ders projesi için uydurulmuş örnek kayıtlardır; gerçek değildir. Acil durumda 112’yi arayın.', '⚠️ These facilities are made-up sample records for a course project; they are not real. In an emergency, call 112.', '⚠️ Diese Einrichtungen sind erfundene Beispieldaten für ein Kursprojekt und nicht echt. Rufen Sie im Notfall 112 an.', '⚠️ Эти учреждения — вымышленные примеры для учебного проекта, они не настоящие. В экстренной ситуации звоните 112.'],
+  ['Tümü', 'All', 'Alle', 'Все'],
+  ['Hastane', 'Hospital', 'Krankenhaus', 'Больница'],
+  ['Acil sağlık istasyonu', 'Emergency station', 'Rettungswache', 'Станция скорой помощи'],
+  ['Aile sağlığı merkezi', 'Family health centre', 'Hausarztzentrum', 'Семейная поликлиника'],
+  ['Poliklinik', 'Polyclinic', 'Poliklinik', 'Поликлиника'],
+  ['Ağız ve diş sağlığı', 'Dental care', 'Zahnmedizin', 'Стоматология'],
+  ['Eczane', 'Pharmacy', 'Apotheke', 'Аптека'],
+  ['Örnek veri · gerçek bir kuruluş değildir', 'Sample data · not a real facility', 'Beispieldaten · keine echte Einrichtung', 'Пример данных · не настоящее учреждение'],
+
   // ---- Ayarlar ----
   ['Görünüm', 'Appearance', 'Darstellung', 'Внешний вид'],
   ['Seçimleriniz bütün ekranlara hemen uygulanır ve bu cihazda hatırlanır.', 'Your choices apply to every screen immediately and are remembered on this device.', 'Ihre Auswahl gilt sofort für alle Bildschirme und wird auf diesem Gerät gespeichert.', 'Ваш выбор сразу применяется ко всем экранам и запоминается на этом устройстве.'],

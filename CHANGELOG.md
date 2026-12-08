@@ -45,3 +45,4 @@
 - Dil seçimi Ayarlar ekranından çıkarıldı; yalnızca üst çubuktaki 🌐 düğmesinde (Sude Etyemez)
 - Ana sayfadaki "Asistana Sor" düğmesinin yazısı kırmızıdan koyu renge çevrildi (koyu modda okunmuyordu) (Sude Etyemez)
 - Hızlı erişim sadeleştirildi: yalnızca Soru Sor, Sağlık Kartım ve Ağrı Haritası görünür; diğer bölümler (Kartlar, Reels, Çanta Kontrolü, Duyurular, Videolar, Ayarlar) yanlarındaki 📁 Diğer klasörüne dokununca açılır (Sude Etyemez)
+- Ana sayfanın en altına "Bölgenizdeki sağlık kuruluşları" eklendi: uygulama içi Alanya haritası (OpenStreetMap karoları, paketsiz; sürükle, +/− yakınlaştır), 11 SENTETİK kuruluş (hastane, acil istasyonu, aile sağlığı merkezi, poliklinik, diş, eczane), tür süzgeci, liste ve ayrıntı kartı; kayıtlar uydurmadır ve ekranda belirtilir; telefon numarası yoktur (Sude Etyemez)

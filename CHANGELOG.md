@@ -25,3 +25,7 @@
 - Sor ekranında Enter ile gönderme eklendi; web'de Shift+Enter yeni satır (Sude Etyemez)
 - Tema beyaz-kırmızı ilk yardım temasına çevrildi; başlık çubuğu kırmızı, ana sayfada ilk yardım işareti (Sude Etyemez)
 - Uygulamaya YouTube Shorts videoları için "Videolar" ekranı eklendi; videoya dokununca YouTube'da açılır (Sude Etyemez)
+- "Acil Kırmızı" teması: ana sayfada kırmızı giriş bloğu, koyu kırmızı başlık çubuğu, onaylı 112 şeridi; düğme geçişi okunaklılık için #DC2626 → #991B1B (Sude Etyemez)
+- Duyurular ekranı eklendi: veri.json'daki duyurular yeniden eskiye sıralanır, dokununca açılır; duyuru yokken boş durum gösterilir (Sude Etyemez)
+- Sağlık Birimi ekranı eklendi: çalışma saatleri, konum, iletişim, cihaz saatine göre "şu an açık/kapalı" rozeti, onaylı arama (Sude Etyemez)
+- Videolar ekranına Short 2 linki eklendi (Sude Etyemez)

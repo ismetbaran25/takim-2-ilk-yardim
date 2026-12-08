@@ -7,7 +7,7 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
-// İlk yardım teması: beyaz zemin, kırmızı vurgu.
+// İlk yardım teması "Acil Kırmızı": beyaz zemin, kırmızı giriş bloğu, koyu kırmızı başlık çubuğu.
 // Uygulama telefonun koyu modunda da aynı beyaz-kırmızı görünümü korur (light ve dark aynı).
 const BeyazKirmizi = {
   text: '#1F2937',
@@ -34,7 +34,10 @@ const BeyazKirmizi = {
   glow:
     'radial-gradient(circle at 10% 0%, rgba(239, 68, 68, 0.14), transparent 40%), ' +
     'radial-gradient(circle at 95% 25%, rgba(220, 38, 38, 0.08), transparent 38%)',
-  gradient: 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)',
+  // Beyaz yazının okunaklı kalması için geçiş #DC2626'dan başlar (#EF4444 üzerinde beyaz yazı zayıf kalıyordu).
+  gradient: 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)',
+  header: '#B91C1C',
+  heroShadow: '0px 16px 34px -14px rgba(153, 27, 27, 0.55)',
   buttonShadow: '0px 10px 22px -6px rgba(220, 38, 38, 0.45)',
   panelShadow: '0px 12px 30px -14px rgba(153, 27, 27, 0.22)',
 };

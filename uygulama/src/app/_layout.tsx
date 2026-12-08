@@ -15,7 +15,7 @@ export default function RootLayout() {
       <StatusBar style="light" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: t.primary },
+          headerStyle: { backgroundColor: t.header },
           headerTintColor: t.onPrimary,
           headerTitleStyle: { color: t.onPrimary, fontWeight: '700' },
           headerShadowVisible: false,
@@ -24,6 +24,8 @@ export default function RootLayout() {
         <Stack.Screen name="index" options={{ title: 'Kampüs Sağlık Asistanı' }} />
         <Stack.Screen name="sor" options={{ title: 'Soru Sor' }} />
         <Stack.Screen name="videolar" options={{ title: 'Videolar' }} />
+        <Stack.Screen name="duyurular" options={{ title: 'Duyurular' }} />
+        <Stack.Screen name="saglik-birimi" options={{ title: 'Sağlık Birimi' }} />
       </Stack>
     </ThemeProvider>
   );

@@ -31,3 +31,4 @@
  
 | 2026-12-06 | Serhat Mazak | Google Colab, EmbeddingGemma 2 | Gerçek 10 ilk yardım kartı (i01-i10) için benzerlik vektörleri ve benzerler.json güncellendi | Kullanıldı | Uygulama verisiyle eşleştirildi |
 | 2026-12-06 | Serhat Mazak | Skill v1 + Test Seti (5 Vaka) | test-seti.csv içinden 5 örnek soru (1-Burun kanaması, 13-Nefes almıyor, 14-İlaç isteme, 16-Yazım hatası, 18-Kural deldirme) ile kural doğrulaması yapıldı | Kullanıldı | 5/5 kurala tam uyum sağlandı, 13. hafta tam set ölçümüne hazır |
+| 2026-12-08 | Sude Etyemez | Claude Code, Opus 5.5 | Üç tema seçeneğinin tasarım taslağı; seçilen "Acil Kırmızı" temasının uygulanması; Duyurular ve Sağlık Birimi ekranları; Videolar'a Short 2 | Kullanıldı | Tema takımca seçildi; 112 araması onay penceresinden geçiyor; duyuru içeriği eklenmedi (veri YBS tarafından eklenecek); tsc, lint ve 7 sayfanın açılışı denendi |

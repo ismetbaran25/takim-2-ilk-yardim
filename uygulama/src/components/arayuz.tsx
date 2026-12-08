@@ -1,6 +1,6 @@
 // src/components/arayuz.tsx
-// Tanıtım sayfasının görünümünü uygulamaya taşıyan ortak parçalar:
-// ışıklı zemin, cam panel, geçişli düğme, etiket (chip) ve giriş animasyonu.
+// Uygulamanın ortak görünüm parçaları ("Acil Kırmızı" teması):
+// ışıklı zemin, panel, kırmızı geçişli düğme, ilk yardım işareti, etiket (chip) ve giriş animasyonu.
 import { useEffect, useState, type ReactNode } from 'react';
 import {
   Animated,
@@ -99,8 +99,11 @@ export function GradientDugme({
 }
 
 /** İlk yardım işareti: kırmızı kare içinde beyaz artı. */
-export function IlkYardimIsareti({ boyut = 72 }: { boyut?: number }) {
+export function IlkYardimIsareti({ boyut = 72, ters = false }: { boyut?: number; ters?: boolean }) {
   const t = useTheme();
+  // ters: beyaz kare içinde kırmızı artı (kırmızı zemin üzerinde kullanmak için)
+  const zemin = ters ? t.onPrimary : t.primary;
+  const isaret = ters ? t.primary : t.onPrimary;
   const kalinlik = boyut * 0.2;
   const uzunluk = boyut * 0.58;
   return (
@@ -109,14 +112,14 @@ export function IlkYardimIsareti({ boyut = 72 }: { boyut?: number }) {
         width: boyut,
         height: boyut,
         borderRadius: boyut * 0.28,
-        backgroundColor: t.primary,
-        backgroundImage: t.gradient,
-        boxShadow: t.buttonShadow,
+        backgroundColor: zemin,
+        backgroundImage: ters ? undefined : t.gradient,
+        boxShadow: ters ? undefined : t.buttonShadow,
         alignItems: 'center',
         justifyContent: 'center',
       }}>
-      <View style={{ position: 'absolute', width: uzunluk, height: kalinlik, borderRadius: 3, backgroundColor: t.onPrimary }} />
-      <View style={{ position: 'absolute', width: kalinlik, height: uzunluk, borderRadius: 3, backgroundColor: t.onPrimary }} />
+      <View style={{ position: 'absolute', width: uzunluk, height: kalinlik, borderRadius: 3, backgroundColor: isaret }} />
+      <View style={{ position: 'absolute', width: kalinlik, height: uzunluk, borderRadius: 3, backgroundColor: isaret }} />
     </View>
   );
 }

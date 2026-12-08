@@ -17,9 +17,9 @@ export const videolar: Video[] = [
     url: 'https://www.youtube.com/shorts/ojJh-AvQC1M',
   },
   {
-    baslik: 'Bir kart uygulamada nasıl bulunur?',
-    aciklama: 'Short 2 · Uygulamada soru sorup yanıt almak',
-    url: '',
+    baslik: 'Kampüs Sağlık Asistanı tanıtımı',
+    aciklama: 'Short 2 · Uygulamanın ekranları ve kullanımı',
+    url: 'https://www.youtube.com/shorts/aFrXOAvttN4',
   },
   {
     baslik: 'Öğrencinin kampüste bir günü',

@@ -1,22 +1,12 @@
 import { Link, type Href } from 'expo-router';
-import { Linking, StyleSheet, View } from 'react-native';
-import { BolumBasligi, Belir, Ekran, Etiket, GradientDugme, IlkYardimIsareti, Panel, PanelDugme } from '@/components/arayuz';
+import { Pressable, StyleSheet, View } from 'react-native';
+import AcilSerit from '@/components/AcilSerit';
+import { BolumBasligi, Belir, Ekran, IlkYardimIsareti, PanelDugme } from '@/components/arayuz';
+import BirimDurumu from '@/components/BirimDurumu';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
-import veri from '@/data/veri.json';
 import { useTheme } from '@/hooks/use-theme';
-import { onayIste } from '@/lib/onay';
-
-// Numara yalnızca veri.json'daki sağlık birimi bilgisinden alınır; içindeki rakamlar dışında her şey atılır.
-const birim = veri.birim;
-const birimNumarasi = (birim.iletisim.match(/Telefon:\s*([\d\s]+)/)?.[1] ?? '').replace(/\D/g, '');
-
-function birimiAra() {
-  if (!birimNumarasi) return;
-  onayIste(`${birim.ad} aranacak (${birim.saatler}). Devam etmek istiyor musunuz?`, () => {
-    Linking.openURL(`tel:${birimNumarasi}`);
-  });
-}
+import { birim, birimiAra, birimNumarasi } from '@/lib/birim';
 
 function MenuKarti({ href, ikon, baslik, aciklama }: { href: Href; ikon: string; baslik: string; aciklama: string }) {
   const t = useTheme();
@@ -30,7 +20,7 @@ function MenuKarti({ href, ikon, baslik, aciklama }: { href: Href; ikon: string;
           <ThemedText style={styles.menuBaslik}>{baslik}</ThemedText>
           <ThemedText style={[styles.menuAciklama, { color: t.textSecondary }]}>{aciklama}</ThemedText>
         </View>
-        <ThemedText style={[styles.ok, { color: t.primaryText }]}>›</ThemedText>
+        <ThemedText style={[styles.ok, { color: t.primary }]}>›</ThemedText>
       </PanelDugme>
     </Link>
   );
@@ -40,62 +30,79 @@ export default function AnaSayfa() {
   const t = useTheme();
   return (
     <Ekran>
+      {/* Kırmızı giriş bloğu */}
       <Belir>
-        <Panel style={styles.hero}>
+        <View style={[styles.hero, { backgroundColor: t.primary, backgroundImage: t.gradient, boxShadow: t.heroShadow }]}>
           <View style={styles.heroUst}>
-            <IlkYardimIsareti boyut={64} />
-            <Etiket>Takım 2 · Kampüs Sağlık</Etiket>
+            <View style={styles.heroEtiket}>
+              <View style={[styles.heroNokta, { backgroundColor: t.onPrimary }]} />
+              <ThemedText style={[styles.heroEtiketMetin, { color: t.onPrimary }]}>Takım 2 · Kampüs Sağlık</ThemedText>
+            </View>
+            <IlkYardimIsareti boyut={52} ters />
           </View>
-          <ThemedText style={styles.heroBaslik}>
-            İlk yardım bilgisi,{'\n'}
-            <ThemedText style={[styles.heroBaslik, { color: t.primary }]}>her an yanınızda.</ThemedText>
+          <ThemedText style={[styles.heroBaslik, { color: t.onPrimary }]}>
+            İlk yardım bilgisi,{'\n'}her an yanınızda.
           </ThemedText>
-          <ThemedText style={[styles.heroAlt, { color: t.textSecondary }]}>
-            Kampüste karşılaşabileceğiniz durumlar için adım adım ilk yardım kartları, sağlık birimi bilgisi ve
-            kartlara dayanarak yanıt veren bir asistan.
+          <ThemedText style={styles.heroAlt}>
+            Adım adım ilk yardım kartları, sağlık birimi bilgisi ve kartlara dayanarak yanıt veren asistan.
           </ThemedText>
           <Link href="/sor" asChild>
-            <GradientDugme>
-              <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>💬  Asistana Sor</ThemedText>
-            </GradientDugme>
+            <Pressable
+              style={({ pressed }) => [
+                styles.heroDugme,
+                { backgroundColor: t.onPrimary, transform: [{ scale: pressed ? 0.97 : 1 }] },
+              ]}>
+              <ThemedText style={[styles.heroDugmeMetin, { color: t.primaryText }]}>💬  Asistana Sor</ThemedText>
+            </Pressable>
           </Link>
-        </Panel>
+        </View>
       </Belir>
 
       <Belir sira={1}>
+        <AcilSerit />
+      </Belir>
+
+      <Belir sira={2}>
         <BolumBasligi>Hızlı erişim</BolumBasligi>
       </Belir>
-      <Belir sira={2}>
-        <MenuKarti
-          href="/cards"
-          ikon="🩹"
-          baslik="İlk Yardım Kartları"
-          aciklama="Burkulma, yanık, bayılma ve daha fazlası"
-        />
-      </Belir>
       <Belir sira={3}>
-        <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
+        <MenuKarti href="/cards" ikon="🩹" baslik="İlk Yardım Kartları" aciklama="Burkulma, yanık, bayılma ve daha fazlası" />
       </Belir>
       <Belir sira={4}>
+        <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
+      </Belir>
+      <Belir sira={5}>
+        <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
+      </Belir>
+      <Belir sira={6}>
         <MenuKarti href="/videolar" ikon="🎬" baslik="Videolar" aciklama="Bir dakikalık ilk yardım videoları" />
       </Belir>
 
-      <Belir sira={5}>
+      <Belir sira={7}>
         <BolumBasligi>Sağlık birimi</BolumBasligi>
       </Belir>
-      <Belir sira={6}>
-        <Panel style={styles.birim}>
-          <ThemedText style={styles.birimBaslik}>🏥  {birim.ad}</ThemedText>
-          <View style={styles.birimSatirlar}>
-            <ThemedText style={[styles.birimSatir, { color: t.textSecondary }]}>🕘  {birim.saatler}</ThemedText>
-            <ThemedText style={[styles.birimSatir, { color: t.textSecondary }]}>📍  {birim.konum}</ThemedText>
-          </View>
+      <Belir sira={8}>
+        <View style={[styles.birim, { backgroundColor: t.backgroundElement, borderColor: t.border, boxShadow: t.panelShadow }]}>
+          <Link href="/saglik-birimi" asChild>
+            <Pressable style={styles.birimBilgi} accessibilityRole="link">
+              <ThemedText style={styles.birimBaslik}>🏥  {birim.ad}</ThemedText>
+              <ThemedText style={[styles.birimSatir, { color: t.textSecondary }]}>🕘  {birim.saatler}</ThemedText>
+              <BirimDurumu />
+              <ThemedText style={[styles.birimDetay, { color: t.primaryText }]}>Konum ve iletişim ›</ThemedText>
+            </Pressable>
+          </Link>
           {birimNumarasi !== '' && (
-            <GradientDugme onPress={birimiAra}>
-              <ThemedText style={[styles.dugmeMetin, { color: t.onPrimary }]}>📞  Sağlık Birimini Ara</ThemedText>
-            </GradientDugme>
+            <Pressable
+              onPress={birimiAra}
+              accessibilityLabel="Sağlık birimini ara"
+              style={({ pressed }) => [
+                styles.araDugme,
+                { backgroundColor: t.primary, backgroundImage: t.gradient, transform: [{ scale: pressed ? 0.96 : 1 }] },
+              ]}>
+              <ThemedText style={[styles.araMetin, { color: t.onPrimary }]}>📞  Ara</ThemedText>
+            </Pressable>
           )}
-        </Panel>
+        </View>
       </Belir>
 
       <Uyari />
@@ -105,26 +112,41 @@ export default function AnaSayfa() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  hero: { padding: 24, gap: 14 },
+  hero: { borderRadius: 24, padding: 22, gap: 12 },
   heroUst: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  heroBaslik: { fontSize: 30, lineHeight: 36, fontWeight: '800', letterSpacing: -0.6 },
-  heroAlt: { fontSize: 15.5, lineHeight: 24 },
-  dugmeMetin: { fontSize: 16, fontWeight: '700' },
-  menuKarti: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16 },
+  heroEtiket: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    borderRadius: 999,
+    paddingVertical: 4,
+    paddingHorizontal: 11,
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+  },
+  heroNokta: { width: 7, height: 7, borderRadius: 4 },
+  heroEtiketMetin: { fontSize: 12.5, fontWeight: '600' },
+  heroBaslik: { fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.5 },
+  heroAlt: { fontSize: 15, lineHeight: 22, color: '#FEE2E2' },
+  heroDugme: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
+  heroDugmeMetin: { fontSize: 16, fontWeight: '800' },
+  menuKarti: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14 },
   ikonKutu: {
-    width: 50,
-    height: 50,
-    borderRadius: 16,
+    width: 48,
+    height: 48,
+    borderRadius: 14,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  ikon: { fontSize: 24, lineHeight: 30 },
-  menuBaslik: { fontSize: 17, fontWeight: '700' },
-  menuAciklama: { fontSize: 14, lineHeight: 20 },
+  ikon: { fontSize: 23, lineHeight: 29 },
+  menuBaslik: { fontSize: 16.5, fontWeight: '700' },
+  menuAciklama: { fontSize: 13.5, lineHeight: 19 },
   ok: { fontSize: 28, lineHeight: 30, fontWeight: '600' },
-  birim: { gap: 12 },
-  birimBaslik: { fontSize: 17, fontWeight: '700' },
-  birimSatirlar: { gap: 4 },
-  birimSatir: { fontSize: 14.5, lineHeight: 21 },
+  birim: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 22, padding: 16 },
+  birimBilgi: { flex: 1, gap: 6 },
+  birimBaslik: { fontSize: 16.5, fontWeight: '700' },
+  birimSatir: { fontSize: 14, lineHeight: 20 },
+  birimDetay: { fontSize: 13.5, fontWeight: '700' },
+  araDugme: { borderRadius: 14, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center' },
+  araMetin: { fontSize: 15, fontWeight: '800' },
 });

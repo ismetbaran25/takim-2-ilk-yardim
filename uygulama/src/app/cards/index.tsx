@@ -1,12 +1,14 @@
 import { Link, Stack } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, StyleSheet, TextInput, View } from 'react-native';
+import AcilUyari from '@/components/AcilUyari';
 import { Belir, Etiket, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import { kartlar } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
+import { acilVakaBul, ciddiMi } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
 
 // Listede kartın ilk adımını kısa önizleme olarak gösterir ("Ne yapılır:\n1. ..." → "...").
@@ -27,6 +29,8 @@ export default function KartListesi() {
   const sonuc = aranan
     ? kartlar.filter((k) => kucuk(k.durum).includes(aranan) || kucuk(k.metin).includes(aranan))
     : kartlar;
+  // Arama çok ciddi bir vakayı anlatıyorsa liste üstünde 112 uyarısı çıkar.
+  const acilVaka = acilVakaBul(arama);
 
   return (
     <View style={[styles.flex, { backgroundColor: t.background, backgroundImage: t.glow }]}>
@@ -70,6 +74,7 @@ export default function KartListesi() {
             {dikte.hata !== '' && !dikte.dinliyor && (
               <ThemedText style={[styles.dikteDurum, { color: t.danger }]}>{dikte.hata}</ThemedText>
             )}
+            {acilVaka && <AcilUyari vaka={acilVaka} />}
           </View>
         }
         ListEmptyComponent={
@@ -78,26 +83,38 @@ export default function KartListesi() {
           </ThemedText>
         }
         ListFooterComponent={<Uyari />}
-        renderItem={({ item, index }) => (
-          <Belir sira={index}>
-            <Link href={{ pathname: '/cards/[id]', params: { id: String(item.id) } }} asChild>
-              <PanelDugme style={styles.card}>
-                <View style={[styles.rozet, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
-                  <ThemedText style={[styles.rozetMetin, { color: t.primaryText }]}>
-                    {String(index + 1).padStart(2, '0')}
-                  </ThemedText>
-                </View>
-                <View style={styles.flex}>
-                  <ThemedText style={styles.baslik}>{item.durum}</ThemedText>
-                  <ThemedText numberOfLines={2} style={[styles.onizleme, { color: t.textSecondary }]}>
-                    {onizleme(item.metin)}
-                  </ThemedText>
-                </View>
-                <ThemedText style={[styles.ok, { color: t.primaryText }]}>›</ThemedText>
-              </PanelDugme>
-            </Link>
-          </Belir>
-        )}
+        renderItem={({ item, index }) => {
+          const ciddi = ciddiMi(item.id);
+          return (
+            <Belir sira={index}>
+              <Link href={{ pathname: '/cards/[id]', params: { id: String(item.id) } }} asChild>
+                <PanelDugme style={[styles.card, ciddi && { borderColor: t.primary, borderWidth: 1.5 }]}>
+                  <View
+                    style={[
+                      styles.rozet,
+                      ciddi
+                        ? { backgroundColor: t.primary, borderColor: t.primary }
+                        : { backgroundColor: t.primarySoft, borderColor: t.primaryBorder },
+                    ]}>
+                    <ThemedText style={[styles.rozetMetin, { color: ciddi ? t.onPrimary : t.primaryText }]}>
+                      {ciddi ? '🚨' : String(index + 1).padStart(2, '0')}
+                    </ThemedText>
+                  </View>
+                  <View style={styles.flex}>
+                    {ciddi && (
+                      <ThemedText style={[styles.cokAcil, { color: t.primary }]}>ÇOK ACİL · 112</ThemedText>
+                    )}
+                    <ThemedText style={styles.baslik}>{item.durum}</ThemedText>
+                    <ThemedText numberOfLines={2} style={[styles.onizleme, { color: t.textSecondary }]}>
+                      {onizleme(item.metin)}
+                    </ThemedText>
+                  </View>
+                  <ThemedText style={[styles.ok, { color: t.primaryText }]}>›</ThemedText>
+                </PanelDugme>
+              </Link>
+            </Belir>
+          );
+        }}
       />
     </View>
   );
@@ -115,6 +132,7 @@ const styles = StyleSheet.create({
   rozet: { width: 42, height: 42, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   rozetMetin: { fontWeight: '800', fontSize: 14 },
   baslik: { fontSize: 17, fontWeight: '700' },
+  cokAcil: { fontSize: 11, fontWeight: '900', letterSpacing: 1 },
   onizleme: { fontSize: 14, lineHeight: 20 },
   ok: { fontSize: 26, lineHeight: 28, fontWeight: '600' },
   bos: { textAlign: 'center', paddingVertical: 24 },

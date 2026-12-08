@@ -1,10 +1,12 @@
 import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import AcilUyari from '@/components/AcilUyari';
 import { BolumBasligi, Belir, Ekran, Etiket, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { kartlar } from '@/data/kartlar';
 import benzerler from '@/data/benzerler.json';
+import { ciddiVakalar } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
 
 type Ton = 'success' | 'warning' | 'danger' | 'notr';
@@ -70,6 +72,9 @@ export default function KartDetay() {
     );
   }
 
+  // Çok ciddi vaka kartıysa, adımlardan önce 112 uyarısı gösterilir.
+  const ciddiVaka = ciddiVakalar.find((v) => String(v.id) === String(kart.id));
+
   // Benzer kartlar EmbeddingGemma 2 ile önceden hesaplanır (src/data/benzerler.json).
   // Sıra benzerlik sırasıdır; listede olmayan id'ler atlanır.
   const benzerIdler: string[] = (benzerler as Record<string, string[]>)[String(kart.id)] ?? [];
@@ -91,6 +96,12 @@ export default function KartDetay() {
           <ThemedText style={styles.baslik}>{kart.durum}</ThemedText>
         </View>
       </Belir>
+
+      {ciddiVaka && (
+        <Belir>
+          <AcilUyari vaka={ciddiVaka} kartBaglantisi={false} />
+        </Belir>
+      )}
 
       {bolumlere(kart.metin).map((b, i) => {
         const r = renk(b.ton);

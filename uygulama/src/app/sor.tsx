@@ -1,11 +1,14 @@
 // src/app/sor.tsx
 import { useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import AcilUyari from '@/components/AcilUyari';
 import { Belir, Ekran, Etiket, GradientDugme, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
+import type { CiddiVaka } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
+import { acilVakaBul } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
 
 // Örnek sorulara dokununca kutuya yazılır; gönderme yine kullanıcının elindedir.
@@ -21,6 +24,8 @@ export default function Sor() {
   const [cevap, setCevap] = useState('');
   const [bekliyor, setBekliyor] = useState(false);
   const [odak, setOdak] = useState(false);
+  // Soru çok ciddi bir vakayı anlatıyorsa, AI yanıtı beklenmeden 112 uyarısı gösterilir.
+  const [acilVaka, setAcilVaka] = useState<CiddiVaka | null>(null);
   const gonderilebilir = soru.trim() !== '' && !bekliyor;
 
   // Sesle yazma: söylenenler, mikrofona basıldığı andaki metnin sonuna eklenir.
@@ -34,6 +39,8 @@ export default function Sor() {
   async function gonder() {
     if (!gonderilebilir) return;
     if (dikte.dinliyor) dikte.durdur();
+    // Algılama yalnızca kullanıcının yazdığına bakar; AI yanıtı uyarıyı açıp kapatamaz.
+    setAcilVaka(acilVakaBul(soru));
     setBekliyor(true);
     setCevap('');
 
@@ -143,6 +150,12 @@ export default function Sor() {
           )}
         </Panel>
       </Belir>
+
+      {acilVaka && (
+        <Belir>
+          <AcilUyari vaka={acilVaka} />
+        </Belir>
+      )}
 
       {cevap !== '' && (
         <Belir>

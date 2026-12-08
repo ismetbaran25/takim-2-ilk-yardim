@@ -1,15 +1,9 @@
 // src/components/AcilSerit.tsx
 // "Acil Kırmızı" temasının 112 şeridi. Yanlışlıkla acil çağrı yapılmasın diye aramadan önce onay ister.
-import { Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
-import { onayIste } from '@/lib/onay';
-
-function ara112() {
-  onayIste('112 Acil Çağrı Merkezi aranacak. Yalnızca gerçek bir acil durumda arayın. Devam etmek istiyor musunuz?', () => {
-    Linking.openURL('tel:112');
-  });
-}
+import { ara112 } from '@/lib/acil';
 
 export default function AcilSerit() {
   const t = useTheme();

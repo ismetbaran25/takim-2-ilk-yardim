@@ -1,3 +1,4 @@
+import { ciddiVakalar } from './ciddiVakalar';
 import veri from './veri.json';
 
 export type Kart = {
@@ -34,5 +35,10 @@ const ornekKartlar: Kart[] = [
 
 const gercekKartlar = (veri as unknown as { kartlar?: Kart[] }).kartlar ?? [];
 
-export const kartlar: Kart[] =
-  gercekKartlar.length > 0 ? gercekKartlar : ornekKartlar;
+const temelKartlar: Kart[] = gercekKartlar.length > 0 ? gercekKartlar : ornekKartlar;
+
+// PROTOTİP: Çok ciddi vakalar listenin başında gösterilir (src/data/ciddiVakalar.ts).
+export const kartlar: Kart[] = [
+  ...ciddiVakalar.map(({ id, durum, metin, kaynak }) => ({ id, durum, metin, kaynak })),
+  ...temelKartlar,
+];

@@ -66,6 +66,9 @@ export default function AnaSayfa() {
       <Belir sira={4}>
         <MenuKarti href="/sor" ikon="💬" baslik="Soru Sor" aciklama="Kartlara dayanarak yanıt veren asistan" />
       </Belir>
+      <Belir sira={4}>
+        <MenuKarti href="/agri-haritasi" ikon="🧍" baslik="Ağrı Haritası" aciklama="Ağrıyan yeri figürde seçin, öneri alın" />
+      </Belir>
       <Belir sira={5}>
         <MenuKarti href="/duyurular" ikon="📢" baslik="Duyurular" aciklama="Kampüs sağlık birimi duyuruları" />
       </Belir>

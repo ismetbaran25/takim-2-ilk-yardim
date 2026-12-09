@@ -3,13 +3,15 @@
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 export default function Uyari() {
   const t = useTheme();
+  const c = useCeviri();
   return (
     <View style={[styles.kutu, { backgroundColor: t.dangerSoft, borderColor: t.dangerSoft }]}>
       <ThemedText style={[styles.metin, { color: t.danger }]}>
-        {"⚠️ Bu uygulama tanı veya tedavi önermez. Acil durumda hemen 112'yi arayın."}
+        {c("⚠️ Bu uygulama tanı veya tedavi önermez. Acil durumda hemen 112'yi arayın.")}
       </ThemedText>
     </View>
   );

@@ -4,11 +4,9 @@
  */
 
 import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useKoyuMod } from '@/lib/ayarlar';
 
+// Renkler telefonun ayarına göre değil, uygulamadaki Ayarlar → "Koyu mod" anahtarına göre seçilir.
 export function useTheme() {
-  const scheme = useColorScheme();
-  const theme = scheme === 'dark' ? 'dark' : 'light';
-
-  return Colors[theme];
+  return Colors[useKoyuMod() ? 'dark' : 'light'];
 }

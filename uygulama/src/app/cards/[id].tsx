@@ -1,11 +1,14 @@
 import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import AcilUyari from '@/components/AcilUyari';
 import { BolumBasligi, Belir, Ekran, Etiket, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { kartlar } from '@/data/kartlar';
 import benzerler from '@/data/benzerler.json';
+import { ciddiVakalar } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
+import { useCeviri } from '@/lib/ayarlar';
 
 type Ton = 'success' | 'warning' | 'danger' | 'notr';
 type Bolum = { baslik: string; govde: string; ton: Ton; ikon: string };
@@ -59,16 +62,20 @@ function Govde({ metin, renk }: { metin: string; renk: string }) {
 
 export default function KartDetay() {
   const t = useTheme();
+  const c = useCeviri();
   const { id } = useLocalSearchParams<{ id: string }>();
   const kart = kartlar.find((k) => String(k.id) === id);
 
   if (!kart) {
     return (
       <Ekran>
-        <ThemedText>Kart bulunamadı.</ThemedText>
+        <ThemedText>{c('Kart bulunamadı.')}</ThemedText>
       </Ekran>
     );
   }
+
+  // Çok ciddi vaka kartıysa, adımlardan önce 112 uyarısı gösterilir.
+  const ciddiVaka = ciddiVakalar.find((v) => String(v.id) === String(kart.id));
 
   // Benzer kartlar EmbeddingGemma 2 ile önceden hesaplanır (src/data/benzerler.json).
   // Sıra benzerlik sırasıdır; listede olmayan id'ler atlanır.
@@ -87,10 +94,16 @@ export default function KartDetay() {
       <Stack.Screen options={{ title: kart.durum }} />
       <Belir>
         <View style={styles.ust}>
-          <Etiket>İlk yardım kartı</Etiket>
+          <Etiket>{c('İlk yardım kartı')}</Etiket>
           <ThemedText style={styles.baslik}>{kart.durum}</ThemedText>
         </View>
       </Belir>
+
+      {ciddiVaka && (
+        <Belir>
+          <AcilUyari vaka={ciddiVaka} kartBaglantisi={false} />
+        </Belir>
+      )}
 
       {bolumlere(kart.metin).map((b, i) => {
         const r = renk(b.ton);
@@ -108,11 +121,11 @@ export default function KartDetay() {
         );
       })}
 
-      <ThemedText style={[styles.kaynak, { color: t.textSecondary }]}>📚  Kaynak: {kart.kaynak}</ThemedText>
+      <ThemedText style={[styles.kaynak, { color: t.textSecondary }]}>{c('📚  Kaynak: {k}', { k: kart.kaynak })}</ThemedText>
 
       {benzerKartlar.length > 0 && (
         <>
-          <BolumBasligi>Benzer kartlar</BolumBasligi>
+          <BolumBasligi>{c('Benzer kartlar')}</BolumBasligi>
           {benzerKartlar.map((b, i) => (
             <Belir key={String(b.id)} sira={i + 4}>
               <Link href={`/cards/${b.id}`} asChild>

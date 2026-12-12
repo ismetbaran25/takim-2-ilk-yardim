@@ -35,7 +35,7 @@ yerini almak değil, sağlık ekibi gelene kadar geçen kritik dakikalarda doğr
 ## Canlı linkler
 
 - Web uygulaması: https://takim-2-ilk-yardim.expo.app
-- Android APK: https://expo.dev/artifacts/eas/quik-1u9adEGfQnCI_D3VxeUDtu6GZj-EoGwXkPx3sM.apk (iPhone: Safari → Paylaş → Ana Ekrana Ekle)
+- Android APK: https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk (iPhone: Safari → Paylaş → Ana Ekrana Ekle)
 - Tanıtım sayfası: https://burgedag21-hub.github.io/takim-2-site/
 - YouTube kanalı: https://www.youtube.com/@Tak%C4%B1m2Kamp%C3%BCsSa%C4%9Fl%C4%B1kAsistan%C4%B1
 - Short 1: https://www.youtube.com/shorts/ojJh-AvQC1M

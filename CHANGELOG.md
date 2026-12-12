@@ -47,3 +47,13 @@
 - Hızlı erişim sadeleştirildi: yalnızca Soru Sor, Sağlık Kartım ve Ağrı Haritası görünür; diğer bölümler (Kartlar, Reels, Çanta Kontrolü, Duyurular, Videolar, Ayarlar) yanlarındaki 📁 Diğer klasörüne dokununca açılır (Sude Etyemez)
 - Ana sayfanın en altına "Bölgenizdeki sağlık kuruluşları" eklendi: uygulama içi Alanya haritası (OpenStreetMap karoları, paketsiz; sürükle, +/− yakınlaştır), 11 SENTETİK kuruluş (hastane, acil istasyonu, aile sağlığı merkezi, poliklinik, diş, eczane), tür süzgeci, liste ve ayrıntı kartı; kayıtlar uydurmadır ve ekranda belirtilir; telefon numarası yoktur (Sude Etyemez)
 - Her ekranın sol üstüne "‹ Geri" düğmesi eklendi: bir önceki ekrana döner, geride ekran yoksa ana sayfaya gider; ana sayfada görünmez; seçilen dile çevrilir (Sude Etyemez)
+- Karar tablosu: 5 memnun olunmayan yanıt, teşhis, çözüm ve "ince ayar gerekmiyor" kararı (docs/karar-tablosu.md) (Feyza Belinay Bögrek)
+- SKILL.md'ye karar tablosunun 3. ve 5. satırlarından iki kural eklendi ve skill.ts ile eşitlendi; kartta olmayan durumda yanıt kısaldı (Serhat Mazak)
+- EmbeddingGemma 2 ile 10 kart için gerçek benzerler.json üretildi; not defteri güncellendi (Serhat Mazak)
+- Short 2 yayınlandı: https://www.youtube.com/shorts/aFrXOAvttN4 (Beren Doğan)
+- Tanıtım sayfasına ekran görüntüleri, adım adım "Nasıl kullanılır", Android APK düğmesi ve Short 2 eklendi (Bürge Dağ)
+
+## 13. hafta (v0.4)
+
+- Test seti 25 vakaya tamamlandı; 14 zor (kenar) vaka (docs/test-seti.csv) (Feyza Belinay Bögrek)
+- Android APK yeni ekranlarla yeniden derlendi: https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk (İsmet Baran Kargaoğlu)

@@ -25,12 +25,16 @@ export const sesHiziniAyarla = (h: number) => {
   hiz = h;
 };
 
-/** Metni Türkçe okur. Parçalar sırayla okunur (uzun metinler tarayıcıda yarıda kesilmesin diye). */
-export function konus(parcalar: string | string[]) {
+/**
+ * Metni Türkçe okur. Parçalar sırayla okunur (uzun metinler tarayıcıda yarıda kesilmesin diye).
+ * @param bitince Okuma bitince ya da durdurulunca çağrılır (ör. "Durdur" düğmesini geri "Sesli oku" yapmak için).
+ */
+export function konus(parcalar: string | string[], bitince?: () => void) {
   if (!okumaDestegi()) return;
   const s = window.speechSynthesis;
   s.cancel();
   const ses = s.getVoices().find((v) => v.lang.toLowerCase().startsWith('tr'));
+  let son: SpeechSynthesisUtterance | null = null;
   for (const p of Array.isArray(parcalar) ? parcalar : [parcalar]) {
     const metin = temizle(p);
     if (!metin) continue;
@@ -39,8 +43,23 @@ export function konus(parcalar: string | string[]) {
     if (ses) u.voice = ses;
     u.rate = hiz;
     s.speak(u);
+    son = u;
+  }
+  if (bitince) {
+    if (son) {
+      son.onend = bitince;
+      son.onerror = bitince;
+    } else bitince();
   }
 }
+
+/** Uzun metni cümlelere böler (konus ile parça parça okunsun diye). */
+export const cumlelereBol = (metin: string) =>
+  metin
+    .replace(/([.!?])\s+/g, '$1\n') // geriye bakan düzenli ifade eski Safari'de yok; bu yol her tarayıcıda çalışır
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
 export function sustur() {
   if (okumaDestegi()) window.speechSynthesis.cancel();

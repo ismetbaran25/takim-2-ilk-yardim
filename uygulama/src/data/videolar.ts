@@ -38,6 +38,24 @@ export const videolar: Video[] = [
     aciklama: 'Tanıtım videosu · Uygulamanın tam akışı',
     url: '',
   },
+  {
+    baslik: 'Eliniz mi yanıyor?',
+    aciklama: 'Short · Yanıkta ilk yardım, Kampüs Sağlık Asistanı ile',
+    url: 'https://www.youtube.com/shorts/UaZxCzfGs2k',
+    kategori: 'İlk Yardım',
+  },
+  {
+    baslik: 'Hangi bölgeniz ağrıyor?',
+    aciklama: 'Short · Cevabı Ağrı Haritası’nda',
+    url: 'https://www.youtube.com/shorts/GbS8GbfylsA',
+    kategori: 'Evde Bakım',
+  },
+  {
+    baslik: 'Kampüs Sağlık Asistanı uygulama tanıtımı',
+    aciklama: 'Short · Uygulamanın tanıtımı',
+    url: 'https://www.youtube.com/shorts/LkYVSN-sEf8',
+    // Uygulama tanıtımı: Reels kategorilerine girmez, yalnızca Videolar ekranında.
+  },
   // ---- Yabancı dildeki videolar (Reels'te o dil seçilince görünür) ----
   {
     baslik: 'What to Do When You Sprain Your Ankle?',

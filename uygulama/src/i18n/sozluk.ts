@@ -9,6 +9,7 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Vazgeç', 'Cancel', 'Abbrechen', 'Отмена'],
   ['Evet', 'Yes', 'Ja', 'Да'],
   ['Yakında', 'Coming soon', 'Demnächst', 'Скоро'],
+  ['Otomatik çeviri, kontrol edilmedi; Türkçe asıl geçerlidir.', 'Automatic translation, not reviewed; the Turkish original is authoritative.', 'Automatische Übersetzung, nicht geprüft; maßgeblich ist das türkische Original.', 'Автоматический перевод, не проверен; действительным является турецкий оригинал.'],
   ['Bu dilde henüz video yok', 'No videos in this language yet', 'Noch keine Videos in dieser Sprache', 'На этом языке пока нет видео'],
   ['Şu an açık', 'Open now', 'Jetzt geöffnet', 'Сейчас открыто'],
   ['Şu an kapalı', 'Closed now', 'Jetzt geschlossen', 'Сейчас закрыто'],
@@ -348,5 +349,5 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Kişiyi oturtun, başını hafifçe öne eğin ve burnun yumuşak kısmını 10 dakika sıkın.', 'Sit the person down, tilt their head slightly forward and pinch the soft part of the nose for 10 minutes.', 'Person hinsetzen, Kopf leicht nach vorn neigen und den weichen Teil der Nase 10 Minuten zusammendrücken.', 'Усадите человека, слегка наклоните его голову вперёд и зажмите мягкую часть носа на 10 минут.'],
   ['Dil / Language', 'Language / Dil', 'Sprache / Dil', 'Язык / Dil'],
   ['Uygulamanın dilini seçin. Seçim hemen uygulanır.', 'Choose the app language. It applies immediately.', 'Wählen Sie die App-Sprache. Die Auswahl gilt sofort.', 'Выберите язык приложения. Выбор применяется сразу.'],
-  ['İlk yardım kartları bu dilde gösterilir. Ağrı önerileri ve duyurular şimdilik Türkçe görünür.', 'First aid cards are shown in this language. Pain advice and announcements are shown in Turkish for now.', 'Erste-Hilfe-Karten werden in dieser Sprache angezeigt. Schmerztipps und Mitteilungen erscheinen vorerst auf Türkisch.', 'Карточки первой помощи показываются на этом языке. Советы при боли и объявления пока показываются на турецком.'],
+  ['İlk yardım kartları bu dilde otomatik çeviriyle gösterilir; Türkçe asıl geçerlidir. Ağrı önerileri ve duyurular şimdilik Türkçe görünür.', 'First aid cards are shown in this language as an automatic translation; the Turkish original is authoritative. Pain advice and announcements are shown in Turkish for now.', 'Erste-Hilfe-Karten werden in dieser Sprache als automatische Übersetzung angezeigt; maßgeblich ist das türkische Original. Schmerztipps und Mitteilungen erscheinen vorerst auf Türkisch.', 'Карточки первой помощи показываются на этом языке в автоматическом переводе; действительным является турецкий оригинал. Советы при боли и объявления пока показываются на турецком.'],
 ];

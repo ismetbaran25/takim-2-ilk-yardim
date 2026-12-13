@@ -4,7 +4,7 @@ import AcilUyari from '@/components/AcilUyari';
 import { BolumBasligi, Belir, Ekran, Etiket, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
-import { kartiCevir, kartlar } from '@/data/kartlar';
+import { ceviriVar, kartiCevir, kartlar } from '@/data/kartlar';
 import benzerler from '@/data/benzerler.json';
 import { ciddiVakalar } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
@@ -104,6 +104,11 @@ export default function KartDetay() {
         <View style={styles.ust}>
           <Etiket>{c('İlk yardım kartı')}</Etiket>
           <ThemedText style={styles.baslik}>{kart.durum}</ThemedText>
+          {asil && ceviriVar(asil, dil) && (
+            <ThemedText style={[styles.ceviriNotu, { color: t.textSecondary, borderColor: t.border }]}>
+              🌐  {c('Otomatik çeviri, kontrol edilmedi; Türkçe asıl geçerlidir.')}
+            </ThemedText>
+          )}
         </View>
       </Belir>
 
@@ -172,6 +177,7 @@ const styles = StyleSheet.create({
   adimNoMetin: { fontSize: 13, fontWeight: '800', lineHeight: 16 },
   metin: { fontSize: 16, lineHeight: 25 },
   kaynak: { fontSize: 13, lineHeight: 19 },
+  ceviriNotu: { fontSize: 13, lineHeight: 18, borderWidth: 1, borderRadius: 10, paddingVertical: 6, paddingHorizontal: 10, alignSelf: 'flex-start' },
   benzerKart: {
     flexDirection: 'row',
     alignItems: 'center',

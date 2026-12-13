@@ -44,7 +44,7 @@ export default function DilSecici({ secilince }: { secilince?: () => void }) {
       </View>
       {dil !== 'tr' && (
         <ThemedText style={[styles.not, { color: t.textSecondary }]}>
-          {c('İlk yardım kartları bu dilde gösterilir. Ağrı önerileri ve duyurular şimdilik Türkçe görünür.')}
+          {c('İlk yardım kartları bu dilde otomatik çeviriyle gösterilir; Türkçe asıl geçerlidir. Ağrı önerileri ve duyurular şimdilik Türkçe görünür.')}
         </ThemedText>
       )}
     </View>

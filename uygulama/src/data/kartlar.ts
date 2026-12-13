@@ -57,5 +57,8 @@ export function kartiCevir<T extends Kart>(kart: T, dil: Dil): T {
   return c ? { ...kart, durum: c.durum, metin: c.metin } : kart;
 }
 
+/** Kartın seçili dilde bir çevirisi var mı? (Varsa ekranda "otomatik çeviri" notu gösterilir.) */
+export const ceviriVar = (kart: Kart, dil: Dil) => dil !== 'tr' && !!ceviriler[String(kart.id)]?.[dil];
+
 /** Tüm kartlar, seçili dilde. */
 export const kartlarDilde = (dil: Dil): Kart[] => kartlar.map((k) => kartiCevir(k, dil));

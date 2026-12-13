@@ -51,6 +51,9 @@ export default function KartListesi() {
         ListHeaderComponent={
           <View style={styles.ust}>
             <Etiket>{c('{n} ilk yardım kartı', { n: kartlar.length })}</Etiket>
+            {dil !== 'tr' && (
+              <ThemedText style={{ fontSize: 13, lineHeight: 18, color: t.textSecondary }}>🌐  {c('Otomatik çeviri, kontrol edilmedi; Türkçe asıl geçerlidir.')}</ThemedText>
+            )}
             <View>
               <TextInput
                 value={arama}

@@ -1,0 +1,226 @@
+{
+  "c01": {
+    "en": {
+      "durum": "Unconsciousness and not breathing",
+      "metin": "What to do:\n1. Call 112 immediately or have someone call; put the phone on speaker and do what the dispatcher says.\n2. Lay the person on their back on a firm, flat surface.\n3. If the dispatcher tells you to, push hard and fast in the centre of the chest with both hands, 100–120 times a minute.\n4. If there is an automated external defibrillator (AED) nearby, have it brought and follow its voice prompts.\n\nWhat not to do: Do not leave the person alone. Do not give water or medicine by mouth. Do not shake them to wake them.\n\nWhen to call 112: Immediately. Call without waiting if the person does not respond and is not breathing normally."
+    },
+    "de": {
+      "durum": "Bewusstlosigkeit und keine Atmung",
+      "metin": "Was tun:\n1. Sofort 112 anrufen oder anrufen lassen; das Telefon auf Lautsprecher stellen und tun, was die Leitstelle sagt.\n2. Die Person auf einer harten, ebenen Fläche auf den Rücken legen.\n3. Wenn die Leitstelle es sagt, mit beiden Händen in der Mitte des Brustkorbs 100–120-mal pro Minute kräftig und schnell drücken.\n4. Ist ein automatisierter externer Defibrillator (AED) in der Nähe, ihn holen lassen und den Sprachanweisungen des Geräts folgen.\n\nWas nicht tun: Die Person nicht allein lassen. Kein Wasser und keine Medikamente über den Mund geben. Nicht durch Schütteln wecken wollen.\n\nWann 112: Sofort. Ohne zu warten anrufen, wenn die Person nicht reagiert und nicht normal atmet."
+    },
+    "ru": {
+      "durum": "Потеря сознания и отсутствие дыхания",
+      "metin": "Что делать:\n1. Сразу позвоните 112 или попросите кого-нибудь позвонить; включите громкую связь и делайте то, что говорит диспетчер.\n2. Уложите человека на спину на твёрдую ровную поверхность.\n3. Если диспетчер скажет, сильно и быстро надавливайте обеими руками на центр грудной клетки 100–120 раз в минуту.\n4. Если поблизости есть автоматический наружный дефибриллятор (АНД), попросите принести его и следуйте его голосовым командам.\n\nЧего не делать: Не оставляйте человека одного. Не давайте через рот воду или лекарства. Не трясите, чтобы привести в чувство.\n\nКогда звонить 112: Немедленно. Звоните не дожидаясь, если человек не реагирует и не дышит нормально."
+    }
+  },
+  "c02": {
+    "en": {
+      "durum": "Severe bleeding that will not stop",
+      "metin": "What to do:\n1. Call 112 immediately or have someone call.\n2. Wear gloves if available; place a clean cloth on the wound and press firmly and continuously with your palm.\n3. If the cloth soaks through, do not lift it; add a new cloth on top and keep pressing.\n4. Lay the person down and cover them so they do not get cold.\n\nWhat not to do: Do not remove an object stuck in the wound. Do not keep releasing the pressure to check the wound. Do not put powder, coffee or similar things on the wound.\n\nWhen to call 112: Immediately. If blood is spurting or does not stop despite pressure."
+    },
+    "de": {
+      "durum": "Unstillbare starke Blutung",
+      "metin": "Was tun:\n1. Sofort 112 anrufen oder anrufen lassen.\n2. Wenn vorhanden, Handschuhe anziehen; ein sauberes Tuch auf die Wunde legen und mit der Handfläche fest und ununterbrochen drücken.\n3. Ist das Tuch durchgeblutet, nicht abnehmen; ein neues darüberlegen und weiter drücken.\n4. Die Person hinlegen und zudecken, damit sie nicht friert.\n\nWas nicht tun: Einen in der Wunde steckenden Gegenstand nicht entfernen. Den Druck nicht zwischendurch lösen, um die Wunde zu kontrollieren. Kein Pulver, keinen Kaffee o. Ä. auf die Wunde geben.\n\nWann 112: Sofort. Wenn Blut spritzt oder die Blutung trotz Druck nicht aufhört."
+    },
+    "ru": {
+      "durum": "Сильное кровотечение, которое не останавливается",
+      "metin": "Что делать:\n1. Сразу позвоните 112 или попросите кого-нибудь позвонить.\n2. Если есть, наденьте перчатки; положите на рану чистую ткань и сильно, непрерывно прижимайте ладонью.\n3. Если ткань пропиталась кровью, не снимайте её; положите сверху новую и продолжайте прижимать.\n4. Уложите человека и укройте, чтобы он не замёрз.\n\nЧего не делать: Не вынимайте застрявший в ране предмет. Не ослабляйте давление время от времени, чтобы проверить рану. Не засыпайте в рану порошок, кофе и т. п.\n\nКогда звонить 112: Немедленно. Если кровь бьёт струёй или не останавливается, несмотря на прижатие."
+    }
+  },
+  "c03": {
+    "en": {
+      "durum": "Signs of a stroke",
+      "metin": "What to do:\n1. Call 112 immediately and tell them what time the symptoms started.\n2. Let the person rest in a comfortable position and stay with them.\n3. If they lose consciousness and are breathing, put them on their side.\n\nWhat not to do: Do not give food, drink or medicine. Do not try to make the person walk. Do not wait thinking \"it will pass\".\n\nWhen to call 112: Immediately. If one side of the face droops, an arm or leg becomes weak, or speech is affected."
+    },
+    "de": {
+      "durum": "Anzeichen eines Schlaganfalls",
+      "metin": "Was tun:\n1. Sofort 112 anrufen und sagen, um wie viel Uhr die Anzeichen begonnen haben.\n2. Die Person in einer bequemen Position ruhen lassen und bei ihr bleiben.\n3. Wird sie bewusstlos und atmet, in die Seitenlage bringen.\n\nWas nicht tun: Kein Essen, keine Getränke und keine Medikamente geben. Die Person nicht gehen lassen. Nicht abwarten, „das geht vorbei“.\n\nWann 112: Sofort. Wenn eine Gesichtshälfte herabhängt, ein Arm oder Bein schwach wird oder die Sprache gestört ist."
+    },
+    "ru": {
+      "durum": "Признаки инсульта",
+      "metin": "Что делать:\n1. Сразу позвоните 112 и назовите время, когда появились признаки.\n2. Дайте человеку отдохнуть в удобном положении, не отходите от него.\n3. Если он потерял сознание, но дышит, уложите его на бок.\n\nЧего не делать: Не давайте еду, питьё или лекарства. Не заставляйте человека ходить. Не ждите, что «само пройдёт».\n\nКогда звонить 112: Немедленно. Если одна сторона лица опустилась, ослабла рука или нога, нарушилась речь."
+    }
+  },
+  "c04": {
+    "en": {
+      "durum": "Chest pain (suspected heart attack)",
+      "metin": "What to do:\n1. Call 112 immediately.\n2. Let the person rest in a half-sitting position and loosen tight clothing.\n3. Help them stay calm and stay with them.\n4. If they lose consciousness and stop breathing, follow the 112 dispatcher’s instructions.\n\nWhat not to do: Do not let the person walk or climb stairs. Do not let them go to hospital on their own. Do not give any medicine that a doctor has not given them.\n\nWhen to call 112: Immediately. If there is pressure, tightness or pain in the chest; pain spreading to the arm, jaw or back; cold sweat or shortness of breath."
+    },
+    "de": {
+      "durum": "Brustschmerzen (Verdacht auf Herzinfarkt)",
+      "metin": "Was tun:\n1. Sofort 112 anrufen.\n2. Die Person halbsitzend ruhen lassen, enge Kleidung lockern.\n3. Für Ruhe sorgen und bei ihr bleiben.\n4. Wird sie bewusstlos und hört auf zu atmen, den Anweisungen der 112-Leitstelle folgen.\n\nWas nicht tun: Die Person nicht gehen oder Treppen steigen lassen. Nicht allein ins Krankenhaus gehen lassen. Keine Medikamente geben, die kein Arzt verordnet hat.\n\nWann 112: Sofort. Bei Druck, Enge oder Schmerz in der Brust; Ausstrahlung in Arm, Kiefer oder Rücken; kaltem Schweiß oder Atemnot."
+    },
+    "ru": {
+      "durum": "Боль в груди (подозрение на инфаркт)",
+      "metin": "Что делать:\n1. Сразу позвоните 112.\n2. Устройте человека в полусидячем положении, ослабьте тесную одежду.\n3. Помогите ему сохранять спокойствие, не отходите от него.\n4. Если он потерял сознание и перестал дышать, выполняйте указания диспетчера 112.\n\nЧего не делать: Не позволяйте человеку ходить или подниматься по лестнице. Не отпускайте его в больницу одного. Не давайте лекарств, не назначенных врачом.\n\nКогда звонить 112: Немедленно. При давлении, сжатии или боли в груди; боли, отдающей в руку, челюсть или спину; холодном поте, одышке."
+    }
+  },
+  "c05": {
+    "en": {
+      "durum": "Severe allergic reaction (anaphylaxis)",
+      "metin": "What to do:\n1. Call 112 immediately.\n2. If the person has an adrenaline pen given by their doctor, help them use it.\n3. If they have trouble breathing, sit them up; if they feel faint, lay them down and raise their legs.\n4. If they lose consciousness and stop breathing, follow the 112 dispatcher’s instructions.\n\nWhat not to do: Do not leave the person alone. Do not wait thinking \"it will pass\". Do not give anything by mouth.\n\nWhen to call 112: Immediately. If there is swelling of the lips, tongue or throat; shortness of breath or wheezing; or dizziness together with a widespread itchy rash."
+    },
+    "de": {
+      "durum": "Schwere allergische Reaktion (Anaphylaxie)",
+      "metin": "Was tun:\n1. Sofort 112 anrufen.\n2. Hat die Person einen vom Arzt verordneten Adrenalin-Pen dabei, ihr bei der Anwendung helfen.\n3. Bei Atemnot aufsetzen; bei Ohnmachtsgefühl hinlegen und die Beine hochlagern.\n4. Wird sie bewusstlos und hört auf zu atmen, den Anweisungen der 112-Leitstelle folgen.\n\nWas nicht tun: Die Person nicht allein lassen. Nicht abwarten, „das geht vorbei“. Nichts über den Mund geben.\n\nWann 112: Sofort. Bei Schwellung von Lippen, Zunge oder Hals; Atemnot oder pfeifender Atmung; Schwindel zusammen mit ausgedehntem juckendem Ausschlag."
+    },
+    "ru": {
+      "durum": "Тяжёлая аллергическая реакция (анафилаксия)",
+      "metin": "Что делать:\n1. Сразу позвоните 112.\n2. Если у человека есть шприц-ручка с адреналином, выписанная врачом, помогите ему её использовать.\n3. При затруднённом дыхании усадите его; при предобморочном состоянии уложите и приподнимите ноги.\n4. Если он потерял сознание и перестал дышать, выполняйте указания диспетчера 112.\n\nЧего не делать: Не оставляйте человека одного. Не ждите, что «само пройдёт». Ничего не давайте через рот.\n\nКогда звонить 112: Немедленно. При отёке губ, языка или горла; одышке или хрипах; головокружении вместе с обширной зудящей сыпью."
+    }
+  },
+  "c06": {
+    "en": {
+      "durum": "Poisoning",
+      "metin": "What to do:\n1. Call 112 immediately.\n2. Find out what the person took, how much and when; keep the box or bottle.\n3. If they are conscious, let them rest and stay with them.\n4. If they lose consciousness and are breathing, put them on their side.\n\nWhat not to do: Do not try to make them vomit. Do not give milk, water, yoghurt or similar drinks. Do not touch the chemical with bare hands.\n\nWhen to call 112: Immediately. If medicine, a chemical, a cleaning product, mushrooms or an unknown substance has been swallowed or inhaled."
+    },
+    "de": {
+      "durum": "Vergiftung",
+      "metin": "Was tun:\n1. Sofort 112 anrufen.\n2. Herausfinden, was die Person eingenommen hat, wie viel und wann; Packung oder Flasche aufbewahren.\n3. Ist sie bei Bewusstsein, ruhen lassen und bei ihr bleiben.\n4. Wird sie bewusstlos und atmet, in die Seitenlage bringen.\n\nWas nicht tun: Nicht zum Erbrechen bringen. Keine Milch, kein Wasser, keinen Joghurt o. Ä. zu trinken geben. Die Chemikalie nicht mit bloßen Händen berühren.\n\nWann 112: Sofort. Wenn Medikamente, eine Chemikalie, ein Reinigungsmittel, Pilze oder ein unbekannter Stoff verschluckt oder eingeatmet wurden."
+    },
+    "ru": {
+      "durum": "Отравление",
+      "metin": "Что делать:\n1. Сразу позвоните 112.\n2. Выясните, что человек принял, сколько и когда; сохраните упаковку или флакон.\n3. Если он в сознании, дайте ему отдохнуть и не отходите от него.\n4. Если он потерял сознание, но дышит, уложите его на бок.\n\nЧего не делать: Не вызывайте рвоту. Не давайте молоко, воду, йогурт и т. п. Не трогайте химическое вещество голыми руками.\n\nКогда звонить 112: Немедленно. Если проглочены или вдохнуты лекарство, химическое вещество, моющее средство, грибы или неизвестное вещество."
+    }
+  },
+  "i01": {
+    "en": {
+      "durum": "Sprained ankle",
+      "metin": "What to do:\n1. Have the person sit down; they should not move the ankle or put weight on it.\n2. Place ice wrapped in a cloth on the swollen area for 15–20 minutes.\n3. Keep the ankle raised above heart level on a pillow or bag.\n4. If a shoe or ankle strap is tight, loosen it before the swelling increases.\n\nWhat not to do: Do not rub or pull the ankle, and do not try to \"put it back in place\". Do not put ice directly on the skin. Do not apply heat. Do not force the person to walk before the pain has eased.\n\nWhen to call 112 / health unit: If the ankle looks deformed, the person cannot put any weight on it, the swelling increases quickly, or the foot becomes numb, pale or bluish."
+    },
+    "de": {
+      "durum": "Verstauchter Knöchel",
+      "metin": "Was tun:\n1. Die Person hinsetzen lassen; sie soll das Sprunggelenk nicht bewegen und nicht belasten.\n2. In ein Tuch gewickeltes Eis 15–20 Minuten auf die geschwollene Stelle legen.\n3. Den Knöchel auf einem Kissen oder einer Tasche über Herzhöhe lagern.\n4. Drückt ein Schuh oder ein Band, es lockern, bevor die Schwellung zunimmt.\n\nWas nicht tun: Den Knöchel nicht reiben, nicht daran ziehen und nicht versuchen, ihn „einzurenken“. Eis nicht direkt auf die Haut legen. Keine Wärme anwenden. Die Person nicht zum Gehen drängen, bevor der Schmerz nachlässt.\n\nWann 112 / Gesundheitsstelle: Wenn der Knöchel verformt aussieht, die Person gar nicht auftreten kann, die Schwellung schnell zunimmt oder der Fuß taub, blass oder bläulich wird."
+    },
+    "ru": {
+      "durum": "Растяжение голеностопа",
+      "metin": "Что делать:\n1. Усадите человека; он не должен двигать голеностопом и наступать на ногу.\n2. Приложите к отёку лёд, завёрнутый в ткань, на 15–20 минут.\n3. Держите ногу выше уровня сердца, подложив подушку или сумку.\n4. Если обувь или браслет давят, ослабьте их, пока отёк не усилился.\n\nЧего не делать: Не растирайте и не тяните сустав, не пытайтесь «вправить» его. Не кладите лёд прямо на кожу. Не применяйте тепло. Не заставляйте человека ходить, пока боль не утихнет.\n\nКогда звонить 112 / в медпункт: Если сустав деформирован, человек совсем не может наступить на ногу, отёк быстро нарастает, стопа немеет, бледнеет или синеет."
+    }
+  },
+  "i02": {
+    "en": {
+      "durum": "Burn",
+      "metin": "What to do:\n1. Move the person away from the heat source (fire, hot water, hot surface).\n2. Hold the burned area under cool running water for 15–20 minutes.\n3. Remove rings, watches, bracelets and other jewellery before swelling starts.\n4. Cover the area loosely with a clean, damp, lint-free cloth.\n\nWhat not to do: Do not apply ice. Do not put toothpaste, yoghurt, oil, tomato paste or similar things on it. Do not pop blisters. Do not pull off clothing that is stuck to the skin.\n\nWhen to call 112 / health unit: If the burn covers a large area; is on the face, hands, feet, joints or genitals; the skin looks white, brown or charred; it is an electrical or chemical burn; or the person has inhaled smoke."
+    },
+    "de": {
+      "durum": "Verbrennung",
+      "metin": "Was tun:\n1. Die Person von der Hitzequelle (Feuer, heißes Wasser, heiße Oberfläche) wegbringen.\n2. Die verbrannte Stelle 15–20 Minuten unter kühles, fließendes Wasser halten.\n3. Ringe, Uhren, Armbänder und anderen Schmuck abnehmen, bevor die Schwellung beginnt.\n4. Die Stelle locker mit einem sauberen, feuchten, fusselfreien Tuch abdecken.\n\nWas nicht tun: Kein Eis auflegen. Keine Zahnpasta, keinen Joghurt, kein Öl, kein Tomatenmark o. Ä. auftragen. Blasen nicht aufstechen. An der Haut klebende Kleidung nicht abreißen.\n\nWann 112 / Gesundheitsstelle: Wenn die Verbrennung großflächig ist; Gesicht, Hände, Füße, Gelenke oder Genitalbereich betrifft; die Haut weiß, braun oder verkohlt aussieht; es eine Strom- oder Chemikalienverbrennung ist; oder die Person Rauch eingeatmet hat."
+    },
+    "ru": {
+      "durum": "Ожог",
+      "metin": "Что делать:\n1. Уведите человека от источника жара (огонь, горячая вода, горячая поверхность).\n2. Держите обожжённое место под прохладной проточной водой 15–20 минут.\n3. Снимите кольца, часы, браслеты и другие украшения, пока не начался отёк.\n4. Свободно накройте место чистой влажной тканью без ворса.\n\nЧего не делать: Не прикладывайте лёд. Не наносите зубную пасту, йогурт, масло, томатную пасту и т. п. Не прокалывайте пузыри. Не отрывайте прилипшую к коже одежду.\n\nКогда звонить 112 / в медпункт: Если ожог занимает большую площадь; находится на лице, кистях, стопах, суставах или в области половых органов; кожа белая, коричневая или обугленная; ожог электрический или химический; человек вдохнул дым."
+    }
+  },
+  "i03": {
+    "en": {
+      "durum": "Nosebleed",
+      "metin": "What to do:\n1. Calm the person and have them sit down.\n2. Tilt their head slightly FORWARD so that blood does not run into the throat.\n3. Pinch the soft part of the nose with two fingers for 5–10 minutes without letting go.\n4. Tell them to spit out any blood that comes into the mouth instead of swallowing it.\n\nWhat not to do: Do not tilt the head back. Do not lay the person on their back. Do not stuff cotton, paper or similar things into the nose. Do not keep letting go to check whether it has stopped.\n\nWhen to call 112 / health unit: If the bleeding does not stop after 15–20 minutes of pressure, started after a blow or a fall, or the person feels dizzy or faint or has trouble breathing."
+    },
+    "de": {
+      "durum": "Nasenbluten",
+      "metin": "Was tun:\n1. Die Person beruhigen und hinsetzen.\n2. Den Kopf leicht nach VORNE beugen, damit kein Blut in den Rachen läuft.\n3. Die Nasenflügel (den weichen Teil) mit zwei Fingern 5–10 Minuten ununterbrochen zusammendrücken.\n4. Sagen, dass Blut im Mund ausgespuckt und nicht geschluckt werden soll.\n\nWas nicht tun: Den Kopf nicht nach hinten legen. Die Person nicht auf den Rücken legen. Keine Watte, kein Papier o. Ä. in die Nase stopfen. Beim Drücken nicht immer wieder loslassen, um zu prüfen, ob es aufgehört hat.\n\nWann 112 / Gesundheitsstelle: Wenn die Blutung trotz 15–20 Minuten Druck nicht aufhört, nach einem Schlag oder Sturz begonnen hat oder die Person Schwindel, ein Ohnmachtsgefühl oder Atemnot hat."
+    },
+    "ru": {
+      "durum": "Носовое кровотечение",
+      "metin": "Что делать:\n1. Успокойте человека и усадите его.\n2. Слегка наклоните его голову ВПЕРЁД, чтобы кровь не стекала в горло.\n3. Двумя пальцами непрерывно сжимайте крылья носа (мягкую часть) 5–10 минут.\n4. Скажите, чтобы кровь, попавшую в рот, он сплёвывал, а не глотал.\n\nЧего не делать: Не запрокидывайте голову назад. Не укладывайте человека на спину. Не засовывайте в нос вату, бумагу и т. п. Не отпускайте нос то и дело, чтобы проверить, остановилась ли кровь.\n\nКогда звонить 112 / в медпункт: Если кровотечение не останавливается после 15–20 минут прижатия, началось после удара или падения, или у человека головокружение, предобморочное состояние или затруднённое дыхание."
+    }
+  },
+  "i04": {
+    "en": {
+      "durum": "Fainting",
+      "metin": "What to do:\n1. Lay the person on their back and turn their head to the side.\n2. Raise their legs about 30 cm (you can rest them on a bag or coat).\n3. Loosen tight clothing such as collars and belts; let in fresh air and ask the crowd to step back.\n4. Check whether they are breathing and call 112.\n\nWhat not to do: Do not try to give them water or anything else to drink. Do not make them smell cologne, onion or similar things. Do not slap or shake them. Do not get them up straight away as soon as they come round.\n\nWhen to call 112 / health unit: Call 112 for fainting. Call without waiting especially if the person does not come round within a few minutes, is not breathing, hit their head when falling or mentioned chest pain."
+    },
+    "de": {
+      "durum": "Ohnmacht",
+      "metin": "Was tun:\n1. Die Person auf den Rücken legen und den Kopf zur Seite drehen.\n2. Die Beine etwa 30 cm hochlagern (z. B. auf eine Tasche oder Jacke).\n3. Enge Kleidung wie Kragen oder Gürtel lockern; für frische Luft sorgen und Umstehende wegschicken.\n4. Prüfen, ob die Person atmet, und 112 anrufen.\n\nWas nicht tun: Nicht versuchen, Wasser oder etwas anderes zu trinken zu geben. Nicht an Kölnisch Wasser, Zwiebeln o. Ä. riechen lassen. Nicht ohrfeigen oder schütteln. Nicht sofort aufstehen lassen, sobald die Person zu sich kommt.\n\nWann 112 / Gesundheitsstelle: Bei Ohnmacht wird 112 angerufen. Ohne zu warten besonders dann, wenn die Person nicht innerhalb weniger Minuten zu sich kommt, nicht atmet, sich beim Sturz den Kopf gestoßen hat oder über Brustschmerzen geklagt hat."
+    },
+    "ru": {
+      "durum": "Обморок",
+      "metin": "Что делать:\n1. Уложите человека на спину и поверните его голову набок.\n2. Приподнимите ноги примерно на 30 см (можно положить их на сумку или куртку).\n3. Ослабьте тесную одежду — воротник, ремень; обеспечьте приток воздуха, попросите людей разойтись.\n4. Проверьте, дышит ли человек, и позвоните 112.\n\nЧего не делать: Не пытайтесь напоить водой или чем-либо ещё. Не давайте нюхать одеколон, лук и т. п. Не бейте по щекам и не трясите. Не поднимайте человека сразу, как только он придёт в себя.\n\nКогда звонить 112 / в медпункт: При обмороке звонят 112. Звоните не дожидаясь, особенно если человек не приходит в себя в течение нескольких минут, не дышит, ударился головой при падении или жаловался на боль в груди."
+    }
+  },
+  "i05": {
+    "en": {
+      "durum": "Bee sting",
+      "metin": "What to do:\n1. If the sting is visible in the skin, scrape it out with the edge of a card or a fingernail.\n2. Wash the area with soap and water.\n3. Apply ice wrapped in a cloth or a cold compress for about 15 minutes.\n4. Do not leave the person alone for at least half an hour; watch their breathing and the swelling.\n\nWhat not to do: Do not pull the sting out by squeezing it with your fingers (the venom sac may burst). Do not let them scratch the area. Do not put soil, yoghurt or similar things on it. Do not leave the person alone just because the symptoms started mildly.\n\nWhen to call 112 / health unit: Call 112 immediately if there is shortness of breath, wheezing, swelling of the lips, tongue or throat, widespread redness, dizziness or fainting; if the sting is in or near the mouth or throat; if there are many stings; or if the person has a known bee allergy."
+    },
+    "de": {
+      "durum": "Bienenstich",
+      "metin": "Was tun:\n1. Ist der Stachel in der Haut sichtbar, ihn mit einer Kartenkante oder dem Fingernagel herauskratzen.\n2. Die Stelle mit Wasser und Seife waschen.\n3. In ein Tuch gewickeltes Eis oder eine kalte Kompresse etwa 15 Minuten auflegen.\n4. Die Person mindestens eine halbe Stunde nicht allein lassen; Atmung und Schwellung beobachten.\n\nWas nicht tun: Den Stachel nicht mit den Fingern zusammendrücken und herausziehen (die Giftblase kann platzen). Nicht kratzen lassen. Keine Erde, keinen Joghurt o. Ä. auftragen. Die Person nicht allein lassen, nur weil die Beschwerden leicht begonnen haben.\n\nWann 112 / Gesundheitsstelle: Sofort 112 bei Atemnot, pfeifender Atmung, Schwellung von Lippen, Zunge oder Hals, ausgedehnter Rötung, Schwindel oder Ohnmacht; bei einem Stich im Mund- oder Halsbereich; bei vielen Stichen; oder bei bekannter Bienenallergie."
+    },
+    "ru": {
+      "durum": "Укус пчелы",
+      "metin": "Что делать:\n1. Если жало видно в коже, соскребите его краем карты или ногтем.\n2. Промойте место водой с мылом.\n3. Приложите лёд, завёрнутый в ткань, или холодный компресс примерно на 15 минут.\n4. Не оставляйте человека одного как минимум полчаса; следите за дыханием и отёком.\n\nЧего не делать: Не выдёргивайте жало, сжимая его пальцами (может лопнуть мешочек с ядом). Не давайте расчёсывать место укуса. Не наносите землю, йогурт и т. п. Не оставляйте человека одного только потому, что симптомы начались слабо.\n\nКогда звонить 112 / в медпункт: Немедленно звоните 112 при одышке, хрипах, отёке губ, языка или горла, обширном покраснении, головокружении или обмороке; при укусе в области рта или горла; при множественных укусах; при известной аллергии на пчёл."
+    }
+  },
+  "i06": {
+    "en": {
+      "durum": "Cut",
+      "metin": "What to do:\n1. If possible, wear gloves or protect your hand with a plastic bag.\n2. Press directly on the bleeding area with a clean cloth or gauze; do not lift it for 10 minutes.\n3. If the cloth soaks through, do not remove it; add a new cloth on top and keep pressing.\n4. When the bleeding stops, rinse a small cut with clean water and cover it with a clean plaster.\n\nWhat not to do: Do not try to remove glass, metal or other objects stuck in the wound. Do not put powder, coffee, cologne or similar things on the wound. Do not keep lifting the cloth to look.\n\nWhen to call 112 / health unit: If blood is spurting or does not stop despite pressure, the cut is deep or gaping, an object is stuck in the wound, it is on the face or a joint, or the fingers lose feeling. Also go to the health unit if it was caused by a rusty or dirty object."
+    },
+    "de": {
+      "durum": "Schnittwunde",
+      "metin": "Was tun:\n1. Wenn möglich Handschuhe tragen oder die Hand mit einer Plastiktüte schützen.\n2. Mit einem sauberen Tuch oder einer Mullbinde direkt auf die blutende Stelle drücken und 10 Minuten nicht abheben.\n3. Ist das Tuch durchgeblutet, nicht entfernen; ein neues darüberlegen und weiter drücken.\n4. Hört die Blutung auf, einen kleinen Schnitt mit sauberem Wasser abspülen und mit einem sauberen Pflaster abdecken.\n\nWas nicht tun: Nicht versuchen, in der Wunde steckendes Glas, Metall o. Ä. zu entfernen. Kein Pulver, keinen Kaffee, kein Kölnisch Wasser o. Ä. in die Wunde geben. Das Tuch nicht immer wieder anheben, um nachzusehen.\n\nWann 112 / Gesundheitsstelle: Wenn Blut spritzt oder trotz Druck nicht aufhört, der Schnitt tief ist oder klafft, ein Gegenstand in der Wunde steckt, die Wunde im Gesicht oder an einem Gelenk ist oder die Finger gefühllos werden. Bei rostigen oder schmutzigen Gegenständen ebenfalls zur Gesundheitsstelle gehen."
+    },
+    "ru": {
+      "durum": "Порез",
+      "metin": "Что делать:\n1. По возможности наденьте перчатки или защитите руку пакетом.\n2. Прижмите кровоточащее место чистой тканью или марлей и не убирайте её 10 минут.\n3. Если ткань пропиталась кровью, не снимайте её; положите сверху новую и продолжайте прижимать.\n4. Когда кровь остановится, промойте небольшой порез чистой водой и заклейте чистым пластырем.\n\nЧего не делать: Не пытайтесь вынуть застрявшие в ране стекло, металл и т. п. Не засыпайте в рану порошок, кофе, не лейте одеколон и т. п. Не поднимайте ткань то и дело, чтобы посмотреть.\n\nКогда звонить 112 / в медпункт: Если кровь бьёт струёй или не останавливается при прижатии, порез глубокий или зияет, в ране застрял предмет, порез на лице или суставе, пальцы теряют чувствительность. Если порез нанесён ржавым или грязным предметом, тоже обратитесь в медпункт."
+    }
+  },
+  "i07": {
+    "en": {
+      "durum": "Choking (object in the airway)",
+      "metin": "What to do:\n1. If the person can cough and speak, tell them to keep coughing and stay with them.\n2. If they cannot speak, breathe or cough: lean them forward and give 5 blows between the shoulder blades with the heel of your hand.\n3. If the object does not come out, stand behind them, place your fist just above the navel and give 5 inward and upward thrusts (Heimlich).\n4. Keep alternating 5 back blows and 5 abdominal thrusts until the object comes out; have someone call 112.\n\nWhat not to do: Do not hit their back if they can cough strongly. Do not put your fingers in their mouth to search blindly for the object. Do not give water or bread. Do not leave the person alone.\n\nWhen to call 112 / health unit: If the airway is completely blocked, call 112 immediately (have someone else call). If they lose consciousness, lay them on the ground and follow 112’s instructions. Even if the object comes out, take them to the health unit if abdominal thrusts were given or if coughing or hoarseness continues."
+    },
+    "de": {
+      "durum": "Ersticken (Fremdkörper in den Atemwegen)",
+      "metin": "Was tun:\n1. Kann die Person husten und sprechen, sie zum Weiterhusten auffordern und bei ihr bleiben.\n2. Kann sie nicht sprechen, atmen oder husten: nach vorne beugen und mit dem Handballen 5-mal zwischen die Schulterblätter schlagen.\n3. Kommt der Gegenstand nicht heraus, hinter die Person stellen, die Faust knapp oberhalb des Bauchnabels ansetzen und 5-mal ruckartig nach innen und oben drücken (Heimlich).\n4. Abwechselnd 5 Rückenschläge und 5 Oberbauchkompressionen geben, bis der Gegenstand herauskommt; jemand soll 112 anrufen.\n\nWas nicht tun: Nicht auf den Rücken schlagen, wenn die Person kräftig husten kann. Nicht mit den Fingern blind im Mund nach dem Gegenstand suchen. Kein Wasser und kein Brot geben. Die Person nicht allein lassen.\n\nWann 112 / Gesundheitsstelle: Bei vollständiger Verlegung sofort 112 (jemand anderen anrufen lassen). Wird die Person bewusstlos, auf den Boden legen und den Anweisungen der 112 folgen. Auch wenn der Gegenstand herauskommt: zur Gesundheitsstelle bringen, wenn Oberbauchkompressionen gemacht wurden oder Husten bzw. Heiserkeit anhalten."
+    },
+    "ru": {
+      "durum": "Удушье (инородное тело в дыхательных путях)",
+      "metin": "Что делать:\n1. Если человек может кашлять и говорить, попросите его продолжать кашлять и будьте рядом.\n2. Если он не может говорить, дышать или кашлять: наклоните его вперёд и 5 раз ударьте основанием ладони между лопатками.\n3. Если предмет не вышел, встаньте сзади, положите кулак чуть выше пупка и 5 раз резко надавите внутрь и вверх (приём Геймлиха).\n4. Чередуйте 5 ударов по спине и 5 толчков в живот, пока предмет не выйдет; пусть кто-нибудь позвонит 112.\n\nЧего не делать: Не стучите по спине, если человек может сильно кашлять. Не лезьте пальцами в рот, чтобы искать предмет вслепую. Не давайте воду или хлеб. Не оставляйте человека одного.\n\nКогда звонить 112 / в медпункт: При полной закупорке сразу звоните 112 (попросите кого-нибудь позвонить). Если человек потерял сознание, уложите его на пол и следуйте указаниям 112. Даже если предмет вышел, отведите человека в медпункт, если делались толчки в живот или сохраняются кашель или осиплость."
+    }
+  },
+  "i08": {
+    "en": {
+      "durum": "Heat stroke",
+      "metin": "What to do:\n1. Move the person to shade or a cool place immediately.\n2. Remove or loosen excess clothing.\n3. Wipe their body with cool, wet cloths; put cold compresses on the neck, armpits and groin, and fan them.\n4. If they are conscious and can swallow, give small sips of water; call 112.\n\nWhat not to do: Do not give anything by mouth to someone who is confused or vomiting. Do not force them to drink. Do not rub alcohol or cologne on the body. Do not leave the person in the sun or alone.\n\nWhen to call 112 / health unit: Call 112 if heat stroke is suspected. Do not lose time, especially if there is confusion, nonsensical speech, loss of balance, fainting, a seizure or vomiting."
+    },
+    "de": {
+      "durum": "Hitzschlag",
+      "metin": "Was tun:\n1. Die Person sofort in den Schatten oder an einen kühlen Ort bringen.\n2. Überflüssige Kleidung ausziehen oder lockern.\n3. Den Körper mit kühlen, nassen Tüchern abwischen; kalte Kompressen auf Nacken, Achseln und Leisten legen und Luft zufächeln.\n4. Ist die Person bei Bewusstsein und kann schlucken, schluckweise Wasser geben; 112 anrufen.\n\nWas nicht tun: Verwirrten oder erbrechenden Personen nichts über den Mund geben. Nicht zum Trinken zwingen. Keinen Alkohol und kein Kölnisch Wasser auf den Körper reiben. Die Person nicht in der Sonne oder allein lassen.\n\nWann 112 / Gesundheitsstelle: Bei Verdacht auf Hitzschlag 112 anrufen. Keine Zeit verlieren, besonders bei Verwirrtheit, unsinnigem Reden, Gleichgewichtsstörungen, Ohnmacht, Krampfanfall oder Erbrechen."
+    },
+    "ru": {
+      "durum": "Тепловой удар",
+      "metin": "Что делать:\n1. Сразу переведите человека в тень или прохладное место.\n2. Снимите или ослабьте лишнюю одежду.\n3. Обтирайте тело прохладной влажной тканью; приложите холодные компрессы к шее, подмышкам и паху, обмахивайте.\n4. Если человек в сознании и может глотать, давайте воду маленькими глотками; позвоните 112.\n\nЧего не делать: Ничего не давайте через рот человеку со спутанным сознанием или рвотой. Не заставляйте пить. Не растирайте тело спиртом или одеколоном. Не оставляйте человека на солнце или одного.\n\nКогда звонить 112 / в медпункт: При подозрении на тепловой удар звоните 112. Не теряйте времени, особенно при спутанности сознания, бессвязной речи, потере равновесия, обмороке, судорогах или рвоте."
+    }
+  },
+  "i09": {
+    "en": {
+      "durum": "Seizure (convulsions)",
+      "metin": "What to do:\n1. Stay calm, look at the time and keep track of how long the seizure lasts.\n2. Move hard and sharp objects away; put something soft like a coat under their head.\n3. Remove their glasses and loosen their collar.\n4. When the jerking stops, turn the person on their side and stay with them until they come round.\n\nWhat not to do: Do not put anything in their mouth or force it open. Do not try to stop the movements by holding them down. Do not give water or make them smell cologne or onion. Do not shake them to wake them.\n\nWhen to call 112 / health unit: If the seizure lasts longer than 5 minutes, seizures follow one another without the person coming round in between, it is their first seizure, it happened in water, they were injured or they have trouble breathing."
+    },
+    "de": {
+      "durum": "Krampfanfall",
+      "metin": "Was tun:\n1. Ruhig bleiben, auf die Uhr sehen und verfolgen, wie lange der Anfall dauert.\n2. Harte und scharfe Gegenstände entfernen; etwas Weiches wie eine Jacke unter den Kopf legen.\n3. Die Brille abnehmen und den Kragen lockern.\n4. Wenn die Krämpfe aufhören, die Person auf die Seite legen und bei ihr bleiben, bis sie zu sich kommt.\n\nWas nicht tun: Nichts in den Mund stecken und den Mund nicht gewaltsam öffnen. Die Krämpfe nicht durch Festhalten stoppen wollen. Kein Wasser geben, nicht an Kölnisch Wasser oder Zwiebeln riechen lassen. Nicht durch Schütteln wecken wollen.\n\nWann 112 / Gesundheitsstelle: Wenn der Anfall länger als 5 Minuten dauert, Anfälle aufeinanderfolgen und die Person dazwischen nicht zu sich kommt, es der erste Anfall ist, er im Wasser passiert ist, die Person verletzt ist oder Atemprobleme hat."
+    },
+    "ru": {
+      "durum": "Судорожный приступ",
+      "metin": "Что делать:\n1. Сохраняйте спокойствие, посмотрите на часы и следите, сколько длится приступ.\n2. Уберите твёрдые и острые предметы; подложите под голову что-то мягкое, например куртку.\n3. Снимите с человека очки, ослабьте воротник.\n4. Когда судороги прекратятся, уложите человека на бок и оставайтесь рядом, пока он не придёт в себя.\n\nЧего не делать: Ничего не вставляйте в рот и не разжимайте его силой. Не пытайтесь остановить судороги, удерживая человека. Не давайте воду, не давайте нюхать одеколон или лук. Не трясите, чтобы разбудить.\n\nКогда звонить 112 / в медпункт: Если приступ длится дольше 5 минут, приступы идут один за другим и человек между ними не приходит в себя, это первый приступ, он случился в воде, человек травмирован или ему трудно дышать."
+    }
+  },
+  "i10": {
+    "en": {
+      "durum": "Foreign object in the eye",
+      "metin": "What to do:\n1. Tell the person not to rub their eye; wash your hands.\n2. If it is something small like dust, have them blink a few times.\n3. Rinse the eye with plenty of clean, lukewarm water (from a glass or running water).\n4. If a chemical got into the eye, rinse it for at least 15 minutes and call 112.\n\nWhat not to do: Do not rub or press on the eye. Do not try to remove an object stuck in the eye. Do not touch the coloured part of the eye with tweezers, a toothpick, the corner of a tissue or similar. Do not put drops or anything else into the eye.\n\nWhen to call 112 / health unit: If an object is stuck in the eye (without pressing on the eye, gently cover both eyes and keep the person still), it is metal or glass, a chemical got in, vision becomes blurred, rinsing does not remove it, or pain and redness continue."
+    },
+    "de": {
+      "durum": "Fremdkörper im Auge",
+      "metin": "Was tun:\n1. Die Person bitten, das Auge nicht zu reiben; Hände waschen.\n2. Bei etwas Kleinem wie Staub ein paarmal blinzeln lassen.\n3. Das Auge reichlich mit sauberem, lauwarmem Wasser spülen (aus einem Glas oder unter fließendem Wasser).\n4. Ist eine Chemikalie ins Auge gelangt, mindestens 15 Minuten spülen und 112 anrufen.\n\nWas nicht tun: Das Auge nicht reiben oder drücken. Einen im Auge steckenden Gegenstand nicht entfernen. Den farbigen Teil des Auges nicht mit Pinzette, Zahnstocher, Taschentuchzipfel o. Ä. berühren. Keine Tropfen oder anderes ins Auge geben.\n\nWann 112 / Gesundheitsstelle: Wenn ein Gegenstand im Auge steckt (ohne Druck auf das Auge beide Augen locker abdecken und die Person ruhig halten), es Metall oder Glas ist, eine Chemikalie hineingelangt ist, die Sicht verschwommen wird, Spülen nicht hilft oder Schmerzen und Rötung anhalten."
+    },
+    "ru": {
+      "durum": "Инородное тело в глазу",
+      "metin": "Что делать:\n1. Попросите человека не тереть глаз; вымойте руки.\n2. Если это что-то мелкое, например пыль, пусть он несколько раз моргнёт.\n3. Обильно промойте глаз чистой тёплой водой (из стакана или под струёй).\n4. Если в глаз попало химическое вещество, промывайте его не менее 15 минут и позвоните 112.\n\nЧего не делать: Не трите глаз и не давите на него. Не пытайтесь вынуть застрявший в глазу предмет. Не касайтесь радужки пинцетом, зубочисткой, уголком салфетки и т. п. Ничего не закапывайте в глаз.\n\nКогда звонить 112 / в медпункт: Если предмет застрял в глазу (не надавливая на глаз, слегка прикройте оба глаза и держите человека неподвижно), это металл или стекло, попало химическое вещество, зрение затуманилось, промывание не помогает или сохраняются боль и покраснение."
+    }
+  }
+}

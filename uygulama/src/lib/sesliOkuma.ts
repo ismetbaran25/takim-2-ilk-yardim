@@ -1,0 +1,145 @@
+// src/lib/sesliOkuma.ts
+// Sesli rehberin okuma tarafı (yalnızca web, yalnızca Türkçe). Yeni paket gerekmez:
+// tarayıcının kendi konuşma motoru (speechSynthesis) kullanılır. Ses cihazda üretilir, dışarı gönderilmez.
+// Telefon uygulamasında (APK) bunun yerine telefonun ekran okuyucusu (TalkBack / VoiceOver) kullanılır.
+import { Platform } from 'react-native';
+
+/** Sesli rehberin kendi düğmeleri okunmasın diye bu kimlikle işaretlenir. */
+export const REHBER_KIMLIGI = 'sesli-rehber';
+
+export const okumaDestegi = () =>
+  Platform.OS === 'web' && typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+/** Okunan metinden emoji ve süs işaretlerini atar (motor bunları "kırmızı daire" gibi okumasın). */
+function temizle(s: string) {
+  return s
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu, ' ')
+    .replace(/[‹›▶■●•·→←↑↓]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// Okuma hızı (Ayarlar → Sesli rehber ses hızı). AyarlarSaglayici günceller.
+let hiz = 1;
+export const sesHiziniAyarla = (h: number) => {
+  hiz = h;
+};
+
+/** Metni Türkçe okur. Parçalar sırayla okunur (uzun metinler tarayıcıda yarıda kesilmesin diye). */
+export function konus(parcalar: string | string[]) {
+  if (!okumaDestegi()) return;
+  const s = window.speechSynthesis;
+  s.cancel();
+  const ses = s.getVoices().find((v) => v.lang.toLowerCase().startsWith('tr'));
+  for (const p of Array.isArray(parcalar) ? parcalar : [parcalar]) {
+    const metin = temizle(p);
+    if (!metin) continue;
+    const u = new SpeechSynthesisUtterance(metin);
+    u.lang = 'tr-TR';
+    if (ses) u.voice = ses;
+    u.rate = hiz;
+    s.speak(u);
+  }
+}
+
+export function sustur() {
+  if (okumaDestegi()) window.speechSynthesis.cancel();
+}
+
+const ETKILESIMLI =
+  'a, button, input, textarea, select, [role="button"], [role="link"], [role="switch"], [role="checkbox"], [role="radio"], [role="tab"]';
+
+/** Düğme, bağlantı, anahtar veya yazı kutusunu sesli tarif eder: "Kartlar, düğme". */
+export function ogeyiTarifEt(el: Element): string {
+  const etiket = el.getAttribute('aria-label') ?? '';
+  const rol = el.getAttribute('role') ?? el.tagName.toLowerCase();
+  if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) {
+    const ad = temizle(etiket || el.placeholder || '');
+    const yazilan = temizle(el.value);
+    return `${ad}, yazı kutusu, ${yazilan ? 'yazılan: ' + yazilan : 'boş'}`;
+  }
+  const ad = temizle(etiket || (el as HTMLElement).innerText || '');
+  if (!ad) return '';
+  if (rol === 'switch' || rol === 'checkbox') {
+    return `${ad}, anahtar, ${el.getAttribute('aria-checked') === 'true' ? 'açık' : 'kapalı'}`;
+  }
+  return `${ad}, düğme`;
+}
+
+type Bolge = 'ust' | 'ekran' | 'asagi' | 'yukari';
+
+type Oge = { bolge: Bolge; metin: string; dugme: boolean };
+
+function ogeleriTopla(): Oge[] {
+  if (!okumaDestegi() || typeof document === 'undefined') return [];
+  const ogeler: Oge[] = [];
+  const yukseklik = window.innerHeight;
+
+  function bolgesi(r: DOMRect, kaydirmaIcinde: boolean): Bolge {
+    if (!kaydirmaIcinde) return 'ust';
+    if (r.bottom <= 0) return 'yukari';
+    if (r.top >= yukseklik) return 'asagi';
+    return 'ekran';
+  }
+
+  function ekle(bolge: Bolge, metin: string, dugme = false) {
+    const t = temizle(metin);
+    if (!t || /^[\s\p{P}\p{S}]*$/u.test(t)) return;
+    const son = ogeler[ogeler.length - 1];
+    if (son && son.metin === t) return;
+    ogeler.push({ bolge, metin: t, dugme });
+  }
+
+  function gez(dugum: Node, kaydirmaIcinde: boolean) {
+    if (dugum.nodeType === Node.TEXT_NODE) {
+      const ebeveyn = dugum.parentElement;
+      if (ebeveyn && dugum.textContent?.trim()) {
+        ekle(bolgesi(ebeveyn.getBoundingClientRect(), kaydirmaIcinde), dugum.textContent);
+      }
+      return;
+    }
+    if (!(dugum instanceof HTMLElement)) return;
+    if (dugum.id === REHBER_KIMLIGI || dugum.getAttribute('aria-hidden') === 'true') return;
+    if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'IFRAME', 'svg'].includes(dugum.tagName)) return;
+    const stil = getComputedStyle(dugum);
+    if (stil.display === 'none' || stil.visibility === 'hidden') return;
+
+    if (dugum.matches(ETKILESIMLI)) {
+      ekle(bolgesi(dugum.getBoundingClientRect(), kaydirmaIcinde), ogeyiTarifEt(dugum), true);
+      return; // düğmenin içindeki yazılar ayrıca okunmaz
+    }
+    const kaydirma = kaydirmaIcinde || stil.overflowY === 'auto' || stil.overflowY === 'scroll';
+    dugum.childNodes.forEach((n) => gez(n, kaydirma));
+  }
+
+  gez(document.body, false);
+  return ogeler;
+}
+
+/** Sayfanın başlığı (üst çubuktaki yazı), ör. "Kampüs Sağlık Asistanı". Sayfa açılınca yalnızca bu okunur. */
+export function sayfaBasligi(): string {
+  return ogeleriTopla().find((o) => o.bolge === 'ust' && !o.dugme)?.metin ?? '';
+}
+
+/**
+ * Ekranda görünen sayfanın tamamını okunacak parçalara çevirir ve yerini söyler (Oku düğmesi, Alt+O, "oku" komutu).
+ * Arkadaki sayfalar web'de display:none olduğu için otomatik olarak atlanır.
+ */
+export function ekraniOkunacakHaleGetir(): string[] {
+  const ogeler = ogeleriTopla();
+
+  const BASLIKLAR: Record<Bolge, string> = {
+    ust: 'Üst çubukta:',
+    yukari: 'Yukarıda, kaydırıp geçtiğiniz kısımda:',
+    ekran: 'Ekranda:',
+    asagi: 'Aşağı kaydırınca:',
+  };
+  const parcalar: string[] = [];
+  for (const b of ['ust', 'yukari', 'ekran', 'asagi'] as Bolge[]) {
+    const grup = ogeler.filter((o) => o.bolge === b);
+    if (grup.length === 0) continue;
+    parcalar.push(BASLIKLAR[b]);
+    for (const o of grup) parcalar.push(o.metin);
+  }
+  return parcalar;
+}

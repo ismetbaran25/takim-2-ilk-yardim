@@ -9,6 +9,7 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Vazgeç', 'Cancel', 'Abbrechen', 'Отмена'],
   ['Evet', 'Yes', 'Ja', 'Да'],
   ['Yakında', 'Coming soon', 'Demnächst', 'Скоро'],
+  ['Bu dilde henüz video yok', 'No videos in this language yet', 'Noch keine Videos in dieser Sprache', 'На этом языке пока нет видео'],
   ['Şu an açık', 'Open now', 'Jetzt geöffnet', 'Сейчас открыто'],
   ['Şu an kapalı', 'Closed now', 'Jetzt geschlossen', 'Сейчас закрыто'],
   ['AI şu an yanıt veremiyor', 'The AI cannot respond right now', 'Die KI kann gerade nicht antworten', 'ИИ сейчас не может ответить'],
@@ -347,5 +348,5 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Kişiyi oturtun, başını hafifçe öne eğin ve burnun yumuşak kısmını 10 dakika sıkın.', 'Sit the person down, tilt their head slightly forward and pinch the soft part of the nose for 10 minutes.', 'Person hinsetzen, Kopf leicht nach vorn neigen und den weichen Teil der Nase 10 Minuten zusammendrücken.', 'Усадите человека, слегка наклоните его голову вперёд и зажмите мягкую часть носа на 10 минут.'],
   ['Dil / Language', 'Language / Dil', 'Sprache / Dil', 'Язык / Dil'],
   ['Uygulamanın dilini seçin. Seçim hemen uygulanır.', 'Choose the app language. It applies immediately.', 'Wählen Sie die App-Sprache. Die Auswahl gilt sofort.', 'Выберите язык приложения. Выбор применяется сразу.'],
-  ['Tıbbi içerik (ilk yardım kartları, ağrı önerileri, duyurular) uzman kontrolü olmadan çevrilmez; bu yüzden şimdilik Türkçe görünür.', 'Medical content (first aid cards, pain advice, announcements) is not translated without expert review, so it is shown in Turkish for now.', 'Medizinische Inhalte (Erste-Hilfe-Karten, Schmerztipps, Mitteilungen) werden ohne Fachprüfung nicht übersetzt und erscheinen daher vorerst auf Türkisch.', 'Медицинское содержимое (карточки, советы при боли, объявления) не переводится без проверки специалистом, поэтому пока показывается на турецком.'],
+  ['İlk yardım kartları bu dilde gösterilir. Ağrı önerileri ve duyurular şimdilik Türkçe görünür.', 'First aid cards are shown in this language. Pain advice and announcements are shown in Turkish for now.', 'Erste-Hilfe-Karten werden in dieser Sprache angezeigt. Schmerztipps und Mitteilungen erscheinen vorerst auf Türkisch.', 'Карточки первой помощи показываются на этом языке. Советы при боли и объявления пока показываются на турецком.'],
 ];

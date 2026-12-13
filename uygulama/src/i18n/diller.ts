@@ -1,8 +1,8 @@
 // src/i18n/diller.ts
 // Uygulamanın dilleri. Kaynak dil Türkçedir: arayüz metinleri Türkçe yazılır, c('…') ile çevrilir.
 // Çevirisi olmayan metin Türkçe görünür (boş kalmaz).
-// NOT: Tıbbi içerik (ilk yardım kartları, ağrı önerileri, ciddi vaka adımları, duyurular) bilerek çevrilmedi:
-// uzman kontrolü olmadan çevrilen tıbbi metin yanlış bilgi riski taşır. Bu içerik Türkçe gösterilir.
+// İlk yardım kartları ve ciddi vaka kartları src/data/kartCevirileri.json'dan çevrilir (data/kartlar.ts → kartiCevir).
+// NOT: Ağrı önerileri ve duyurular henüz çevrilmedi; bunlar Türkçe gösterilir.
 import { SATIRLAR } from './sozluk';
 
 export const DILLER = [

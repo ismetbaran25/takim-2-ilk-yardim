@@ -19,7 +19,7 @@ import {
   type Bolge,
 } from '@/data/agriHaritasi';
 import { ciddiVakalar } from '@/data/ciddiVakalar';
-import { kartlar } from '@/data/kartlar';
+import { kartiCevir, kartlar } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
 import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
@@ -77,7 +77,8 @@ function OneriKarti({ bolge, agri }: { bolge: Bolge; agri: AgriTuru }) {
   const acilVaka = oneri.acilVakaId ? ciddiVakalar.find((v) => v.id === oneri.acilVakaId) : undefined;
   if (acilVaka) return <AcilUyari vaka={acilVaka} />;
 
-  const ilgiliKart = oneri.kartId ? kartlar.find((k) => String(k.id) === oneri.kartId) : undefined;
+  const asilKart = oneri.kartId ? kartlar.find((k) => String(k.id) === oneri.kartId) : undefined;
+  const ilgiliKart = asilKart ? kartiCevir(asilKart, dil) : undefined;
   const acilIfade = /112/.test(oneri.neZaman);
 
   return (

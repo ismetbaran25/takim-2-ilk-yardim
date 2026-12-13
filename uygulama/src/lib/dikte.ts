@@ -21,7 +21,7 @@ type Tanima = {
 };
 type TanimaSinifi = new () => Tanima;
 
-function tanimaSinifi(): TanimaSinifi | null {
+export function tanimaSinifi(): TanimaSinifi | null {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
   const w = window as unknown as { SpeechRecognition?: TanimaSinifi; webkitSpeechRecognition?: TanimaSinifi };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;

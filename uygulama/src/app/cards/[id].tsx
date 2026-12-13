@@ -4,11 +4,11 @@ import AcilUyari from '@/components/AcilUyari';
 import { BolumBasligi, Belir, Ekran, Etiket, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
-import { kartlar } from '@/data/kartlar';
+import { ceviriVar, kartiCevir, kartlar } from '@/data/kartlar';
 import benzerler from '@/data/benzerler.json';
 import { ciddiVakalar } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
-import { useCeviri } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
 type Ton = 'success' | 'warning' | 'danger' | 'notr';
 type Bolum = { baslik: string; govde: string; ton: Ton; ikon: string };
@@ -26,9 +26,13 @@ function bolumlere(metin: string): Bolum[] {
       const baslik = m[1].trim();
       const govde = m[2].trim();
       const b = baslik.toLocaleLowerCase('tr');
-      if (b.startsWith('ne yapılmaz')) return { baslik, govde, ton: 'warning', ikon: '⛔' };
+      const bk = baslik.toLowerCase();
+      // Başlıklar dört dilde tanınır (Türkçe asıl; İngilizce, Almanca, Rusça çeviriler).
+      if (b.startsWith('ne yapılmaz') || /^(what not|was nicht|чего не)/.test(bk))
+        return { baslik, govde, ton: 'warning', ikon: '⛔' };
       if (b.includes('112')) return { baslik, govde, ton: 'danger', ikon: '🚑' };
-      if (b.startsWith('ne yapılır')) return { baslik, govde, ton: 'success', ikon: '✅' };
+      if (b.startsWith('ne yapılır') || /^(what to do|was tun|что делать)/.test(bk))
+        return { baslik, govde, ton: 'success', ikon: '✅' };
       return { baslik, govde, ton: 'notr', ikon: '' };
     });
 }
@@ -63,8 +67,11 @@ function Govde({ metin, renk }: { metin: string; renk: string }) {
 export default function KartDetay() {
   const t = useTheme();
   const c = useCeviri();
+  const { dil } = useAyarlar();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const kart = kartlar.find((k) => String(k.id) === id);
+  const asil = kartlar.find((k) => String(k.id) === id);
+  // Kart seçili dilde gösterilir (çevirisi yoksa Türkçe).
+  const kart = asil ? kartiCevir(asil, dil) : undefined;
 
   if (!kart) {
     return (
@@ -82,7 +89,8 @@ export default function KartDetay() {
   const benzerIdler: string[] = (benzerler as Record<string, string[]>)[String(kart.id)] ?? [];
   const benzerKartlar = benzerIdler
     .map((bid) => kartlar.find((k) => String(k.id) === bid))
-    .filter((k) => k !== undefined);
+    .filter((k) => k !== undefined)
+    .map((k) => kartiCevir(k, dil));
 
   const renk = (ton: Ton) =>
     ton === 'notr'
@@ -96,6 +104,11 @@ export default function KartDetay() {
         <View style={styles.ust}>
           <Etiket>{c('İlk yardım kartı')}</Etiket>
           <ThemedText style={styles.baslik}>{kart.durum}</ThemedText>
+          {asil && ceviriVar(asil, dil) && (
+            <ThemedText style={[styles.ceviriNotu, { color: t.textSecondary, borderColor: t.border }]}>
+              🌐  {c('Otomatik çeviri, kontrol edilmedi; Türkçe asıl geçerlidir.')}
+            </ThemedText>
+          )}
         </View>
       </Belir>
 
@@ -164,6 +177,7 @@ const styles = StyleSheet.create({
   adimNoMetin: { fontSize: 13, fontWeight: '800', lineHeight: 16 },
   metin: { fontSize: 16, lineHeight: 25 },
   kaynak: { fontSize: 13, lineHeight: 19 },
+  ceviriNotu: { fontSize: 13, lineHeight: 18, borderWidth: 1, borderRadius: 10, paddingVertical: 6, paddingHorizontal: 10, alignSelf: 'flex-start' },
   benzerKart: {
     flexDirection: 'row',
     alignItems: 'center',

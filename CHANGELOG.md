@@ -57,3 +57,7 @@
 
 - Test seti 25 vakaya tamamlandı; 14 zor (kenar) vaka (docs/test-seti.csv) (Feyza Belinay Bögrek)
 - Android APK yeni ekranlarla yeniden derlendi: https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk (İsmet Baran Kargaoğlu)
+- Reels ve Videolar dile göre: Türkçe (3: yanık, ağrı haritası, uygulama tanıtımı), İngilizce (3), Almanca (2) ve Rusça (2) Shorts eklendi, her dilde yalnızca o dilin videoları görünüyor; video linkleri yalnızca güvenli YouTube adresi olarak açılıyor (Sude Etyemez)
+- İlk yardım ve ciddi vaka kartları (16 kart) İngilizce, Almanca ve Rusçaya çevrildi; 🌐 ile seçilen dilde gösteriliyor (Sude Etyemez)
+- Görme engelliler için Türkçe sesli rehber (üst çubukta 🔈): sayfa adını söyler, Oku ile ekranı yeri ile okur, 🎤 ile sesli komut alır, Ayarlar'dan ses hızı seçilir; Soru Sor'da asistanın yanıtı 🔊 Sesli oku ile okunur, hız yanından da seçilir (Sude Etyemez)
+- Ciddi vaka kartları Feyza'nın kontrolüyle güncellendi: şiddetli kanamaya turnike adımı, inmede "en son normal görüldüğü saat", anafilakside reçeteli adrenalin oto-enjektörü; kart 1–5'in kaynağına kontrol notu; çeviriler de güncellendi. Yabancı dildeki kartlarda "Otomatik çeviri, kontrol edilmedi; Türkçe asıl geçerlidir" notu var. Zehirlenme kartının birleşik metni bekleniyor (Sude Etyemez)

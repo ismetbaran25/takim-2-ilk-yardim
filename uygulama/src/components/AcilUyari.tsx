@@ -6,15 +6,19 @@ import { useEffect, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import type { CiddiVaka } from '@/data/ciddiVakalar';
+import { kartiCevir } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
 import { ara112 } from '@/lib/acil';
-import { useCeviri } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
 type Props = { vaka: CiddiVaka; kartBaglantisi?: boolean };
 
-export default function AcilUyari({ vaka, kartBaglantisi = true }: Props) {
+export default function AcilUyari({ vaka: asilVaka, kartBaglantisi = true }: Props) {
   const t = useTheme();
   const c = useCeviri();
+  const { dil } = useAyarlar();
+  // Vakanın adı seçili dilde gösterilir.
+  const vaka = kartiCevir(asilVaka, dil);
   const [nabiz] = useState(() => new Animated.Value(0));
 
   // 112 düğmesi hafifçe nabız gibi atar ki gözden kaçmasın.
@@ -43,7 +47,7 @@ export default function AcilUyari({ vaka, kartBaglantisi = true }: Props) {
       </View>
       <ThemedText style={[styles.aciklama, { color: t.onPrimary }]}>
         {c("Anlattığınız durum ({durum}) hayati tehlike taşıyabilir. Önce 112'yi arayın; görevlinin söylediklerini uygulayın.", {
-          durum: vaka.durum.toLocaleLowerCase('tr'),
+          durum: dil === 'tr' ? vaka.durum.toLocaleLowerCase('tr') : vaka.durum,
         })}
       </ThemedText>
 

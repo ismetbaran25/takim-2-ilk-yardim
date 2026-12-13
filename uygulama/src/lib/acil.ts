@@ -7,7 +7,7 @@ import { c } from '@/i18n/diller';
 import { onayIste } from '@/lib/onay';
 
 /** Küçük harfe çevirir ve Türkçe karakterleri sadeleştirir: "Nefes ALMIYOR" ve "nefes almiyor" aynı sayılır. */
-function sadelestir(metin: string) {
+export function sadelestir(metin: string) {
   return metin
     .toLocaleLowerCase('tr')
     .replace(/ı/g, 'i')

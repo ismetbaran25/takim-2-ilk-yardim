@@ -1,15 +1,18 @@
 // src/app/ayarlar.tsx
-// Ayarlar: koyu mod ve yaşlılar için büyük yazı (dil seçimi üst çubuktaki 🌐 düğmesinde). Seçimler anında tüm uygulamaya uygulanır ve bu cihazda hatırlanır.
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+// Ayarlar: koyu mod, yaşlılar için büyük yazı ve sesli rehberin ses hızı (dil seçimi üst çubuktaki 🌐 düğmesinde). Seçimler anında tüm uygulamaya uygulanır ve bu cihazda hatırlanır.
+import { Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { Belir, BolumBasligi, Ekran, Etiket, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
-import { YAZI_SECENEKLERI, useAyarlar, useCeviri } from '@/lib/ayarlar';
+import { SES_HIZLARI, YAZI_SECENEKLERI, useAyarlar, useCeviri } from '@/lib/ayarlar';
+import { konus } from '@/lib/sesliOkuma';
 
 export default function Ayarlar() {
   const t = useTheme();
-  const { secim, sec, koyu, koyuSec } = useAyarlar();
+  const { secim, sec, koyu, koyuSec, dil, sesHizi, sesHiziSec } = useAyarlar();
+  // Sesli rehber yalnızca Türkçede ve web'de çalışır; ses hızı ayarı da yalnızca orada görünür.
+  const sesliRehberVar = Platform.OS === 'web' && dil === 'tr';
   const c = useCeviri();
   const buyukAcik = secim !== 'normal';
 
@@ -134,6 +137,50 @@ export default function Ayarlar() {
         </Panel>
       </Belir>
 
+      {sesliRehberVar && (
+        <>
+          <Belir sira={6}>
+            <BolumBasligi>🔊 Sesli rehber ses hızı</BolumBasligi>
+          </Belir>
+          <Belir sira={6}>
+            <ThemedText style={[styles.anahtarAlt, { color: t.textSecondary }]}>
+              Üst çubuktaki 🔈 düğmesiyle açılan sesli rehberin okuma hızı. Bir hıza dokununca o hızla örnek okunur.
+            </ThemedText>
+          </Belir>
+          <Belir sira={7}>
+            <View style={styles.secenekler}>
+              {SES_HIZLARI.map((h) => {
+                const secili = sesHizi === h.id;
+                return (
+                  <Pressable
+                    key={h.id}
+                    onPress={() => {
+                      sesHiziSec(h.id);
+                      konus(`Ses hızı: ${h.ad}. Kişiyi oturtun ve başını hafifçe öne eğin.`);
+                    }}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: secili }}
+                    accessibilityLabel={`Ses hızı: ${h.ad}`}
+                    style={({ pressed }) => [
+                      styles.secenek,
+                      {
+                        backgroundColor: secili ? t.primary : t.backgroundElement,
+                        borderColor: secili ? t.primary : t.border,
+                        transform: [{ scale: pressed ? 0.97 : 1 }],
+                      },
+                    ]}>
+                    <ThemedText sabitBoyut style={[styles.hizIkon, { color: secili ? t.onPrimary : t.text }]}>
+                      {h.hiz}×
+                    </ThemedText>
+                    <ThemedText style={[styles.secenekAd, { color: secili ? t.onPrimary : t.text }]}>{h.ad}</ThemedText>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </Belir>
+        </>
+      )}
+
       <Uyari />
     </Ekran>
   );
@@ -152,6 +199,7 @@ const styles = StyleSheet.create({
   secenekler: { flexDirection: 'row', gap: 10 },
   secenek: { flex: 1, borderWidth: 1, borderRadius: 16, paddingVertical: 14, alignItems: 'center', justifyContent: 'flex-end', gap: 4 },
   aa: { fontWeight: '900' },
+  hizIkon: { fontSize: 18, lineHeight: 24, fontWeight: '900' },
   secenekAd: { fontSize: 13.5, fontWeight: '700' },
   onizleme: { gap: 6 },
   onizlemeEtiket: { fontSize: 12, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase' },

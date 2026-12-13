@@ -16,16 +16,18 @@ import {
 } from 'react-native';
 import ReelOynatici from '@/components/ReelOynatici';
 import { ThemedText } from '@/components/themed-text';
-import { reelSirasi } from '@/data/videolar';
-import { useCeviri } from '@/lib/ayarlar';
+import { reelSirasiAl } from '@/data/videolar';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
-type Reel = (typeof reelSirasi)[number];
+type Reel = ReturnType<typeof reelSirasiAl>[number];
 const WEB = Platform.OS === 'web';
 
 export default function Izle() {
   const router = useRouter();
   const { i } = useLocalSearchParams<{ i?: string }>();
   const { width, height } = useWindowDimensions();
+  // Reels ekranıyla aynı liste: yalnızca seçili dildeki videolar.
+  const reelSirasi = reelSirasiAl(useAyarlar().dil);
   const baslangic = Math.min(Math.max(Number(i) || 0, 0), Math.max(reelSirasi.length - 1, 0));
 
   const [aktif, setAktif] = useState(baslangic);

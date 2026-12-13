@@ -4,13 +4,16 @@
 // Kaydırma ve dokunma, oynatıcının üstündeki şeffaf katmanda yakalanır (bkz. src/app/izle.tsx).
 import { useEffect, useRef } from 'react';
 
+const OYNATICI_KOKENI = 'https://www.youtube-nocookie.com';
+
 type Props = { videoId: string; baslik: string; oynat: boolean; sessiz: boolean };
 
 export default function ReelOynatici({ videoId, baslik, oynat, sessiz }: Props) {
   const cerceve = useRef<HTMLIFrameElement | null>(null);
 
   function komut(func: string) {
-    cerceve.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+    // Güvenlik: komut yalnızca YouTube oynatıcısının adresine gönderilir ('*' yerine).
+    cerceve.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args: [] }), OYNATICI_KOKENI);
   }
 
   useEffect(() => {
@@ -23,8 +26,8 @@ export default function ReelOynatici({ videoId, baslik, oynat, sessiz }: Props) 
 
   // Tarayıcılar sesli otomatik oynatmaya izin vermediği için video sessiz başlar; ses düğmesiyle açılır.
   const src =
-    `https://www.youtube-nocookie.com/embed/${videoId}` +
-    `?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${videoId}&controls=0&rel=0&modestbranding=1&enablejsapi=1`;
+    `${OYNATICI_KOKENI}/embed/${encodeURIComponent(videoId)}` +
+    `?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${encodeURIComponent(videoId)}&controls=0&rel=0&modestbranding=1&enablejsapi=1`;
 
   function yuklendi() {
     // Oynatıcı hazır olunca mevcut ses/oynatma durumunu uygula.

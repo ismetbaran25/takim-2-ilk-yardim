@@ -1,5 +1,5 @@
 // src/app/sor.tsx
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import AcilUyari from '@/components/AcilUyari';
 import { Belir, Ekran, Etiket, GradientDugme, Panel } from '@/components/arayuz';
@@ -8,9 +8,10 @@ import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
 import type { CiddiVaka } from '@/data/ciddiVakalar';
 import { useTheme } from '@/hooks/use-theme';
-import { useAyarlar, useCeviri, useYaziOlcegi } from '@/lib/ayarlar';
+import { SES_HIZLARI, useAyarlar, useCeviri, useYaziOlcegi, type SesHizi } from '@/lib/ayarlar';
 import { acilVakaBul } from '@/lib/acil';
 import { useDikte } from '@/lib/dikte';
+import { cumlelereBol, konus, okumaDestegi, sustur } from '@/lib/sesliOkuma';
 
 // Örnek sorulara dokununca kutuya yazılır; gönderme yine kullanıcının elindedir.
 // Örnekler c() ile seçili dile çevrilir.
@@ -23,8 +24,39 @@ const ORNEK_SORULAR = [
 export default function Sor() {
   const t = useTheme();
   const c = useCeviri();
-  const { dil } = useAyarlar();
+  const { dil, sesli, sesHizi, sesHiziSec } = useAyarlar();
   const olcek = useYaziOlcegi();
+  // Yanıtı sesli okuma (yalnızca Türkçe, web). Sesli rehber açıksa yanıt gelince kendiliğinden okunur.
+  const [okumaVar, setOkumaVar] = useState(false);
+  const [okunuyor, setOkunuyor] = useState(false);
+  const sesliOkuGoster = okumaVar && dil === 'tr';
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setOkumaVar(okumaDestegi()));
+    return () => {
+      cancelAnimationFrame(id);
+      sustur(); // ekrandan çıkınca okuma da durur
+    };
+  }, []);
+  // Her okumaya bir numara verilir: yarıda kesilen eski okumanın "bitti" haberi yenisini kapatmasın diye.
+  const okumaNo = useRef(0);
+  function yanitiOku(metin: string) {
+    const no = ++okumaNo.current;
+    setOkunuyor(true);
+    konus(['Asistanın yanıtı.', ...cumlelereBol(metin)], () => {
+      if (okumaNo.current === no) setOkunuyor(false);
+    });
+  }
+  function okumayiDurdur() {
+    okumaNo.current++;
+    sustur();
+    setOkunuyor(false);
+  }
+  // Hız, yanıtın yanından da değiştirilebilir (Ayarlar'daki ses hızıyla aynı ayar).
+  // Okuma sürerken hız değişirse yanıt yeni hızla baştan okunur.
+  function hizSec(h: SesHizi) {
+    sesHiziSec(h);
+    if (okunuyor) yanitiOku(cevap);
+  }
   const [soru, setSoru] = useState('');
   const [cevap, setCevap] = useState('');
   const [bekliyor, setBekliyor] = useState(false);
@@ -48,6 +80,7 @@ export default function Sor() {
     setAcilVaka(acilVakaBul(soru));
     setBekliyor(true);
     setCevap('');
+    if (okunuyor) okumayiDurdur();
 
     const controller = new AbortController();
     const zamanAsimi = setTimeout(() => controller.abort(), 60000); // 60 saniye
@@ -60,7 +93,9 @@ export default function Sor() {
         signal: controller.signal,
       });
       const veri = await res.json();
-      setCevap(veri.cevap ?? veri.hata);
+      const yanit: string = veri.cevap ?? veri.hata;
+      setCevap(yanit);
+      if (sesli && sesliOkuGoster && yanit) yanitiOku(yanit);
     } catch {
       setCevap(c('AI şu an yanıt veremiyor'));
     } finally {
@@ -167,7 +202,49 @@ export default function Sor() {
       {cevap !== '' && (
         <Belir>
           <Panel style={[styles.cevap, { borderLeftColor: t.primary }]}>
-            <ThemedText style={[styles.cevapEtiket, { color: t.primaryText }]}>{c('💬  Asistanın yanıtı')}</ThemedText>
+            <View style={styles.cevapUst}>
+              <ThemedText style={[styles.cevapEtiket, { color: t.primaryText }]}>{c('💬  Asistanın yanıtı')}</ThemedText>
+              {sesliOkuGoster && (
+                <Pressable
+                  onPress={() => (okunuyor ? okumayiDurdur() : yanitiOku(cevap))}
+                  accessibilityRole="button"
+                  accessibilityLabel={okunuyor ? 'Okumayı durdur' : 'Yanıtı sesli oku'}
+                  style={({ pressed }) => [
+                    styles.sesliDugme,
+                    { backgroundColor: okunuyor ? t.primary : t.primarySoft, borderColor: t.primaryBorder, opacity: pressed ? 0.8 : 1 },
+                  ]}>
+                  <ThemedText style={[styles.sesliMetin, { color: okunuyor ? t.onPrimary : t.primaryText }]}>
+                    {okunuyor ? '⏹  Durdur' : '🔊  Sesli oku'}
+                  </ThemedText>
+                </Pressable>
+              )}
+            </View>
+            {sesliOkuGoster && (
+              <View style={styles.hizlar} accessibilityRole="radiogroup" accessibilityLabel="Okuma hızı">
+                <ThemedText style={[styles.hizEtiket, { color: t.textSecondary }]}>Hız:</ThemedText>
+                {SES_HIZLARI.map((h) => {
+                  const secili = sesHizi === h.id;
+                  return (
+                    <Pressable
+                      key={h.id}
+                      onPress={() => hizSec(h.id)}
+                      accessibilityRole="radio"
+                      accessibilityState={{ checked: secili }}
+                      accessibilityLabel={`Okuma hızı: ${h.ad}`}
+                      style={({ pressed }) => [
+                        styles.hiz,
+                        {
+                          backgroundColor: secili ? t.primary : t.backgroundElement,
+                          borderColor: secili ? t.primary : t.border,
+                          opacity: pressed ? 0.8 : 1,
+                        },
+                      ]}>
+                      <ThemedText style={[styles.hizMetin, { color: secili ? t.onPrimary : t.text }]}>{h.hiz}×</ThemedText>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
             <ThemedText style={styles.cevapMetin}>{cevap}</ThemedText>
           </Panel>
         </Belir>
@@ -192,6 +269,13 @@ const styles = StyleSheet.create({
   dugmeMetin: { fontSize: 16, fontWeight: '700' },
   ipucu: { fontSize: 12.5, textAlign: 'center', marginTop: -4 },
   cevap: { gap: 8, borderLeftWidth: 4 },
+  cevapUst: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' },
   cevapEtiket: { fontSize: 14, fontWeight: '700' },
+  sesliDugme: { borderRadius: 999, borderWidth: 1, paddingVertical: 6, paddingHorizontal: 12 },
+  sesliMetin: { fontSize: 13.5, fontWeight: '700' },
+  hizlar: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
+  hizEtiket: { fontSize: 13, fontWeight: '600' },
+  hiz: { borderRadius: 999, borderWidth: 1, paddingVertical: 4, paddingHorizontal: 10 },
+  hizMetin: { fontSize: 12.5, fontWeight: '800' },
   cevapMetin: { fontSize: 16, lineHeight: 25 },
 });

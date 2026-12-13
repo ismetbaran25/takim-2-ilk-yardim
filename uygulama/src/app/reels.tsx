@@ -1,15 +1,16 @@
 // src/app/reels.tsx
 // Reels: takımın kısa videoları üç kategori sütununda. Videoya dokununca tam ekran oynatıcı açılır;
 // orada TikTok/Reels gibi yukarı-aşağı kaydırarak sonraki videoya geçilir (src/app/izle.tsx).
-// Yeni video eklemek için src/data/videolar.ts'ye link ve kategori yazmak yeterli.
+// Yeni video eklemek için src/data/videolar.ts'ye link ve kategori (yabancı dilse dil de) yazmak yeterli.
+// Sütunlarda yalnızca 🌐 ile seçilen dildeki videolar görünür.
 import { useRouter } from 'expo-router';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { Belir, Ekran, Etiket, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
-import { KATEGORILER, reelSirasi, videolar, type Kategori } from '@/data/videolar';
+import { KATEGORILER, reelSirasiAl, videoDili, videolar, type Kategori } from '@/data/videolar';
 import { useTheme } from '@/hooks/use-theme';
-import { useCeviri } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
 const KATEGORI_IKONU: Record<Kategori, string> = {
   'İlk Yardım': '🩹',
@@ -21,7 +22,10 @@ function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
   const t = useTheme();
   const c = useCeviri();
   const router = useRouter();
-  const liste = videolar.filter((v) => v.kategori === kategori);
+  const { dil } = useAyarlar();
+  // Yalnızca 🌐 ile seçilen dildeki videolar.
+  const liste = videolar.filter((v) => v.kategori === kategori && videoDili(v) === dil);
+  const reelSirasi = reelSirasiAl(dil);
 
   return (
     <View style={styles.sutun}>
@@ -38,6 +42,9 @@ function Sutun({ kategori, sira }: { kategori: Kategori; sira: number }) {
           <View style={[styles.reel, styles.yakinda, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
             <ThemedText style={styles.yakindaIkon}>🎬</ThemedText>
             <ThemedText style={[styles.yakindaMetin, { color: t.primaryText }]}>{c('Yakında')}</ThemedText>
+            {dil !== 'tr' && (
+              <ThemedText style={styles.yakindaBaslik}>{c('Bu dilde henüz video yok')}</ThemedText>
+            )}
           </View>
         </Belir>
       )}

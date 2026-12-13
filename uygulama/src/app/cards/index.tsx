@@ -6,7 +6,7 @@ import { Belir, Etiket, PanelDugme } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import MikrofonDugmesi from '@/components/MikrofonDugmesi';
 import Uyari from '@/components/Uyari';
-import { kartlar } from '@/data/kartlar';
+import { kartlar, kartlarDilde } from '@/data/kartlar';
 import { useTheme } from '@/hooks/use-theme';
 import { useAyarlar, useCeviri, useYaziOlcegi } from '@/lib/ayarlar';
 import { acilVakaBul, ciddiMi } from '@/lib/acil';
@@ -30,9 +30,13 @@ export default function KartListesi() {
   // Sesle arama: söylenen, aramanın yerine geçer (sondaki nokta vb. atılır).
   const dikte = useDikte((soylenen) => setArama(soylenen.replace(/[.,!?]+$/, '')));
   const aranan = kucuk(arama.trim());
+  // Kartlar seçili dilde gösterilir; arama hem seçili dilde hem Türkçe asılda yapılır.
+  const dildeKartlar = kartlarDilde(dil);
   const sonuc = aranan
-    ? kartlar.filter((k) => kucuk(k.durum).includes(aranan) || kucuk(k.metin).includes(aranan))
-    : kartlar;
+    ? dildeKartlar.filter((k, i) =>
+        [k.durum, k.metin, kartlar[i].durum, kartlar[i].metin].some((m) => kucuk(m).includes(aranan)),
+      )
+    : dildeKartlar;
   // Arama çok ciddi bir vakayı anlatıyorsa liste üstünde 112 uyarısı çıkar.
   const acilVaka = acilVakaBul(arama);
 
@@ -47,6 +51,9 @@ export default function KartListesi() {
         ListHeaderComponent={
           <View style={styles.ust}>
             <Etiket>{c('{n} ilk yardım kartı', { n: kartlar.length })}</Etiket>
+            {dil !== 'tr' && (
+              <ThemedText style={{ fontSize: 13, lineHeight: 18, color: t.textSecondary }}>🌐  {c('Otomatik çeviri, kontrol edilmedi; Türkçe asıl geçerlidir.')}</ThemedText>
+            )}
             <View>
               <TextInput
                 value={arama}

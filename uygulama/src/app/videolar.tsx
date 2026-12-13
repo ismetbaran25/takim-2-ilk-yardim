@@ -1,19 +1,22 @@
 // src/app/videolar.tsx
 // Takımın YouTube Shorts videoları. Videoya dokununca YouTube'da açılır.
+// Yalnızca 🌐 ile seçilen dildeki videolar listelenir (src/data/videolar.ts → dil).
 import { Image, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Belir, Ekran, Etiket, GradientDugme, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
-import { KANAL_URL, kapakGorseli, videolar, type Video } from '@/data/videolar';
+import { izlemeAdresi, KANAL_URL, kapakGorseli, videoDili, videolar, type Video } from '@/data/videolar';
 import { useTheme } from '@/hooks/use-theme';
-import { useCeviri } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
 function VideoKarti({ video }: { video: Video }) {
   const t = useTheme();
   const c = useCeviri();
-  const kapak = video.url ? kapakGorseli(video.url) : null;
+  const kapak = kapakGorseli(video.url);
+  // Güvenlik: asıl link değil, doğrulanmış kimlikten kurulan YouTube adresi açılır.
+  const adres = izlemeAdresi(video.url);
 
-  if (!video.url) {
+  if (!adres) {
     return (
       <View style={[styles.kart, styles.yakinda, { borderColor: t.primaryBorder, backgroundColor: t.primarySoft }]}>
         <ThemedText style={styles.yakindaIkon}>🎬</ThemedText>
@@ -26,7 +29,7 @@ function VideoKarti({ video }: { video: Video }) {
 
   return (
     <Pressable
-      onPress={() => Linking.openURL(video.url)}
+      onPress={() => Linking.openURL(adres)}
       accessibilityRole="link"
       accessibilityLabel={c("{b} videosunu YouTube'da aç", { b: video.baslik })}
       style={({ pressed }) => [
@@ -62,6 +65,9 @@ function VideoKarti({ video }: { video: Video }) {
 export default function Videolar() {
   const t = useTheme();
   const c = useCeviri();
+  // Yalnızca 🌐 ile seçilen dildeki videolar.
+  const { dil } = useAyarlar();
+  const liste = videolar.filter((v) => videoDili(v) === dil);
   return (
     <Ekran>
       <Belir>
@@ -75,7 +81,10 @@ export default function Videolar() {
       </Belir>
 
       <View style={styles.izgara}>
-        {videolar.map((v, i) => (
+        {liste.length === 0 && (
+          <ThemedText style={[styles.ustAciklama, { color: t.textSecondary }]}>{c('Bu dilde henüz video yok')}</ThemedText>
+        )}
+        {liste.map((v, i) => (
           <View key={v.baslik} style={styles.hucre}>
             <Belir sira={i + 1}>
               <VideoKarti video={v} />
@@ -84,7 +93,7 @@ export default function Videolar() {
         ))}
       </View>
 
-      <Belir sira={4}>
+      <Belir sira={liste.length + 1}>
         <GradientDugme onPress={() => Linking.openURL(KANAL_URL)}>
           <ThemedText style={[styles.kanalMetin, { color: t.onPrimary }]}>{c('📺  YouTube kanalımıza gidin')}</ThemedText>
         </GradientDugme>

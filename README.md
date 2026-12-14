@@ -65,7 +65,7 @@ takim-2-ilk-yardim/
 ├── uygulama/                 Expo (SDK 58) uygulaması, web çıktısı "server" modunda
 │   └── src/
 │       ├── app/              Ekranlar (Expo Router; her dosya bir sayfa)
-│       │   └── api/sor+api.ts  Sunucu tarafı API route → Gemini
+│       │   └── api/          Backend: sor+api.ts (soru → Gemini), canta+api.ts (çanta fotoğrafı)
 │       ├── ai/skill.ts       Gemini'ye giden talimat (SKILL.md gövdesi)
 │       ├── data/veri.json    İlk yardım kartları, sağlık birimi, duyurular (sentetik)
 │       └── components/       Ortak bileşenler (ör. sağlık uyarısı)
@@ -75,7 +75,31 @@ takim-2-ilk-yardim/
 └── CHANGELOG.md
 ```
 
-Uygulama AI'a doğrudan bağlanmaz: istek `/api/sor` route'una gider, route talimatı ve uygulamanın verisini soruyla birlikte Gemini'ye gönderir. API anahtarı yalnızca `.env` dosyasında ve EAS gizli değişkeninde durur.
+### Frontend ve backend
+
+| | Frontend (ön yüz) | Backend (arka yüz) |
+| --- | --- | --- |
+| **Ne yapar** | Kullanıcının gördüğü ekranlar: kartlar, Soru Sor, Sağlık Birimi, Reels, Ayarlar | Soruyu alır, kartları ve SKILL kurallarını ekleyip Gemini'ye sorar, cevabı döndürür |
+| **Nerede çalışır** | Telefonda (Android APK) ve tarayıcıda | Sunucuda (EAS Hosting) |
+| **Kod** | `uygulama/src/app/` (API hariç), `components/`, `data/` | `uygulama/src/app/api/sor+api.ts`, `canta+api.ts`, `uygulama/src/ai/skill.ts` |
+| **Teknoloji** | Expo (React Native), Expo Router; tek kodla web ve Android | Expo API Routes, Google GenAI SDK (`gemini-3.5-flash-lite`) |
+| **Sorumlu** | Sude (ekranlar), Feyza (kart içeriği) | İsmet (kurulum, yayın), Serhat (AI ve SKILL) |
+
+```
+ 📱 Telefon / tarayıcı (FRONTEND)
+     │  1. Kullanıcı soruyu yazar → "Gönder"
+     ▼
+ ☁️ /api/sor (BACKEND, EAS Hosting)
+     │  2. Kartları (veri.json) ve SKILL kurallarını soruya ekler
+     │  3. Gizli API anahtarıyla Gemini'ye gönderir
+     ▼
+ 🤖 Gemini
+     │  4. Cevap
+     ▼
+ ☁️ /api/sor → 📱 Cevap ekranda gösterilir
+```
+
+**Neden ayrı?** Uygulama AI'a doğrudan bağlanmaz. API anahtarı telefona hiç inmez; yalnızca sunucuda, `.env` dosyasında ve EAS gizli değişkeninde durur. Anahtar frontend'de olsaydı uygulamayı açan herkes onu görebilirdi. Tanıtım sayfası (GitHub Pages) ayrı, yalnızca frontend'den oluşan statik bir sitedir.
 
 ## AI bileşenleri (Gemini, Agent Skill, EmbeddingGemma 2)
 

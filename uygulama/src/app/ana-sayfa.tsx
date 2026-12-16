@@ -19,6 +19,7 @@ const ONE_CIKANLAR: Bolum[] = [
 ];
 const KLASOR: Bolum[] = [
   { href: '/cards', ikon: '🩹', baslik: 'Kartlar', aciklama: 'İlk yardım kartları' },
+  { href: '/oyunlar', ikon: '🎮', baslik: 'Oyunlar', aciklama: 'Oynayarak ilk yardım öğren' },
   { href: '/reels', ikon: '📱', baslik: 'Reels', aciklama: 'Kaydırarak izlenen kısa videolar' },
   { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün' },
   { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları' },

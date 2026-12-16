@@ -404,7 +404,7 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Dil / Language', 'Language / Dil', 'Sprache / Dil', 'Язык / Dil'],
   ['Uygulamanın dilini seçin. Seçim hemen uygulanır.', 'Choose the app language. It applies immediately.', 'Wählen Sie die App-Sprache. Die Auswahl gilt sofort.', 'Выберите язык приложения. Выбор применяется сразу.'],
   ['İlk yardım kartları bu dilde otomatik çeviriyle gösterilir; Türkçe asıl geçerlidir. Ağrı önerileri ve duyurular şimdilik Türkçe görünür.', 'First aid cards are shown in this language as an automatic translation; the Turkish original is authoritative. Pain advice and announcements are shown in Turkish for now.', 'Erste-Hilfe-Karten werden in dieser Sprache als automatische Übersetzung angezeigt; maßgeblich ist das türkische Original. Schmerztipps und Mitteilungen erscheinen vorerst auf Türkisch.', 'Карточки первой помощи показываются на этом языке в автоматическом переводе; действительным является турецкий оригинал. Советы при боли и объявления пока показываются на турецком.'],
-  // Oyunlar: hikâye, karne, rozetler, sahne anlatımı (otomatik çeviri, kontrol edilmedi)
+  // Oyunlar: hikâye, karne, rozetler, sahne anlatımı, günün ipucu (otomatik çeviri, kontrol edilmedi)
   ['⚠️  Bu turda dikkat etmen gerekenler', '⚠️  What to watch out for from this round', '⚠️  Darauf solltest du nach dieser Runde achten', '⚠️  На что обратить внимание после этого раунда'],
   ['Oyun metinleri otomatik çevrildi ve henüz kontrol edilmedi; Türkçesi asıl geçerlidir.', 'The game texts were translated automatically and have not been checked yet; the Turkish original is authoritative.', 'Die Spieltexte wurden automatisch übersetzt und noch nicht geprüft; maßgeblich ist das türkische Original.', 'Тексты игр переведены автоматически и ещё не проверены; действительным является турецкий оригинал.'],
   ['🎬  Sahnede: ', '🎬  In the scene: ', '🎬  In der Szene: ', '🎬  На сцене: '],
@@ -440,6 +440,8 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Tümünü göster ({n})', 'Show all ({n})', 'Alle anzeigen ({n})', 'Показать все ({n})'],
   ['🧹  Listeyi temizle', '🧹  Clear the list', '🧹  Liste leeren', '🧹  Очистить список'],
   ['Rozetler ve hatalar yalnızca bu cihazda saklanır.', 'Badges and mistakes are stored only on this device.', 'Abzeichen und Fehler werden nur auf diesem Gerät gespeichert.', 'Значки и ошибки хранятся только на этом устройстве.'],
+  ['💡  Günün ipucu', '💡  Tip of the day', '💡  Tipp des Tages', '💡  Совет дня'],
+  ['Kartın tamamını oku ›', 'Read the whole card ›', 'Ganze Karte lesen ›', 'Читать всю карточку ›'],
   ['Rozetler ve hatalar ›', 'Badges and mistakes ›', 'Abzeichen und Fehler ›', 'Значки и ошибки ›'],
   ['Başının altında bir mont var.', 'There is a jacket under their head.', 'Unter dem Kopf liegt eine Jacke.', 'Под головой лежит куртка.'],
   ['Etrafına kalabalık toplanmış.', 'A crowd has gathered around.', 'Eine Menge hat sich versammelt.', 'Вокруг собралась толпа.'],

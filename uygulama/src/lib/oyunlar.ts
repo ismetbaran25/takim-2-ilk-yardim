@@ -5,7 +5,10 @@
 // Olumlu hâle getirme yalnızca güvenli cümlelerde yapılır (tek fiil, virgül/"ya da"/"hiç" yok); şüpheli cümle oyuna girmez.
 // Böylece oyunlarda kartlarda olmayan hiçbir tıbbi bilgi yer almaz.
 import { kartlar } from '@/data/kartlar';
+import { oyunMetni, oyunMetniVar } from '@/data/oyunCevirileri';
 import { OYUN_SENARYOLARI } from '@/data/oyunSenaryolari';
+import type { Dil } from '@/i18n/diller';
+import { kartAdi, kartAdimlari, kartCumlesiniCevir } from '@/lib/kartHizalama';
 
 /** Yanlış cevapta gösterilen açıklama da karttan gelir: kartın asıl cümlesi ve doğru adımlar. */
 type KartBilgisi = {
@@ -108,6 +111,46 @@ export function vakaSorulari(): VakaSorusu[] {
       },
     ];
   });
+}
+
+// ---------------- Seçilen dilde gösterme ----------------
+// Sorular Türkçe üretilir ve hatalar Türkçe kaydedilir; ekranda seçilen dile çevrilir:
+// - kartın kendi cümleleri (adımlar, "Ne yapılmaz" cümleleri, kart adı) kartın çevirisinden (src/lib/kartHizalama.ts),
+// - sahneler ve "yapılmaz" cümlelerinin olumlu hâlleri src/data/oyunCevirileri.ts'ten.
+
+const karttaki = (kartId: string, tr: string, dil: Dil) => kartCumlesiniCevir(kartId, tr, dil) ?? tr;
+
+function bilgiyiCevir<T extends KartBilgisi>(b: T, dil: Dil): T {
+  const adimlar = kartAdimlari(b.kartId, dil);
+  return {
+    ...b,
+    kartAdi: kartAdi(b.kartId, dil) || b.kartAdi,
+    senaryo: oyunMetniVar(b.senaryo, dil) ? oyunMetni(b.senaryo, dil) : kartAdi(b.kartId, dil) || b.senaryo,
+    adimlar: adimlar.length === b.adimlar.length ? adimlar : b.adimlar,
+  };
+}
+
+/** "Yapılır mı?" ifadesinin seçilen dildeki hâli. */
+export function ifadeyiCevir(f: Ifade, dil: Dil): Ifade {
+  if (dil === 'tr') return f;
+  return {
+    ...bilgiyiCevir(f, dil),
+    metin: f.yapilir ? karttaki(f.kartId, f.metin, dil) : oyunMetni(f.metin, dil),
+    kaynak: f.kaynak ? karttaki(f.kartId, f.kaynak, dil) : undefined,
+  };
+}
+
+/** "Sen olsan ne yapardın?" sorusunun seçilen dildeki hâli (seçeneklerin sırası değişmez). */
+export function vakayiCevir(v: VakaSorusu, dil: Dil): VakaSorusu {
+  if (dil === 'tr') return v;
+  return {
+    ...bilgiyiCevir(v, dil),
+    secenekler: v.secenekler.map((s) => ({
+      ...s,
+      metin: s.kaynak ? oyunMetni(s.metin, dil) : karttaki(v.kartId, s.metin, dil),
+      kaynak: s.kaynak ? karttaki(v.kartId, s.kaynak, dil) : undefined,
+    })),
+  };
 }
 
 /** Diziyi karıştırır (yeni dizi döner). Yalnızca olay işleyicilerinde/sayfa açıldıktan sonra çağrılır. */

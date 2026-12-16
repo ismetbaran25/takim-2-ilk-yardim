@@ -19,13 +19,39 @@ const ONE_CIKANLAR: Bolum[] = [
 ];
 const KLASOR: Bolum[] = [
   { href: '/cards', ikon: '🩹', baslik: 'Kartlar', aciklama: 'İlk yardım kartları' },
-  { href: '/oyunlar', ikon: '🎮', baslik: 'Oyunlar', aciklama: 'Oynayarak ilk yardım öğren' },
   { href: '/reels', ikon: '📱', baslik: 'Reels', aciklama: 'Kaydırarak izlenen kısa videolar' },
   { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün' },
   { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları' },
   { href: '/videolar', ikon: '🎬', baslik: 'Videolar', aciklama: 'YouTube Shorts videolarımız' },
   { href: '/ayarlar', ikon: '⚙️', baslik: 'Ayarlar', aciklama: 'Büyük yazı ve koyu mod' },
 ];
+
+// Hızlı erişimin altındaki "Oyunlar" bölümü: her oyun ayrı kutu, dokununca o oyun açık gelir.
+const OYUNLAR: Bolum[] = [
+  { href: '/oyunlar?oyun=yapilir', ikon: '✅', baslik: 'Yapılır mı?', aciklama: 'Doğru mu, yanlış mı; seriyi yakala' },
+  { href: '/oyunlar?oyun=vaka', ikon: '🧠', baslik: 'Sen olsan?', aciklama: 'Durumu oku, doğru davranışı seç' },
+  { href: '/oyunlar?oyun=hikaye', ikon: '🎭', baslik: 'Hikâye oyunu', aciklama: '5 hikâye: sahne sahne karar ver' },
+];
+
+function OyunKutusu({ href, ikon, baslik, aciklama }: Bolum) {
+  const t = useTheme();
+  const c = useCeviri();
+  return (
+    <Link href={href} asChild>
+      <PanelDugme style={styles.oyunKutu} accessibilityLabel={c(baslik)} accessibilityHint={c(aciklama)}>
+        <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
+          <ThemedText style={styles.ikon}>{ikon}</ThemedText>
+        </View>
+        <ThemedText style={styles.oyunBaslik} numberOfLines={1}>
+          {c(baslik)}
+        </ThemedText>
+        <ThemedText style={[styles.oyunAciklama, { color: t.textSecondary }]} numberOfLines={2}>
+          {c(aciklama)}
+        </ThemedText>
+      </PanelDugme>
+    </Link>
+  );
+}
 
 // Hızlı erişim kutusu; açıklama ekran okuyucuya ipucu olarak verilir.
 function MenuKarti({ href, ikon, baslik, aciklama, genislik }: Bolum & { genislik: ViewStyle }) {
@@ -143,6 +169,24 @@ export default function AnaSayfa() {
         </Belir>
       )}
 
+      <Belir sira={4}>
+        <View style={styles.oyunBaslikSatir}>
+          <BolumBasligi>{c('Oyunlar')}</BolumBasligi>
+          <Link href="/oyunlar" asChild>
+            <Pressable accessibilityRole="link">
+              <ThemedText style={[styles.tumu, { color: t.primaryText }]}>{c('Rozetler ve hatalar ›')}</ThemedText>
+            </Pressable>
+          </Link>
+        </View>
+      </Belir>
+      <Belir sira={5}>
+        <View style={styles.hizliIzgara}>
+          {OYUNLAR.map((o) => (
+            <OyunKutusu key={o.baslik} {...o} />
+          ))}
+        </View>
+      </Belir>
+
       <Belir sira={7}>
         <BolumBasligi>{c('Sağlık birimi')}</BolumBasligi>
       </Belir>
@@ -205,6 +249,11 @@ export default function AnaSayfa() {
 }
 
 const styles = StyleSheet.create({
+  oyunBaslikSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  tumu: { fontSize: 14, fontWeight: '700' },
+  oyunKutu: { flexBasis: '30%', flexGrow: 1, minWidth: 96, padding: 12, gap: 6, borderRadius: 18, alignItems: 'flex-start' },
+  oyunBaslik: { fontSize: 15, fontWeight: '800' },
+  oyunAciklama: { fontSize: 12.5, lineHeight: 17 },
   flex: { flex: 1 },
   hero: { borderRadius: 24, padding: 22, gap: 12 },
   heroUst: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },

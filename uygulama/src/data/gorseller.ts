@@ -1,7 +1,8 @@
 // src/data/gorseller.ts
 // Oyunlardaki sorularda gösterilen eğitici görseller (kart sayfalarında gösterilmez).
 // Her görsel bir kartın bir adımına bağlıdır; o kartın sorusu cevaplanınca görünür.
-// Hepsi Wikimedia Commons'tan, serbest lisanslı (CC0 / kamu malı); lisans ve kaynak sayfası her görselin yanında.
+// Hepsi Wikimedia Commons'tan, serbest lisanslı: ikisi kamu malı, biri CC0, biri (oto-enjektör) CC BY-SA 4.0;
+// lisans, yazar ve kaynak sayfası her görselin yanında.
 // Görsel yalnızca adımı canlandırır; geçerli olan kartın yazısıdır. Feyza'nın onayı bekleniyor.
 //
 // Yeni görsel eklemek için: dosyayı assets/images/ilk-yardim/ klasörüne koy, aşağıya bir satır ekle.

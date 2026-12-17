@@ -105,7 +105,12 @@ export default function KartListesi() {
           return (
             <Belir sira={index}>
               <Link href={{ pathname: '/cards/[id]', params: { id: String(item.id) } }} asChild>
-                <PanelDugme style={StyleSheet.flatten([styles.card, ciddi && { borderColor: t.primary, borderWidth: 1.5 }])}>
+                {/* Ciddi vakalar: solda kalın kırmızı şerit ve açık kırmızı zemin, listede ilk bakışta ayrılsın. */}
+                <PanelDugme
+                  style={StyleSheet.flatten([
+                    styles.card,
+                    ciddi && { borderColor: t.primary, borderWidth: 1.5, borderLeftWidth: 7, backgroundColor: t.dangerSoft },
+                  ])}>
                   <View
                     style={[
                       styles.rozet,

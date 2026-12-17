@@ -98,28 +98,37 @@ export function GradientDugme({
   );
 }
 
-/** İlk yardım işareti: kırmızı kare içinde beyaz artı. */
+/**
+ * Uygulamanın logosu: kırmızı kare içinde beyaz hilal.
+ * Kızılay amblemi (beyaz zemin üstünde kırmızı hilal) korunan bir işaret olduğu için logo hiçbir zaman
+ * beyaz zemin üstünde kırmızı hilal olarak çizilmez; hilal her zaman beyazdır.
+ * Uygulama ikonları aynı geometriyle üretildi (assets/images, assets/expo.icon).
+ */
 export function IlkYardimIsareti({ boyut = 72, ters = false }: { boyut?: number; ters?: boolean }) {
   const t = useTheme();
-  // ters: beyaz kare içinde kırmızı artı (kırmızı zemin üzerinde kullanmak için)
-  const zemin = ters ? t.onPrimary : t.primary;
-  const isaret = ters ? t.primary : t.onPrimary;
-  const kalinlik = boyut * 0.2;
-  const uzunluk = boyut * 0.58;
+  // ters: kırmızı zemin üzerinde kullanmak için daha koyu kırmızı rozet + ince beyaz çerçeve.
+  const zemin = ters ? '#991B1B' : t.primary;
+  const B = boyut;
+  const daire = (cx: number, cy: number, r: number, renk: string) => (
+    <View style={{ position: 'absolute', left: (cx - r) * B, top: (cy - r) * B, width: 2 * r * B, height: 2 * r * B, borderRadius: r * B, backgroundColor: renk }} />
+  );
   return (
     <View
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel="Kampüs Sağlık Asistanı"
       style={{
-        width: boyut,
-        height: boyut,
-        borderRadius: boyut * 0.28,
+        width: B,
+        height: B,
+        borderRadius: B * 0.28,
         backgroundColor: zemin,
-        backgroundImage: ters ? undefined : t.gradient,
+        borderWidth: ters ? 1.5 : 0,
+        borderColor: 'rgba(255,255,255,0.55)',
         boxShadow: ters ? undefined : t.buttonShadow,
-        alignItems: 'center',
-        justifyContent: 'center',
+        overflow: 'hidden',
       }}>
-      <View style={{ position: 'absolute', width: uzunluk, height: kalinlik, borderRadius: 3, backgroundColor: isaret }} />
-      <View style={{ position: 'absolute', width: kalinlik, height: uzunluk, borderRadius: 3, backgroundColor: isaret }} />
+      {daire(0.5, 0.5, 0.31, '#FFFFFF')}
+      {daire(0.625, 0.455, 0.255, zemin)}
     </View>
   );
 }

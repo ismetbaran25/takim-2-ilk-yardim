@@ -2,7 +2,9 @@ import { Link, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import { BolumBasligi, Belir, Ekran, IlkYardimIsareti, PanelDugme } from '@/components/arayuz';
+import AcilSerit from '@/components/AcilSerit';
 import BirimDurumu from '@/components/BirimDurumu';
+import GununIpucu from '@/components/GununIpucu';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
@@ -23,7 +25,6 @@ const KLASOR: Bolum[] = [
   { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün' },
   { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları' },
   { href: '/videolar', ikon: '🎬', baslik: 'Videolar', aciklama: 'YouTube Shorts videolarımız' },
-  { href: '/ayarlar', ikon: '⚙️', baslik: 'Ayarlar', aciklama: 'Büyük yazı ve koyu mod' },
 ];
 
 // Hızlı erişimin altındaki "Oyunlar" bölümü: her oyun ayrı kutu, dokununca o oyun açık gelir.
@@ -115,6 +116,11 @@ export default function AnaSayfa() {
   const [klasorAcik, setKlasorAcik] = useState(false);
   return (
     <Ekran>
+      {/* Her zaman en üstte: 112 şeridi (aramadan önce onay ister) */}
+      <Belir>
+        <AcilSerit />
+      </Belir>
+
       {/* Kırmızı giriş bloğu */}
       <Belir>
         <View style={[styles.hero, { backgroundColor: t.primary, backgroundImage: t.gradient, boxShadow: t.heroShadow }]}>
@@ -142,6 +148,10 @@ export default function AnaSayfa() {
             </Pressable>
           </Link>
         </View>
+      </Belir>
+
+      <Belir sira={1}>
+        <GununIpucu />
       </Belir>
 
       <Belir sira={2}>

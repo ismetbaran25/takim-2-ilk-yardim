@@ -26,36 +26,6 @@ export const sesHiziniAyarla = (h: number) => {
   hiz = h;
 };
 
-/**
- * Metni seçili dilde (ya da verilen dilde) okur. Parçalar sırayla okunur (uzun metinler tarayıcıda yarıda kesilmesin diye).
- * @param bitince Okuma bitince ya da durdurulunca çağrılır (ör. "Durdur" düğmesini geri "Sesli oku" yapmak için).
- * @param dil Okuma dili; verilmezse uygulamanın seçili dili. Ör. asistanın Türkçe gelen yanıtı Türkçe sesle okunur.
- */
-export function konus(parcalar: string | string[], bitince?: () => void, dil: Dil = gecerliDiliAl()) {
-  if (!okumaDestegi()) return;
-  const s = window.speechSynthesis;
-  s.cancel();
-  const kod = DILLER.find((d) => d.id === dil)?.konusma ?? 'tr-TR';
-  const ses = s.getVoices().find((v) => v.lang.toLowerCase().startsWith(dil));
-  let son: SpeechSynthesisUtterance | null = null;
-  for (const p of Array.isArray(parcalar) ? parcalar : [parcalar]) {
-    const metin = temizle(p);
-    if (!metin) continue;
-    const u = new SpeechSynthesisUtterance(metin);
-    u.lang = kod;
-    if (ses) u.voice = ses;
-    u.rate = hiz;
-    s.speak(u);
-    son = u;
-  }
-  if (bitince) {
-    if (son) {
-      son.onend = bitince;
-      son.onerror = bitince;
-    } else bitince();
-  }
-}
-
 /** Uzun metni cümlelere böler (konus ile parça parça okunsun diye). */
 export const cumlelereBol = (metin: string) =>
   metin
@@ -64,7 +34,71 @@ export const cumlelereBol = (metin: string) =>
     .map((p) => p.trim())
     .filter(Boolean);
 
+/** Bir parça hâlâ çok uzunsa (ör. noktasız uzun adım) virgül ve boşluklardan ~180 harflik parçalara böler. */
+function kisalt(metin: string, sinir = 180): string[] {
+  if (metin.length <= sinir) return [metin];
+  const sonuc: string[] = [];
+  let kalan = metin;
+  while (kalan.length > sinir) {
+    let kes = Math.max(kalan.lastIndexOf(', ', sinir), kalan.lastIndexOf('; ', sinir), kalan.lastIndexOf(': ', sinir));
+    if (kes < sinir / 3) kes = kalan.lastIndexOf(' ', sinir);
+    if (kes <= 0) kes = sinir;
+    sonuc.push(kalan.slice(0, kes + 1).trim());
+    kalan = kalan.slice(kes + 1).trim();
+  }
+  if (kalan) sonuc.push(kalan);
+  return sonuc;
+}
+
+// Okuma zinciri. Parçalar tarayıcıya tek seferde verilmez: biri bitince sıradaki başlatılır.
+// Neden: Chrome ~15 sn'yi geçen parçada sessizce kesilip tüm sırayı düşürüyor; Safari de sıradaki parçalar
+// bellekten silinince okumayı yarıda bırakıyor. Okunan parça `tutulan`da tutulur ki silinmesin.
+let kusak = 0;
+const tutulan: { u: SpeechSynthesisUtterance | null } = { u: null };
+
+/**
+ * Metni seçili dilde (ya da verilen dilde) okur. Parçalar sırayla, biri bitince öteki okunur;
+ * uzun parçalar cümlelere bölünür (uzun metinler tarayıcıda yarıda kesilmesin diye).
+ * @param bitince Okuma bitince ya da durdurulunca çağrılır (ör. "Durdur" düğmesini geri "Sesli oku" yapmak için).
+ * @param dil Okuma dili; verilmezse uygulamanın seçili dili. Ör. asistanın Türkçe gelen yanıtı Türkçe sesle okunur.
+ */
+export function konus(parcalar: string | string[], bitince?: () => void, dil: Dil = gecerliDiliAl()) {
+  if (!okumaDestegi()) return;
+  const s = window.speechSynthesis;
+  const benim = ++kusak;
+  s.cancel();
+  const kod = DILLER.find((d) => d.id === dil)?.konusma ?? 'tr-TR';
+  const ses = s.getVoices().find((v) => v.lang.toLowerCase().startsWith(dil));
+  const kuyruk = (Array.isArray(parcalar) ? parcalar : [parcalar])
+    .flatMap((p) => cumlelereBol(temizle(p)))
+    .flatMap((p) => kisalt(p));
+  let i = 0;
+  let bitti = false;
+  const bitir = () => {
+    if (bitti) return;
+    bitti = true;
+    bitince?.();
+  };
+
+  function sirdaki() {
+    if (benim !== kusak) return bitir(); // araya yeni okuma ya da Dur girdi
+    if (i >= kuyruk.length) return bitir();
+    const u = new SpeechSynthesisUtterance(kuyruk[i++]);
+    u.lang = kod;
+    if (ses) u.voice = ses;
+    u.rate = hiz;
+    u.onend = sirdaki;
+    u.onerror = (e) => (e.error === 'interrupted' || e.error === 'canceled' ? bitir() : sirdaki());
+    tutulan.u = u;
+    s.speak(u);
+  }
+  // cancel()'dan hemen sonra verilen ilk parçayı bazı tarayıcılar yutuyor; kısa bir bekleme bunu önler.
+  setTimeout(sirdaki, 60);
+}
+
 export function sustur() {
+  kusak++;
+  tutulan.u = null;
   if (okumaDestegi()) window.speechSynthesis.cancel();
 }
 

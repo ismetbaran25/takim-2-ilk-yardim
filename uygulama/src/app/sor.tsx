@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   mikrofon: { position: 'absolute', right: 10, bottom: 10 },
   dikteDurum: { fontSize: 13, fontWeight: '600', marginTop: -4 },
   ornekler: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  ornek: { borderRadius: 999, borderWidth: 1, paddingVertical: 6, paddingHorizontal: 12 },
+  ornek: { maxWidth: '100%', borderRadius: 999, borderWidth: 1, paddingVertical: 6, paddingHorizontal: 12 },
   ornekMetin: { fontSize: 13, fontWeight: '600' },
   dugmeMetin: { fontSize: 16, fontWeight: '700' },
   ipucu: { fontSize: 12.5, textAlign: 'center', marginTop: -4 },

@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
   bolumBaslik: { fontSize: 17, fontWeight: '800' },
   kucuk: { fontSize: 13, fontWeight: '700' },
   rozetler: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  rozet: { width: '31%', minWidth: 96, flexGrow: 1, borderWidth: 1.5, borderRadius: 14, padding: 10, alignItems: 'center', gap: 2 },
+  rozet: { width: '46%', minWidth: 130, flexGrow: 1, borderWidth: 1.5, borderRadius: 14, padding: 10, alignItems: 'center', gap: 2 },
   rozetIkon: { fontSize: 28, lineHeight: 34 },
   soluk: { opacity: 0.7 },
   rozetAd: { fontSize: 13.5, lineHeight: 18, fontWeight: '800', textAlign: 'center' },

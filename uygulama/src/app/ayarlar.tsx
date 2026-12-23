@@ -14,9 +14,9 @@ const BEYAZ_TOPUZ = { thumbColor: '#FFFFFF', ...(Platform.OS === 'web' ? { activ
 
 export default function Ayarlar() {
   const t = useTheme();
-  const { secim, sec, koyu, koyuSec, dil, sesHizi, sesHiziSec } = useAyarlar();
+  const { secim, sec, koyu, koyuSec, sesHizi, sesHiziSec } = useAyarlar();
   // Sesli rehber yalnızca Türkçede ve web'de çalışır; ses hızı ayarı da yalnızca orada görünür.
-  const sesliRehberVar = Platform.OS === 'web' && dil === 'tr';
+  const sesliRehberVar = Platform.OS === 'web';
   const c = useCeviri();
   const buyukAcik = secim !== 'normal';
 
@@ -144,11 +144,11 @@ export default function Ayarlar() {
       {sesliRehberVar && (
         <>
           <Belir sira={6}>
-            <BolumBasligi>🔊 Sesli rehber ses hızı</BolumBasligi>
+            <BolumBasligi>{c('🔊 Sesli rehber ses hızı')}</BolumBasligi>
           </Belir>
           <Belir sira={6}>
             <ThemedText style={[styles.anahtarAlt, { color: t.textSecondary }]}>
-              Üst çubuktaki 🔈 düğmesiyle açılan sesli rehberin okuma hızı. Bir hıza dokununca o hızla örnek okunur.
+              {c('Üst çubuktaki 🔈 düğmesiyle açılan sesli rehberin okuma hızı. Bir hıza dokununca o hızla örnek okunur.')}
             </ThemedText>
           </Belir>
           <Belir sira={7}>
@@ -160,11 +160,12 @@ export default function Ayarlar() {
                     key={h.id}
                     onPress={() => {
                       sesHiziSec(h.id);
-                      konus(`Ses hızı: ${h.ad}. Kişiyi oturtun ve başını hafifçe öne eğin.`);
+                      // Örnek cümle Önizleme'deki burun kanaması kartı cümlesi (çevirisi sözlükte var).
+                      konus(`${c('Ses hızı: {ad}', { ad: c(h.ad) })}. ${c('Kişiyi oturtun, başını hafifçe öne eğin ve burnun yumuşak kısmını 10 dakika sıkın.')}`);
                     }}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: secili }}
-                    accessibilityLabel={`Ses hızı: ${h.ad}`}
+                    accessibilityLabel={c('Ses hızı: {ad}', { ad: c(h.ad) })}
                     style={({ pressed }) => [
                       styles.secenek,
                       {
@@ -176,7 +177,7 @@ export default function Ayarlar() {
                     <ThemedText sabitBoyut style={[styles.hizIkon, { color: secili ? t.onPrimary : t.text }]}>
                       {h.hiz}×
                     </ThemedText>
-                    <ThemedText style={[styles.secenekAd, { color: secili ? t.onPrimary : t.text }]}>{h.ad}</ThemedText>
+                    <ThemedText style={[styles.secenekAd, { color: secili ? t.onPrimary : t.text }]}>{c(h.ad)}</ThemedText>
                   </Pressable>
                 );
               })}

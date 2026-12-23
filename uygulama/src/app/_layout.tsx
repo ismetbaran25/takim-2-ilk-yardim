@@ -5,7 +5,7 @@
 import { DarkTheme, DefaultTheme, Link, Stack, ThemeProvider, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Platform, Pressable, Text, View } from 'react-native';
-import SesliRehber, { REHBER_ACILIS } from '@/components/SesliRehber';
+import SesliRehber, { rehberAcilisi } from '@/components/SesliRehber';
 import { useTheme } from '@/hooks/use-theme';
 import { AyarlarSaglayici, useAyarlar, useCeviri, useKoyuMod, useYaziOlcegi } from '@/lib/ayarlar';
 import { konus } from '@/lib/sesliOkuma';
@@ -40,19 +40,21 @@ function GeriDugmesi() {
   );
 }
 
-// 🔊 Sesli rehber düğmesi (görme engelliler için; yalnızca Türkçe, web). Açınca ekran sesli okunur (src/components/SesliRehber.tsx).
+// 🔊 Sesli rehber düğmesi (görme engelliler için; web, her dilde). Açınca ekran seçili dilde sesli okunur
+// (src/components/SesliRehber.tsx). Sesli komutlar yalnızca Türkçede.
 function SesliRehberDugmesi() {
   const { dil, sesli, sesliSec } = useAyarlar();
-  if (Platform.OS !== 'web' || dil !== 'tr') return null;
+  const c = useCeviri();
+  if (Platform.OS !== 'web') return null;
   return (
     <Pressable
       onPress={() => {
         sesliSec(!sesli);
-        konus(sesli ? 'Sesli rehber kapatıldı.' : REHBER_ACILIS);
+        konus(sesli ? c('Sesli rehber kapatıldı.') : rehberAcilisi(dil));
       }}
       accessibilityRole="switch"
       accessibilityState={{ checked: sesli }}
-      accessibilityLabel="Sesli rehber, görme engelliler için"
+      accessibilityLabel={c('Sesli rehber, görme engelliler için')}
       hitSlop={8}
       style={{
         paddingHorizontal: 8,

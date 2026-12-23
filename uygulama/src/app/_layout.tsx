@@ -2,10 +2,14 @@
 // Stack: her sayfa üstte başlık ve "geri" düğmesiyle açılır.
 // src/app içine eklenen her dosya (ör. kartlar.tsx) kendiliğinden bir sayfa olur.
 // Sayfa başlığını değiştirmek için aşağıya <Stack.Screen name="..." options={{ title: c('Başlık') }} /> ekleyin (c: çeviri, src/i18n).
+import { useContext } from 'react';
 import { DarkTheme, DefaultTheme, Link, Stack, ThemeProvider, useRouter } from 'expo-router';
+import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import { Platform, Pressable, Text, View } from 'react-native';
 import SesliRehber, { rehberAcilisi } from '@/components/SesliRehber';
+import { YaziTipiHazir } from '@/components/themed-text';
+import { BaslikYazisi } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { AyarlarSaglayici, useAyarlar, useCeviri, useKoyuMod, useYaziOlcegi } from '@/lib/ayarlar';
 import { konus } from '@/lib/sesliOkuma';
@@ -90,9 +94,16 @@ function UstDugmeler({ ayarlarDahil = true }: { ayarlarDahil?: boolean }) {
 }
 
 export default function RootLayout() {
+  // Tanıtım sitesiyle aynı başlık yazı tipi; yüklenene kadar sistem yazı tipi görünür (sayfa beklemez).
+  const [yaziTipi] = useFonts({
+    [BaslikYazisi.kalin]: require('../../assets/fonts/PlusJakartaSans-Bold.ttf'),
+    [BaslikYazisi.ekstra]: require('../../assets/fonts/PlusJakartaSans-ExtraBold.ttf'),
+  });
   return (
     <AyarlarSaglayici>
-      <Gezinti />
+      <YaziTipiHazir.Provider value={yaziTipi}>
+        <Gezinti />
+      </YaziTipiHazir.Provider>
     </AyarlarSaglayici>
   );
 }
@@ -102,6 +113,9 @@ function Gezinti() {
   const koyu = useKoyuMod();
   const t = useTheme();
   const c = useCeviri();
+  const { dil } = useAyarlar();
+  const hazir = useContext(YaziTipiHazir);
+  const baslikYazisi = hazir && dil !== 'ru' ? { fontFamily: BaslikYazisi.ekstra, fontWeight: 'normal' as const } : { fontWeight: '700' as const };
   return (
     <ThemeProvider value={koyu ? DarkTheme : DefaultTheme}>
       <StatusBar style="light" />
@@ -109,8 +123,12 @@ function Gezinti() {
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: t.header },
+            // Tanıtım sitesindeki gibi kırmızı geçişli üst çubuk, altında hafif kırmızı ışıltı.
+            headerBackground: () => (
+              <View style={{ flex: 1, backgroundColor: t.header, backgroundImage: t.headerGradient, boxShadow: t.buttonShadow }} />
+            ),
             headerTintColor: t.onPrimary,
-            headerTitleStyle: { color: t.onPrimary, fontWeight: '700', fontSize: Math.round(17 * olcek) },
+            headerTitleStyle: { color: t.onPrimary, ...baslikYazisi, fontSize: Math.round(17 * olcek) },
             headerRight: () => <UstDugmeler />,
             headerLeft: () => <GeriDugmesi />,
             headerBackVisible: false,

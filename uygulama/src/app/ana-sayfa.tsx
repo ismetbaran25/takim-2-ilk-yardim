@@ -9,13 +9,17 @@ import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
 import { birim, birimiAra, birimNumarasi } from '@/lib/birim';
-import { useCeviri } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
 
 /** renk: ikon kutusunun rengi (tanıtım sitesindeki gibi her bölümün kendi rengi var). */
 type Bolum = { href: Href; ikon: string; baslik: string; aciklama: string; renk: string };
 
-/** Kutunun üst köşesinden yayılan, bölüm renginde hafif zemin (yazının okunaklılığını bozmayacak kadar açık). */
-function renkliZemin(renk: string, guc: number): ViewStyle {
+/**
+ * Kutunun üst köşesinden yayılan, bölüm renginde hafif zemin (yazının okunaklılığını bozmayacak kadar açık).
+ * Yüksek kontrastta renk geçişi yapılmaz.
+ */
+function renkliZemin(renk: string, guc: number, kontrast: boolean): ViewStyle {
+  if (kontrast) return {};
   const alfa = Math.round(guc * 255)
     .toString(16)
     .padStart(2, '0');
@@ -24,11 +28,14 @@ function renkliZemin(renk: string, guc: number): ViewStyle {
 
 /** Bölümün renginde, hafif geçişli ikon kutusu. */
 function IkonKutu({ ikon, renk }: { ikon: string; renk: string }) {
+  const { kontrast } = useAyarlar();
   return (
     <View
       style={[
         styles.ikonKutu,
-        { backgroundColor: `${renk}2E`, backgroundImage: `linear-gradient(135deg, ${renk}59, ${renk}1A)`, borderColor: `${renk}73` },
+        kontrast
+          ? { backgroundColor: `${renk}2E`, borderColor: renk, borderWidth: 1.5 }
+          : { backgroundColor: `${renk}2E`, backgroundImage: `linear-gradient(135deg, ${renk}59, ${renk}1A)`, borderColor: `${renk}73` },
       ]}>
       <ThemedText style={styles.ikon}>{ikon}</ThemedText>
     </View>
@@ -47,6 +54,7 @@ const KLASOR: Bolum[] = [
   { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün', renk: '#0D9488' },
   { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları', renk: '#D97706' },
   { href: '/videolar', ikon: '🎬', baslik: 'Videolar', aciklama: 'YouTube Shorts videolarımız', renk: '#7C3AED' },
+  { href: '/sss', ikon: '❓', baslik: 'Sık sorulan sorular', aciklama: 'Uygulama hakkında merak edilenler', renk: '#0284C7' },
 ];
 
 // Hızlı erişimin altındaki "Oyunlar" bölümü: her oyun ayrı kutu, dokununca o oyun açık gelir.
@@ -59,10 +67,11 @@ const OYUNLAR: Bolum[] = [
 function OyunKutusu({ href, ikon, baslik, aciklama, renk }: Bolum) {
   const t = useTheme();
   const c = useCeviri();
+  const { kontrast } = useAyarlar();
   return (
     <Link href={href} asChild>
       <PanelDugme
-        style={StyleSheet.flatten([styles.oyunKutu, renkliZemin(renk, 0.18)])}
+        style={StyleSheet.flatten([styles.oyunKutu, renkliZemin(renk, 0.18, kontrast)])}
         accessibilityLabel={c(baslik)}
         accessibilityHint={c(aciklama)}>
         <IkonKutu ikon={ikon} renk={renk} />
@@ -80,10 +89,11 @@ function OyunKutusu({ href, ikon, baslik, aciklama, renk }: Bolum) {
 // Hızlı erişim kutusu; açıklama ekran okuyucuya ipucu olarak verilir.
 function MenuKarti({ href, ikon, baslik, aciklama, renk, genislik }: Bolum & { genislik: ViewStyle }) {
   const c = useCeviri();
+  const { kontrast } = useAyarlar();
   return (
     <Link href={href} asChild>
       <PanelDugme
-        style={StyleSheet.flatten([styles.menuKarti, genislik, renkliZemin(renk, 0.12)])}
+        style={StyleSheet.flatten([styles.menuKarti, genislik, renkliZemin(renk, 0.12, kontrast)])}
         accessibilityLabel={c(baslik)}
         accessibilityHint={c(aciklama)}>
         <IkonKutu ikon={ikon} renk={renk} />

@@ -3,6 +3,8 @@
 // - Yazı boyutu (yaşlılar ve görme zorluğu yaşayanlar için): ThemedText ve metin kutuları bu ölçekle çarpar.
 // - Koyu mod: useTheme() koyu paleti döndürür (src/constants/theme.ts → KoyuKirmizi).
 // - Dil: arayüz metinleri useCeviri() ile seçilen dile çevrilir (src/i18n).
+// - Yüksek kontrast: süssüz, keskin renkler (src/constants/theme.ts → KONTRAST).
+// - Okunaklı yazı: süslü başlık yazı tipi yerine sistem yazı tipi, harf aralığı biraz açık (ThemedText).
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { Platform } from 'react-native';
 import { DILLER, cevir, gecerliDiliAyarla, type Dil } from '@/i18n/diller';
@@ -21,6 +23,8 @@ const KOYU_ANAHTAR = 'kampus-saglik:koyu-mod';
 const DIL_ANAHTAR = 'kampus-saglik:dil';
 const SESLI_ANAHTAR = 'kampus-saglik:sesli-rehber';
 const HIZ_ANAHTAR = 'kampus-saglik:ses-hizi';
+const KONTRAST_ANAHTAR = 'kampus-saglik:yuksek-kontrast';
+const OKUNAKLI_ANAHTAR = 'kampus-saglik:okunakli-yazi';
 
 /** Sesli rehberin okuma hızları (Ayarlar ekranı). */
 export const SES_HIZLARI = [
@@ -53,6 +57,12 @@ type Deger = {
   sesliSec: (acik: boolean) => void;
   sesHizi: SesHizi;
   sesHiziSec: (h: SesHizi) => void;
+  /** Yüksek kontrast: düz zemin, koyu yazı, belirgin çerçeveler; ışıltı ve renk geçişi yok. */
+  kontrast: boolean;
+  kontrastSec: (acik: boolean) => void;
+  /** Okunaklı yazı: başlıklarda sistem yazı tipi, biraz açık harf aralığı. */
+  okunakli: boolean;
+  okunakliSec: (acik: boolean) => void;
 };
 
 const Baglam = createContext<Deger>({
@@ -67,6 +77,10 @@ const Baglam = createContext<Deger>({
   sesliSec: () => {},
   sesHizi: 'normal',
   sesHiziSec: () => {},
+  kontrast: false,
+  kontrastSec: () => {},
+  okunakli: false,
+  okunakliSec: () => {},
 });
 
 export function AyarlarSaglayici({ children }: { children: ReactNode }) {
@@ -75,6 +89,8 @@ export function AyarlarSaglayici({ children }: { children: ReactNode }) {
   const [dil, setDil] = useState<Dil>('tr');
   const [sesli, setSesli] = useState(false);
   const [sesHizi, setSesHizi] = useState<SesHizi>('normal');
+  const [kontrast, setKontrast] = useState(false);
+  const [okunakli, setOkunakli] = useState(false);
 
   // Kayıtlı seçim sayfa açıldıktan sonra okunur (web'de sunucu ve tarayıcı çıktısı aynı kalsın diye).
   useEffect(() => {
@@ -87,6 +103,8 @@ export function AyarlarSaglayici({ children }: { children: ReactNode }) {
       if (depo()?.getItem(SESLI_ANAHTAR) === '1') setSesli(true);
       const kayitliHiz = SES_HIZLARI.find((h) => h.id === depo()?.getItem(HIZ_ANAHTAR));
       if (kayitliHiz) sesHiziSec(kayitliHiz.id);
+      if (depo()?.getItem(KONTRAST_ANAHTAR) === '1') setKontrast(true);
+      if (depo()?.getItem(OKUNAKLI_ANAHTAR) === '1') setOkunakli(true);
     });
     return () => cancelAnimationFrame(id);
   }, []);
@@ -106,6 +124,16 @@ export function AyarlarSaglayici({ children }: { children: ReactNode }) {
     depo()?.setItem(SESLI_ANAHTAR, acik ? '1' : '0');
   }
 
+  function kontrastSec(acik: boolean) {
+    setKontrast(acik);
+    depo()?.setItem(KONTRAST_ANAHTAR, acik ? '1' : '0');
+  }
+
+  function okunakliSec(acik: boolean) {
+    setOkunakli(acik);
+    depo()?.setItem(OKUNAKLI_ANAHTAR, acik ? '1' : '0');
+  }
+
   function sesHiziSec(h: SesHizi) {
     setSesHizi(h);
     sesHiziniAyarla(SES_HIZLARI.find((s) => s.id === h)?.hiz ?? 1);
@@ -121,7 +149,26 @@ export function AyarlarSaglayici({ children }: { children: ReactNode }) {
 
   const olcek = YAZI_SECENEKLERI.find((s) => s.id === secim)?.olcek ?? 1;
   return (
-    <Baglam.Provider value={{ secim, olcek, sec, koyu, koyuSec, dil, dilSec, sesli, sesliSec, sesHizi, sesHiziSec }}>{children}</Baglam.Provider>
+    <Baglam.Provider
+      value={{
+        secim,
+        olcek,
+        sec,
+        koyu,
+        koyuSec,
+        dil,
+        dilSec,
+        sesli,
+        sesliSec,
+        sesHizi,
+        sesHiziSec,
+        kontrast,
+        kontrastSec,
+        okunakli,
+        okunakliSec,
+      }}>
+      {children}
+    </Baglam.Provider>
   );
 }
 

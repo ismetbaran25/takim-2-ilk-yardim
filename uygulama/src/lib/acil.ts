@@ -2,6 +2,7 @@
 // Çok ciddi vakaların algılanması ve onaylı 112 araması.
 // Algılama yalnızca kullanıcının yazdığı metne bakar; AI çıktısı hiçbir zaman bu fonksiyonlara verilmez.
 import { Linking } from 'react-native';
+import { ARAMA_MADDELERI } from '@/data/aramaRehberi';
 import { ciddiVakalar, type CiddiVaka } from '@/data/ciddiVakalar';
 import { c } from '@/i18n/diller';
 import { onayIste } from '@/lib/onay';
@@ -34,9 +35,11 @@ export function ciddiMi(id: string | number) {
   return ciddiVakalar.some((v) => String(v.id) === String(id));
 }
 
-/** 112'yi aramadan önce her zaman onay ister. */
+/** 112'yi aramadan önce her zaman onay ister. Pencerede "112'yi ararken ne söylenir?" maddeleri de gösterilir. */
 export function ara112() {
-  onayIste(c('112 Acil Çağrı Merkezi aranacak. Yalnızca gerçek bir acil durumda arayın. Devam etmek istiyor musunuz?'), () => {
+  const rehber = ARAMA_MADDELERI.map((m, i) => `${i + 1}. ${c(m)}`).join('\n');
+  const mesaj = `${c('112 Acil Çağrı Merkezi aranacak. Yalnızca gerçek bir acil durumda arayın. Devam etmek istiyor musunuz?')}\n\n${c("112'yi ararken ne söylenir?")}\n${rehber}`;
+  onayIste(mesaj, () => {
     Linking.openURL('tel:112');
   });
 }

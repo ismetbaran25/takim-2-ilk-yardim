@@ -31,11 +31,14 @@ export type ThemedTextProps = TextProps & {
 export function ThemedText({ style, type = 'default', themeColor, sabitBoyut, ...rest }: ThemedTextProps) {
   const theme = useTheme();
   const olcek = useYaziOlcegi();
-  const { dil } = useAyarlar();
+  const { dil, okunakli } = useAyarlar();
   const hazir = useContext(YaziTipiHazir);
   const birlesik: StyleProp<TextStyle> = [{ color: theme[themeColor ?? 'text'] }, styles[type], style];
   const duz: TextStyle = StyleSheet.flatten(birlesik) ?? {};
-  const aile = baslikAilesi(duz, dil, hazir);
+  // Ayarlar → "Okunaklı yazı": süslü başlık yazı tipi yok, harfler biraz daha aralıklı, büyük harfe çevirme yok.
+  const aile: TextStyle | null = okunakli
+    ? { letterSpacing: Math.max(duz.letterSpacing ?? 0, 0) + 0.4, textTransform: 'none' }
+    : baslikAilesi(duz, dil, hazir);
 
   // Ayarlar → "Büyük yazı": yazı boyutu ve satır yüksekliği aynı oranda büyütülür.
   if (olcek !== 1 && !sabitBoyut) {

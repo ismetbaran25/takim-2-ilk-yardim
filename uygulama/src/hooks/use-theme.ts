@@ -4,9 +4,10 @@
  */
 
 import { Colors } from '@/constants/theme';
-import { useKoyuMod } from '@/lib/ayarlar';
+import { useAyarlar } from '@/lib/ayarlar';
 
-// Renkler telefonun ayarına göre değil, uygulamadaki Ayarlar → "Koyu mod" anahtarına göre seçilir.
+// Renkler telefonun ayarına göre değil, uygulamadaki Ayarlar → "Koyu mod" ve "Yüksek kontrast" anahtarlarına göre seçilir.
 export function useTheme() {
-  return Colors[useKoyuMod() ? 'dark' : 'light'];
+  const { koyu, kontrast } = useAyarlar();
+  return Colors[`${koyu ? 'dark' : 'light'}${kontrast ? 'Kontrast' : ''}` as keyof typeof Colors];
 }

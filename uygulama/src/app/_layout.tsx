@@ -2,7 +2,7 @@
 // Stack: her sayfa üstte başlık ve "geri" düğmesiyle açılır.
 // src/app içine eklenen her dosya (ör. kartlar.tsx) kendiliğinden bir sayfa olur.
 // Sayfa başlığını değiştirmek için aşağıya <Stack.Screen name="..." options={{ title: c('Başlık') }} /> ekleyin (c: çeviri, src/i18n).
-import { useContext } from 'react';
+import { useContext, useEffect } from 'react';
 import { DarkTheme, DefaultTheme, Link, Stack, ThemeProvider, useRouter } from 'expo-router';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
@@ -12,6 +12,7 @@ import { YaziTipiHazir } from '@/components/themed-text';
 import { BaslikYazisi } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { AyarlarSaglayici, useAyarlar, useCeviri, useKoyuMod, useYaziOlcegi } from '@/lib/ayarlar';
+import { anaEkranBilgileriniEkle } from '@/lib/anaEkran';
 import { konus } from '@/lib/sesliOkuma';
 
 // İlk yardım teması: kırmızı başlık çubuğu, beyaz yazı. Koyu mod Ayarlar'dan açılır.
@@ -99,6 +100,8 @@ export default function RootLayout() {
     [BaslikYazisi.kalin]: require('../../assets/fonts/PlusJakartaSans-Bold.ttf'),
     [BaslikYazisi.ekstra]: require('../../assets/fonts/PlusJakartaSans-ExtraBold.ttf'),
   });
+  // "Ana ekrana ekle" için simge, tema rengi ve uygulama bilgisi (yalnızca web).
+  useEffect(anaEkranBilgileriniEkle, []);
   return (
     <AyarlarSaglayici>
       <YaziTipiHazir.Provider value={yaziTipi}>
@@ -113,9 +116,9 @@ function Gezinti() {
   const koyu = useKoyuMod();
   const t = useTheme();
   const c = useCeviri();
-  const { dil } = useAyarlar();
+  const { dil, okunakli } = useAyarlar();
   const hazir = useContext(YaziTipiHazir);
-  const baslikYazisi = hazir && dil !== 'ru' ? { fontFamily: BaslikYazisi.ekstra, fontWeight: 'normal' as const } : { fontWeight: '700' as const };
+  const baslikYazisi = hazir && dil !== 'ru' && !okunakli ? { fontFamily: BaslikYazisi.ekstra, fontWeight: 'normal' as const } : { fontWeight: '700' as const };
   return (
     <ThemeProvider value={koyu ? DarkTheme : DefaultTheme}>
       <StatusBar style="light" />
@@ -148,6 +151,7 @@ function Gezinti() {
           <Stack.Screen name="canta-kontrol" options={{ title: c('Çanta Kontrolü') }} />
           <Stack.Screen name="saglik-karti" options={{ title: c('Sağlık Kartım') }} />
           <Stack.Screen name="saglik-kuruluslari" options={{ title: c('Sağlık Kuruluşları') }} />
+          <Stack.Screen name="sss" options={{ title: c('Sık sorulan sorular') }} />
           <Stack.Screen name="ayarlar" options={{ title: c('Ayarlar'), headerRight: () => <UstDugmeler ayarlarDahil={false} /> }} />
           <Stack.Screen name="dil" options={{ title: c('Dil'), headerRight: () => null }} />
           <Stack.Screen name="izle" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />

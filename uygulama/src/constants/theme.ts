@@ -85,9 +85,66 @@ const KoyuKirmizi: typeof BeyazKirmizi = {
   acilIsik: '0px 0px 30px 6px rgba(255, 90, 70, 0.45)',
 };
 
+// Yüksek kontrast (Ayarlar → Yüksek kontrast): düz zemin, en koyu/en açık yazı, kalın renkli çerçeveler.
+// Işıltı, renk geçişi ve gölge kapatılır; kırmızı düğmeler beyaz yazıyla okunaklı kalacak kadar koyu.
+const SUSSUZ = 'linear-gradient(transparent, transparent)';
+const GOLGESIZ = '0px 0px 0px 0px transparent';
+const KontrastAcik: typeof BeyazKirmizi = {
+  ...BeyazKirmizi,
+  text: '#000000',
+  background: '#FFFFFF',
+  backgroundElement: '#FFFFFF',
+  textSecondary: '#1F2937',
+  border: '#1F2937',
+  primary: '#B91C1C',
+  primaryText: '#7F1D1D',
+  primarySoft: '#FEE2E2',
+  primaryBorder: '#7F1D1D',
+  success: '#14532D',
+  warning: '#78350F',
+  danger: '#7F1D1D',
+  glow: SUSSUZ,
+  gradient: 'linear-gradient(#B91C1C, #B91C1C)',
+  vurgu: 'linear-gradient(#B91C1C, #B91C1C)',
+  heroIsik: SUSSUZ,
+  header: '#7F1D1D',
+  headerGradient: 'linear-gradient(#7F1D1D, #7F1D1D)',
+  heroShadow: GOLGESIZ,
+  buttonShadow: GOLGESIZ,
+  panelShadow: GOLGESIZ,
+  acilIsik: GOLGESIZ,
+};
+const KontrastKoyu: typeof BeyazKirmizi = {
+  ...KoyuKirmizi,
+  text: '#FFFFFF',
+  background: '#000000',
+  backgroundElement: '#000000',
+  textSecondary: '#F3F4F6',
+  border: '#F3F4F6',
+  primary: '#B91C1C',
+  primaryText: '#FCA5A5',
+  primarySoft: '#2A0A0A',
+  primaryBorder: '#FCA5A5',
+  success: '#86EFAC',
+  warning: '#FDE68A',
+  danger: '#FCA5A5',
+  glow: SUSSUZ,
+  gradient: 'linear-gradient(#B91C1C, #B91C1C)',
+  vurgu: 'linear-gradient(#FCA5A5, #FCA5A5)',
+  heroIsik: SUSSUZ,
+  header: '#7F1D1D',
+  headerGradient: 'linear-gradient(#7F1D1D, #7F1D1D)',
+  heroShadow: GOLGESIZ,
+  buttonShadow: GOLGESIZ,
+  panelShadow: GOLGESIZ,
+  acilIsik: GOLGESIZ,
+};
+
 export const Colors = {
   light: BeyazKirmizi,
   dark: KoyuKirmizi,
+  lightKontrast: KontrastAcik,
+  darkKontrast: KontrastKoyu,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;

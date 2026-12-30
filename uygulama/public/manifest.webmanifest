@@ -1,0 +1,16 @@
+{
+  "name": "Kampüs Sağlık Asistanı",
+  "short_name": "Kampüs Sağlık",
+  "description": "İlk yardım kartları, sağlık birimi bilgisi ve kartlara dayanarak yanıt veren asistan. Tanı koymaz, tedavi önermez; acil durumda 112'yi arayın.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF6F6",
+  "theme_color": "#B91C1C",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

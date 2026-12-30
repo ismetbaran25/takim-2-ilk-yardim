@@ -12,9 +12,54 @@ import { konus } from '@/lib/sesliOkuma';
 // verilmezse varsayılan yeşil-mavi (#009688) çıkıyordu. Açıkken de kapalıyken de beyaz olsun.
 const BEYAZ_TOPUZ = { thumbColor: '#FFFFFF', ...(Platform.OS === 'web' ? { activeThumbColor: '#FFFFFF' } : {}) } as SwitchProps;
 
+/** Ayarlar'daki açma/kapama satırı: kartın tamamına dokunmak da anahtarı değiştirir. */
+function AnahtarKart({
+  acik,
+  degistir,
+  ikon,
+  baslik,
+  aciklama,
+  etiket,
+}: {
+  acik: boolean;
+  degistir: (acik: boolean) => void;
+  ikon: string;
+  baslik: string;
+  aciklama: string;
+  /** Ekran okuyucunun söyleyeceği ad; verilmezse başlık. */
+  etiket?: string;
+}) {
+  const t = useTheme();
+  return (
+    <Pressable
+      onPress={() => degistir(!acik)}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: acik }}
+      accessibilityLabel={etiket ?? baslik}
+      style={({ pressed }) => [
+        styles.anahtarKart,
+        {
+          backgroundColor: acik ? t.primarySoft : t.backgroundElement,
+          borderColor: acik ? t.primary : t.border,
+          boxShadow: t.panelShadow,
+          transform: [{ scale: pressed ? 0.98 : 1 }],
+        },
+      ]}>
+      <View style={[styles.ikonKutu, { backgroundColor: acik ? t.primary : t.primarySoft }]}>
+        <ThemedText style={[styles.ikon, { color: acik ? t.onPrimary : t.primaryText }]}>{ikon}</ThemedText>
+      </View>
+      <View style={styles.flex}>
+        <ThemedText style={styles.anahtarBaslik}>{baslik}</ThemedText>
+        <ThemedText style={[styles.anahtarAlt, { color: t.textSecondary }]}>{aciklama}</ThemedText>
+      </View>
+      <Switch value={acik} onValueChange={degistir} trackColor={{ false: '#D1D5DB', true: t.primary }} {...BEYAZ_TOPUZ} />
+    </Pressable>
+  );
+}
+
 export default function Ayarlar() {
   const t = useTheme();
-  const { secim, sec, koyu, koyuSec, sesHizi, sesHiziSec } = useAyarlar();
+  const { secim, sec, koyu, koyuSec, sesHizi, sesHiziSec, kontrast, kontrastSec, okunakli, okunakliSec } = useAyarlar();
   // Sesli rehber yalnızca Türkçede ve web'de çalışır; ses hızı ayarı da yalnızca orada görünür.
   const sesliRehberVar = Platform.OS === 'web';
   const c = useCeviri();
@@ -36,64 +81,44 @@ export default function Ayarlar() {
         <BolumBasligi>{c('Görünüm')}</BolumBasligi>
       </Belir>
       <Belir sira={1}>
-        <Pressable
-          onPress={() => koyuSec(!koyu)}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: koyu }}
-          accessibilityLabel={c('Koyu mod')}
-          style={({ pressed }) => [
-            styles.anahtarKart,
-            {
-              backgroundColor: koyu ? t.primarySoft : t.backgroundElement,
-              borderColor: koyu ? t.primary : t.border,
-              boxShadow: t.panelShadow,
-              transform: [{ scale: pressed ? 0.98 : 1 }],
-            },
-          ]}>
-          <View style={[styles.ikonKutu, { backgroundColor: koyu ? t.primary : t.primarySoft }]}>
-            <ThemedText style={styles.ikon}>{koyu ? '🌙' : '☀️'}</ThemedText>
-          </View>
-          <View style={styles.flex}>
-            <ThemedText style={styles.anahtarBaslik}>{c('Koyu mod')}</ThemedText>
-            <ThemedText style={[styles.anahtarAlt, { color: t.textSecondary }]}>
-              {c('Karanlıkta göz yormayan koyu renkler. Kırmızı acil renkleri aynı kalır.')}
-            </ThemedText>
-          </View>
-          <Switch value={koyu} onValueChange={koyuSec} trackColor={{ false: '#D1D5DB', true: t.primary }} {...BEYAZ_TOPUZ} />
-        </Pressable>
+        <AnahtarKart
+          acik={koyu}
+          degistir={koyuSec}
+          ikon={koyu ? '🌙' : '☀️'}
+          baslik={c('Koyu mod')}
+          aciklama={c('Karanlıkta göz yormayan koyu renkler. Kırmızı acil renkleri aynı kalır.')}
+        />
       </Belir>
 
       <Belir sira={2}>
-        <Pressable
-          onPress={() => sec(buyukAcik ? 'normal' : 'buyuk')}
-          accessibilityRole="switch"
-          accessibilityState={{ checked: buyukAcik }}
-          accessibilityLabel={c('Büyük yazı modu (yaşlılar için)')}
-          style={({ pressed }) => [
-            styles.anahtarKart,
-            {
-              backgroundColor: buyukAcik ? t.primarySoft : t.backgroundElement,
-              borderColor: buyukAcik ? t.primary : t.border,
-              boxShadow: t.panelShadow,
-              transform: [{ scale: pressed ? 0.98 : 1 }],
-            },
-          ]}>
-          <View style={[styles.ikonKutu, { backgroundColor: buyukAcik ? t.primary : t.primarySoft }]}>
-            <ThemedText style={styles.ikon}>👓</ThemedText>
-          </View>
-          <View style={styles.flex}>
-            <ThemedText style={styles.anahtarBaslik}>{c('Büyük yazı modu')}</ThemedText>
-            <ThemedText style={[styles.anahtarAlt, { color: t.textSecondary }]}>
-              {c('Yaşlılar ve görme zorluğu yaşayanlar için bütün yazıları büyütür.')}
-            </ThemedText>
-          </View>
-          <Switch
-            value={buyukAcik}
-            onValueChange={(acik) => sec(acik ? 'buyuk' : 'normal')}
-            trackColor={{ false: '#D1D5DB', true: t.primary }}
-            {...BEYAZ_TOPUZ}
-          />
-        </Pressable>
+        <AnahtarKart
+          acik={buyukAcik}
+          degistir={(acik) => sec(acik ? 'buyuk' : 'normal')}
+          ikon="👓"
+          baslik={c('Büyük yazı modu')}
+          etiket={c('Büyük yazı modu (yaşlılar için)')}
+          aciklama={c('Yaşlılar ve görme zorluğu yaşayanlar için bütün yazıları büyütür.')}
+        />
+      </Belir>
+
+      <Belir sira={2}>
+        <AnahtarKart
+          acik={kontrast}
+          degistir={kontrastSec}
+          ikon="◐"
+          baslik={c('Yüksek kontrast')}
+          aciklama={c('Düz zemin, koyu yazı ve belirgin çerçeveler. Işıltı ve renk geçişleri kapanır.')}
+        />
+      </Belir>
+
+      <Belir sira={2}>
+        <AnahtarKart
+          acik={okunakli}
+          degistir={okunakliSec}
+          ikon="🔤"
+          baslik={c('Okunaklı yazı')}
+          aciklama={c('Süslü başlık yazı tipi yerine sade yazı tipi, harfler arasında biraz daha boşluk.')}
+        />
       </Belir>
 
       <Belir sira={3}>

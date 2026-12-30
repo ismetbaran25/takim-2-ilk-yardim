@@ -114,6 +114,8 @@ function Gezinti() {
             headerBackVisible: false,
             headerShadowVisible: false,
             contentStyle: { backgroundColor: t.background },
+            // Telefonda ekranlar sağdan kayarak açılır (web'de içerik zaten yumuşakça belirir).
+            animation: 'slide_from_right',
           }}>
           <Stack.Screen name="index" options={{ title: c('Kampüs Sağlık Asistanı'), headerLeft: () => null }} />
           <Stack.Screen name="sor" options={{ title: c('Soru Sor') }} />

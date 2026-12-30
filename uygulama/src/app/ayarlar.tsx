@@ -1,12 +1,16 @@
 // src/app/ayarlar.tsx
 // Ayarlar: koyu mod, yaşlılar için büyük yazı ve sesli rehberin ses hızı (dil seçimi üst çubuktaki 🌐 düğmesinde). Seçimler anında tüm uygulamaya uygulanır ve bu cihazda hatırlanır.
-import { Platform, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Switch, View, type SwitchProps } from 'react-native';
 import { Belir, BolumBasligi, Ekran, Etiket, Panel } from '@/components/arayuz';
 import { ThemedText } from '@/components/themed-text';
 import Uyari from '@/components/Uyari';
 import { useTheme } from '@/hooks/use-theme';
 import { SES_HIZLARI, YAZI_SECENEKLERI, useAyarlar, useCeviri } from '@/lib/ayarlar';
 import { konus } from '@/lib/sesliOkuma';
+
+// Web'de (react-native-web) açık anahtarın topuzu thumbColor'ı değil activeThumbColor'ı kullanır;
+// verilmezse varsayılan yeşil-mavi (#009688) çıkıyordu. Açıkken de kapalıyken de beyaz olsun.
+const BEYAZ_TOPUZ = { thumbColor: '#FFFFFF', ...(Platform.OS === 'web' ? { activeThumbColor: '#FFFFFF' } : {}) } as SwitchProps;
 
 export default function Ayarlar() {
   const t = useTheme();
@@ -55,7 +59,7 @@ export default function Ayarlar() {
               {c('Karanlıkta göz yormayan koyu renkler. Kırmızı acil renkleri aynı kalır.')}
             </ThemedText>
           </View>
-          <Switch value={koyu} onValueChange={koyuSec} trackColor={{ false: '#D1D5DB', true: t.primary }} thumbColor="#FFFFFF" />
+          <Switch value={koyu} onValueChange={koyuSec} trackColor={{ false: '#D1D5DB', true: t.primary }} {...BEYAZ_TOPUZ} />
         </Pressable>
       </Belir>
 
@@ -87,7 +91,7 @@ export default function Ayarlar() {
             value={buyukAcik}
             onValueChange={(acik) => sec(acik ? 'buyuk' : 'normal')}
             trackColor={{ false: '#D1D5DB', true: t.primary }}
-            thumbColor="#FFFFFF"
+            {...BEYAZ_TOPUZ}
           />
         </Pressable>
       </Belir>

@@ -43,10 +43,10 @@ function OyunKutusu({ href, ikon, baslik, aciklama }: Bolum) {
         <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
           <ThemedText style={styles.ikon}>{ikon}</ThemedText>
         </View>
-        <ThemedText style={styles.oyunBaslik} numberOfLines={1}>
+        <ThemedText style={styles.oyunBaslik} numberOfLines={3}>
           {c(baslik)}
         </ThemedText>
-        <ThemedText style={[styles.oyunAciklama, { color: t.textSecondary }]} numberOfLines={2}>
+        <ThemedText style={[styles.oyunAciklama, { color: t.textSecondary }]} numberOfLines={3}>
           {c(aciklama)}
         </ThemedText>
       </PanelDugme>
@@ -67,7 +67,7 @@ function MenuKarti({ href, ikon, baslik, aciklama, genislik }: Bolum & { genisli
         <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
           <ThemedText style={styles.ikon}>{ikon}</ThemedText>
         </View>
-        <ThemedText style={styles.menuBaslik} numberOfLines={1}>
+        <ThemedText style={styles.menuBaslik} numberOfLines={3}>
           {c(baslik)}
         </ThemedText>
       </PanelDugme>
@@ -103,7 +103,7 @@ function KlasorKutusu({ acik, degistir }: { acik: boolean; degistir: () => void 
           </ThemedText>
         ))}
       </View>
-      <ThemedText style={styles.menuBaslik} numberOfLines={1}>
+      <ThemedText style={styles.menuBaslik} numberOfLines={2}>
         {`${acik ? '▾' : '▸'} ${c('Diğer')}`}
       </ThemedText>
     </PanelDugme>
@@ -138,12 +138,9 @@ export default function AnaSayfa() {
             {c('Adım adım ilk yardım kartları, sağlık birimi bilgisi ve kartlara dayanarak yanıt veren asistan.')}
           </ThemedText>
           <Link href="/sor" asChild>
-            <Pressable
-              style={({ pressed }) => [
-                styles.heroDugme,
-                { backgroundColor: t.onPrimary, transform: [{ scale: pressed ? 0.97 : 1 }] },
-              ]}>
-              {/* Düğme zemini her temada beyaz; yazı koyu renkte kalır ki iki modda da okunsun. */}
+            <Pressable style={StyleSheet.flatten([styles.heroDugme, { backgroundColor: t.onPrimary }])}>
+              {/* Düğme zemini her temada beyaz; yazı koyu renkte kalır ki iki modda da okunsun.
+                  Stil tek nesne olarak verilir: Link asChild (Slot), stil fonksiyonunu ve stil dizisini aktarmıyor, zemin kayboluyordu. */}
               <ThemedText style={[styles.heroDugmeMetin, { color: '#1F2937' }]}>{c('💬  Asistana Sor')}</ThemedText>
             </Pressable>
           </Link>
@@ -262,7 +259,7 @@ const styles = StyleSheet.create({
   oyunBaslikSatir: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   tumu: { fontSize: 14, fontWeight: '700' },
   oyunKutu: { flexBasis: '30%', flexGrow: 1, minWidth: 96, padding: 12, gap: 6, borderRadius: 18, alignItems: 'flex-start' },
-  oyunBaslik: { fontSize: 15, fontWeight: '800' },
+  oyunBaslik: { fontSize: 14.5, lineHeight: 19, fontWeight: '800' },
   oyunAciklama: { fontSize: 12.5, lineHeight: 17 },
   flex: { flex: 1 },
   hero: { borderRadius: 24, padding: 22, gap: 12 },
@@ -305,7 +302,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ikon: { fontSize: 19, lineHeight: 24 },
-  menuBaslik: { fontSize: 13, fontWeight: '700' },
+  menuBaslik: { fontSize: 12.5, lineHeight: 16, fontWeight: '700', textAlign: 'center' },
   birim: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 22, padding: 16 },
   birimBilgi: { flex: 1, gap: 6 },
   birimBaslik: { fontSize: 16.5, fontWeight: '700' },

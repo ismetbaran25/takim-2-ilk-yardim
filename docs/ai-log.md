@@ -62,3 +62,4 @@
 | 2026-12-14 | İsmet Baran Kargaoğlu | Claude Code (Claude Opus 5.5) | README'ye frontend ve backend mimarisi, yeni APK linki ve CHANGELOG notları | Kullanıldı | Metni Claude yazdı, ben okuyup onayladım |
 | 2026-12-14 | Serhat Mazak | Skill v2 (`SKILL.md` ve `skill.ts`) | İletişim bilgisi kuralı yalnızca sağlık birimi sorulduğunda geçerli olacak şekilde tek kural değişikliği yapıldı | Kullanıldı | PR açıldı (#36), yayına alınması bekleniyor |
 | 2026-12-14 | Bürge Dağ | claude.ai, Sonnet 5.5 | "Ölçüm sonucu" bölümünün yazılması | Kullanıldı | Sayıları kendim uydurmadım; Sude Etyemez'in ölçümünden aldım (docs/karsilastirma.csv: 1,52/2 puan, 2,7 sn) |
+| 2026-12-30 | Bürge Dağ | claude.ai, Sonnet 5.5 | "Son Dakika" simülasyonu: jüri hocasının kalp krizi, önce hocanın gözünden, sonra öğrenci olarak seçimli ilk yardım kararları | Kullanıldı | Senaryoyu ve fikri ben verdim; kodu Claude yazdı. Siteye iframe ile ekledim, tarayıcıda denedim.  Yeni youtube linki eklendi |

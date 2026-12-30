@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
 import { BolumBasligi, Belir, Ekran, IlkYardimIsareti, PanelDugme, Suzul } from '@/components/arayuz';
 import AcilSerit from '@/components/AcilSerit';
+import AramaRehberi from '@/components/AramaRehberi';
 import BirimDurumu from '@/components/BirimDurumu';
 import GununIpucu from '@/components/GununIpucu';
 import { ThemedText } from '@/components/themed-text';
@@ -149,6 +150,11 @@ export default function AnaSayfa() {
       {/* Her zaman en üstte: 112 şeridi (aramadan önce onay ister) */}
       <Belir>
         <AcilSerit />
+      </Belir>
+
+      {/* 112'yi ararken ne söylenir? (dokununca açılır) */}
+      <Belir>
+        <AramaRehberi />
       </Belir>
 
       {/* Kırmızı giriş bloğu */}

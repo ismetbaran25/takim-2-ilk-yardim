@@ -1,7 +1,7 @@
 // src/lib/oyunlar.ts
 // Eğitici oyunların soruları. Sorular yazılmaz, ilk yardım kartlarından (Feyza'nın kontrol ettiği metinler) üretilir:
 // - "Ne yapılır" adımları → doğru davranış (✅ Yapılır)
-// - "Ne yapılmaz" cümleleri olumlu hâle getirilir ("Başı geriye yatırma." → "Başı geriye yatır.") → yanlış davranış (⛔ Yapılmaz)
+// - "Ne yapılmaz" cümleleri olumlu hâle getirilir ("Başı geriye yatırmayın." → "Başı geriye yatırın.") → yanlış davranış (⛔ Yapılmaz)
 // Olumlu hâle getirme yalnızca güvenli cümlelerde yapılır (tek fiil, virgül/"ya da"/"hiç" yok); şüpheli cümle oyuna girmez.
 // Böylece oyunlarda kartlarda olmayan hiçbir tıbbi bilgi yer almaz.
 import { kartlar } from '@/data/kartlar';
@@ -22,7 +22,7 @@ type KartBilgisi = {
 export type Ifade = KartBilgisi & {
   metin: string;
   yapilir: boolean;
-  /** Yapılmaz cümlesinin karttaki asıl hâli, ör. "Başı geriye yatırma." */
+  /** Yapılmaz cümlesinin karttaki asıl hâli, ör. "Başı geriye yatırmayın." */
   kaynak?: string;
   /** Yapılır adımının karttaki sırası (1'den başlar). */
   adimNo?: number;
@@ -55,7 +55,7 @@ export function kartBolumleri(metin: string) {
 }
 
 /**
- * "Başı geriye yatırma." → "Başı geriye yatır." Olumsuz emri olumluya çevirir.
+ * "Başı geriye yatırmayın." → "Başı geriye yatırın." Olumsuz emri olumluya çevirir (kartlar "-mayın/-meyin" ile yazılır).
  * Güvenli değilse (birden çok fiil olabilir, "hiç/asla" gibi olumsuz kelime var) null döner ve cümle oyunda kullanılmaz.
  */
 export function olumla(cumle: string): string | null {
@@ -63,8 +63,15 @@ export function olumla(cumle: string): string | null {
   if (/[,;]| ya da | veya | ve |hiç|asla|kimse|hemen/i.test(c)) return null;
   const kelimeler = c.split(' ');
   const son = kelimeler[kelimeler.length - 1];
-  if (!/(ma|me)$/.test(son) || son.length < 4) return null;
-  kelimeler[kelimeler.length - 1] = son.slice(0, -2);
+  const m = son.match(/^(.+)(mayın|meyin)$/);
+  if (!m || m[1].length < 2) return null;
+  let kok = m[1];
+  if (kok === 'et' || kok === 'git') kok = kok.slice(0, -1) + 'd'; // "kontrol etmeyin" → "kontrol edin"
+  const unluler = kok.match(/[aeıioöuü]/g);
+  if (!unluler) return null;
+  const sonUnlu = unluler[unluler.length - 1];
+  const ek = 'aı'.includes(sonUnlu) ? 'ın' : 'ei'.includes(sonUnlu) ? 'in' : 'ou'.includes(sonUnlu) ? 'un' : 'ün';
+  kelimeler[kelimeler.length - 1] = kok + (/[aeıioöuü]$/.test(kok) ? 'y' : '') + ek;
   return kelimeler.join(' ') + '.';
 }
 

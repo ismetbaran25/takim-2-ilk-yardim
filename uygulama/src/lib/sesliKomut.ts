@@ -23,6 +23,7 @@ const SAYFALAR: { ad: string; yol: string; ifadeler: string[] }[] = [
   { ad: 'Soru Sor', yol: '/sor', ifadeler: ['soru sor', 'soru', 'asistan'] },
   { ad: 'İlk Yardım Kartları', yol: '/cards', ifadeler: ['ilk yardim kart', 'kartlar', 'kart'] },
   { ad: 'Çanta Kontrolü', yol: '/canta-kontrol', ifadeler: ['canta'] },
+  { ad: 'Oyunlar', yol: '/oyunlar', ifadeler: ['oyun'] },
   { ad: 'Reels', yol: '/reels', ifadeler: ['reels', 'rils'] },
   { ad: 'Videolar', yol: '/videolar', ifadeler: ['video'] },
   { ad: 'Duyurular', yol: '/duyurular', ifadeler: ['duyuru'] },
@@ -36,7 +37,7 @@ export const KOMUT_LISTESI = [
   'Oku: ekranda ne yazdığını okur.',
   'Dur: okumayı durdurur.',
   'Geri: önceki sayfaya döner.',
-  'Ana sayfa, Kartlar, Soru sor, Sağlık kartım, Ağrı haritası, Sağlık kuruluşları, Videolar, Ayarlar: o sayfayı açar.',
+  'Ana sayfa, Kartlar, Soru sor, Sağlık kartım, Ağrı haritası, Sağlık kuruluşları, Oyunlar, Videolar, Ayarlar: o sayfayı açar.',
   'Bir durumun adı, örneğin Yanık ya da Burun kanaması: o ilk yardım kartını açar.',
   '112: arama için onay penceresini açar.',
 ];

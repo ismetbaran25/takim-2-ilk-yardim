@@ -55,7 +55,6 @@ const KLASOR: Bolum[] = [
   { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün', renk: '#0D9488' },
   { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları', renk: '#D97706' },
   { href: '/videolar', ikon: '🎬', baslik: 'Videolar', aciklama: 'YouTube Shorts videolarımız', renk: '#7C3AED' },
-  { href: '/sss', ikon: '❓', baslik: 'Sık sorulan sorular', aciklama: 'Uygulama hakkında merak edilenler', renk: '#0284C7' },
 ];
 
 // Hızlı erişimin altındaki "Oyunlar" bölümü: her oyun ayrı kutu, dokununca o oyun açık gelir.

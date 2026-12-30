@@ -122,6 +122,7 @@ function Gezinti() {
           <Stack.Screen name="saglik-birimi" options={{ title: c('Sağlık Birimi') }} />
           <Stack.Screen name="agri-haritasi" options={{ title: c('Ağrı Haritası') }} />
           <Stack.Screen name="reels" options={{ title: c('Reels') }} />
+        <Stack.Screen name="oyunlar" options={{ title: c('Oyunlar') }} />
           <Stack.Screen name="canta-kontrol" options={{ title: c('Çanta Kontrolü') }} />
           <Stack.Screen name="saglik-karti" options={{ title: c('Sağlık Kartım') }} />
           <Stack.Screen name="saglik-kuruluslari" options={{ title: c('Sağlık Kuruluşları') }} />

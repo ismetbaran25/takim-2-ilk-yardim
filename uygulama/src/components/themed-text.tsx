@@ -1,8 +1,25 @@
+import { createContext, useContext } from 'react';
 import { Platform, StyleSheet, Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 
-import { Fonts, ThemeColor } from '@/constants/theme';
+import { BaslikYazisi, Fonts, ThemeColor } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { useYaziOlcegi } from '@/lib/ayarlar';
+import { useAyarlar, useYaziOlcegi } from '@/lib/ayarlar';
+
+/** Başlık yazı tipi yüklendi mi (src/app/_layout.tsx). Yüklenmeden önce sistem yazı tipi kullanılır. */
+export const YaziTipiHazir = createContext(false);
+
+/**
+ * Kalın yazılar (700 ve üstü) tanıtım sitesindeki Plus Jakarta Sans ile gösterilir.
+ * Yazı tipinin kendi kalınlığı kullanılır; fontWeight 'normal' yapılır ki tarayıcı üstüne sahte kalınlık eklemesin.
+ * Rusçada kullanılmaz (yazı tipinde Kiril harfi yok); stilde fontFamily verilmişse ona dokunulmaz.
+ */
+export function baslikAilesi(stil: TextStyle, dil: string, hazir: boolean): TextStyle | null {
+  if (!hazir || dil === 'ru' || stil.fontFamily) return null;
+  const w = String(stil.fontWeight ?? '');
+  if (w === '800' || w === '900') return { fontFamily: BaslikYazisi.ekstra, fontWeight: 'normal' };
+  if (w === '700' || w === 'bold') return { fontFamily: BaslikYazisi.kalin, fontWeight: 'normal' };
+  return null;
+}
 
 export type ThemedTextProps = TextProps & {
   type?: 'default' | 'title' | 'small' | 'smallBold' | 'subtitle' | 'link' | 'linkPrimary' | 'code';
@@ -14,15 +31,19 @@ export type ThemedTextProps = TextProps & {
 export function ThemedText({ style, type = 'default', themeColor, sabitBoyut, ...rest }: ThemedTextProps) {
   const theme = useTheme();
   const olcek = useYaziOlcegi();
+  const { dil } = useAyarlar();
+  const hazir = useContext(YaziTipiHazir);
   const birlesik: StyleProp<TextStyle> = [{ color: theme[themeColor ?? 'text'] }, styles[type], style];
+  const duz: TextStyle = StyleSheet.flatten(birlesik) ?? {};
+  const aile = baslikAilesi(duz, dil, hazir);
 
   // Ayarlar → "Büyük yazı": yazı boyutu ve satır yüksekliği aynı oranda büyütülür.
   if (olcek !== 1 && !sabitBoyut) {
-    const duz: TextStyle = StyleSheet.flatten(birlesik) ?? {};
     return (
       <Text
         style={[
           duz,
+          aile,
           {
             fontSize: (duz.fontSize ?? 14) * olcek,
             lineHeight: typeof duz.lineHeight === 'number' ? duz.lineHeight * olcek : undefined,
@@ -33,7 +54,7 @@ export function ThemedText({ style, type = 'default', themeColor, sabitBoyut, ..
     );
   }
 
-  return <Text style={birlesik} {...rest} />;
+  return <Text style={[birlesik, aile]} {...rest} />;
 }
 
 const styles = StyleSheet.create({

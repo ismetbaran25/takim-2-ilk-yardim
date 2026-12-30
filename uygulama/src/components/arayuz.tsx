@@ -3,7 +3,9 @@
 // ışıklı zemin, panel, kırmızı geçişli düğme, ilk yardım işareti, etiket (chip) ve giriş animasyonu.
 import { useEffect, useState, type ReactNode } from 'react';
 import {
+  AccessibilityInfo,
   Animated,
+  Easing,
   Platform,
   Pressable,
   ScrollView,
@@ -63,12 +65,63 @@ export function PanelDugme({ children, style, ...rest }: PressableProps & { styl
           backgroundColor: t.backgroundElement,
           borderColor: pressed ? t.primaryBorder : t.border,
           boxShadow: t.panelShadow,
-          transform: [{ scale: pressed ? 0.985 : 1 }],
+          transform: [{ scale: pressed ? 0.96 : 1 }],
         },
         style,
       ]}>
       {children}
     </Pressable>
+  );
+}
+
+/**
+ * Telefonda/bilgisayarda "Hareketi azalt" açıksa true. Süzülme ve nabız gibi süs hareketleri o zaman yapılmaz
+ * (baş dönmesi yaşayan kullanıcılar için).
+ */
+export function useHareketAzalt() {
+  const [azalt, setAzalt] = useState(false);
+  useEffect(() => {
+    let acik = true;
+    AccessibilityInfo.isReduceMotionEnabled()
+      .then((v) => acik && setAzalt(v))
+      .catch(() => {});
+    const abonelik = AccessibilityInfo.addEventListener('reduceMotionChanged', setAzalt);
+    return () => {
+      acik = false;
+      abonelik.remove();
+    };
+  }, []);
+  return azalt;
+}
+
+/** Sürekli tekrarlanan yumuşak hareket değeri (0 → 1 → 0). Hareketi azalt açıksa 0'da durur. */
+export function useNabiz(sure = 1600) {
+  const [deger] = useState(() => new Animated.Value(0));
+  const azalt = useHareketAzalt();
+  useEffect(() => {
+    if (azalt) {
+      deger.setValue(0);
+      return;
+    }
+    const dongu = Animated.loop(
+      Animated.sequence([
+        Animated.timing(deger, { toValue: 1, duration: sure, easing: Easing.inOut(Easing.quad), useNativeDriver: Platform.OS !== 'web' }),
+        Animated.timing(deger, { toValue: 0, duration: sure, easing: Easing.inOut(Easing.quad), useNativeDriver: Platform.OS !== 'web' }),
+      ]),
+    );
+    dongu.start();
+    return () => dongu.stop();
+  }, [azalt, deger, sure]);
+  return deger;
+}
+
+/** Tanıtım sitesindeki logo gibi hafifçe yukarı aşağı süzülür. */
+export function Suzul({ children }: { children: ReactNode }) {
+  const deger = useNabiz(2200);
+  return (
+    <Animated.View style={{ transform: [{ translateY: deger.interpolate({ inputRange: [0, 1], outputRange: [0, -5] }) }] }}>
+      {children}
+    </Animated.View>
   );
 }
 
@@ -147,7 +200,12 @@ export function Etiket({ children }: { children: string }) {
 /** Sayfadaki .sec-label: büyük harfli, aralıklı küçük bölüm başlığı. */
 export function BolumBasligi({ children }: { children: string }) {
   const t = useTheme();
-  return <ThemedText style={[styles.bolumBasligi, { color: t.textSecondary }]}>{children}</ThemedText>;
+  return (
+    <View style={styles.bolumSatir}>
+      <View style={[styles.bolumCizgi, { backgroundColor: t.primary, backgroundImage: t.vurgu }]} />
+      <ThemedText style={[styles.bolumBasligi, { color: t.textSecondary }]}>{children}</ThemedText>
+    </View>
+  );
 }
 
 /** Öğeleri sırayla, aşağıdan yukarı süzülerek gösterir. */
@@ -197,5 +255,7 @@ const styles = StyleSheet.create({
   },
   nokta: { width: 7, height: 7, borderRadius: 4 },
   etiketMetin: { fontSize: 12.5, fontWeight: '600' },
-  bolumBasligi: { fontSize: 12.5, fontWeight: '700', letterSpacing: 1.1, textTransform: 'uppercase', marginTop: 6 },
+  bolumSatir: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6, flexShrink: 1 },
+  bolumCizgi: { width: 18, height: 3, borderRadius: 2 },
+  bolumBasligi: { fontSize: 12.5, fontWeight: '700', letterSpacing: 1.1, textTransform: 'uppercase', flexShrink: 1 },
 });

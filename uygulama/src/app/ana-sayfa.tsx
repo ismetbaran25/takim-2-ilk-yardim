@@ -1,7 +1,7 @@
 import { Link, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View, type ViewStyle } from 'react-native';
-import { BolumBasligi, Belir, Ekran, IlkYardimIsareti, PanelDugme } from '@/components/arayuz';
+import { BolumBasligi, Belir, Ekran, IlkYardimIsareti, PanelDugme, Suzul } from '@/components/arayuz';
 import AcilSerit from '@/components/AcilSerit';
 import BirimDurumu from '@/components/BirimDurumu';
 import GununIpucu from '@/components/GununIpucu';
@@ -11,38 +11,61 @@ import { useTheme } from '@/hooks/use-theme';
 import { birim, birimiAra, birimNumarasi } from '@/lib/birim';
 import { useCeviri } from '@/lib/ayarlar';
 
-type Bolum = { href: Href; ikon: string; baslik: string; aciklama: string };
+/** renk: ikon kutusunun rengi (tanıtım sitesindeki gibi her bölümün kendi rengi var). */
+type Bolum = { href: Href; ikon: string; baslik: string; aciklama: string; renk: string };
+
+/** Kutunun üst köşesinden yayılan, bölüm renginde hafif zemin (yazının okunaklılığını bozmayacak kadar açık). */
+function renkliZemin(renk: string, guc: number): ViewStyle {
+  const alfa = Math.round(guc * 255)
+    .toString(16)
+    .padStart(2, '0');
+  return { backgroundImage: `linear-gradient(160deg, ${renk}${alfa} 0%, transparent 65%)` };
+}
+
+/** Bölümün renginde, hafif geçişli ikon kutusu. */
+function IkonKutu({ ikon, renk }: { ikon: string; renk: string }) {
+  return (
+    <View
+      style={[
+        styles.ikonKutu,
+        { backgroundColor: `${renk}2E`, backgroundImage: `linear-gradient(135deg, ${renk}59, ${renk}1A)`, borderColor: `${renk}73` },
+      ]}>
+      <ThemedText style={styles.ikon}>{ikon}</ThemedText>
+    </View>
+  );
+}
 
 // Hızlı erişimde görünen üç bölüm; diğerleri "Diğer" klasörünün içinde.
 const ONE_CIKANLAR: Bolum[] = [
-  { href: '/sor', ikon: '💬', baslik: 'Soru Sor', aciklama: 'Kartlara dayanarak yanıt veren asistan' },
-  { href: '/saglik-karti', ikon: '🪪', baslik: 'Sağlık Kartım', aciklama: 'Alerji, kan grubu ve acil durum kişisi' },
-  { href: '/agri-haritasi', ikon: '🧍', baslik: 'Ağrı Haritası', aciklama: 'Ağrıyan yeri seçin, öneri alın' },
+  { href: '/sor', ikon: '💬', baslik: 'Soru Sor', aciklama: 'Kartlara dayanarak yanıt veren asistan', renk: '#DC2626' },
+  { href: '/saglik-karti', ikon: '🪪', baslik: 'Sağlık Kartım', aciklama: 'Alerji, kan grubu ve acil durum kişisi', renk: '#E11D48' },
+  { href: '/agri-haritasi', ikon: '🧍', baslik: 'Ağrı Haritası', aciklama: 'Ağrıyan yeri seçin, öneri alın', renk: '#EA580C' },
 ];
 const KLASOR: Bolum[] = [
-  { href: '/cards', ikon: '🩹', baslik: 'Kartlar', aciklama: 'İlk yardım kartları' },
-  { href: '/reels', ikon: '📱', baslik: 'Reels', aciklama: 'Kaydırarak izlenen kısa videolar' },
-  { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün' },
-  { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları' },
-  { href: '/videolar', ikon: '🎬', baslik: 'Videolar', aciklama: 'YouTube Shorts videolarımız' },
+  { href: '/cards', ikon: '🩹', baslik: 'Kartlar', aciklama: 'İlk yardım kartları', renk: '#DC2626' },
+  { href: '/reels', ikon: '📱', baslik: 'Reels', aciklama: 'Kaydırarak izlenen kısa videolar', renk: '#DB2777' },
+  { href: '/canta-kontrol', ikon: '🧰', baslik: 'Çanta Kontrolü', aciklama: 'Çantanın fotoğrafını çekin, eksikleri görün', renk: '#0D9488' },
+  { href: '/duyurular', ikon: '📢', baslik: 'Duyurular', aciklama: 'Kampüs sağlık birimi duyuruları', renk: '#D97706' },
+  { href: '/videolar', ikon: '🎬', baslik: 'Videolar', aciklama: 'YouTube Shorts videolarımız', renk: '#7C3AED' },
 ];
 
 // Hızlı erişimin altındaki "Oyunlar" bölümü: her oyun ayrı kutu, dokununca o oyun açık gelir.
 const OYUNLAR: Bolum[] = [
-  { href: '/oyunlar?oyun=yapilir', ikon: '✅', baslik: 'Yapılır mı?', aciklama: 'Doğru mu, yanlış mı; seriyi yakala' },
-  { href: '/oyunlar?oyun=vaka', ikon: '🧠', baslik: 'Sen olsan?', aciklama: 'Durumu oku, doğru davranışı seç' },
-  { href: '/oyunlar?oyun=hikaye', ikon: '🎭', baslik: 'Hikâye oyunu', aciklama: '5 hikâye: sahne sahne karar ver' },
+  { href: '/oyunlar?oyun=yapilir', ikon: '✅', baslik: 'Yapılır mı?', aciklama: 'Doğru mu, yanlış mı; seriyi yakala', renk: '#16A34A' },
+  { href: '/oyunlar?oyun=vaka', ikon: '🧠', baslik: 'Sen olsan?', aciklama: 'Durumu oku, doğru davranışı seç', renk: '#2563EB' },
+  { href: '/oyunlar?oyun=hikaye', ikon: '🎭', baslik: 'Hikâye oyunu', aciklama: '5 hikâye: sahne sahne karar ver', renk: '#9333EA' },
 ];
 
-function OyunKutusu({ href, ikon, baslik, aciklama }: Bolum) {
+function OyunKutusu({ href, ikon, baslik, aciklama, renk }: Bolum) {
   const t = useTheme();
   const c = useCeviri();
   return (
     <Link href={href} asChild>
-      <PanelDugme style={styles.oyunKutu} accessibilityLabel={c(baslik)} accessibilityHint={c(aciklama)}>
-        <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
-          <ThemedText style={styles.ikon}>{ikon}</ThemedText>
-        </View>
+      <PanelDugme
+        style={StyleSheet.flatten([styles.oyunKutu, renkliZemin(renk, 0.18)])}
+        accessibilityLabel={c(baslik)}
+        accessibilityHint={c(aciklama)}>
+        <IkonKutu ikon={ikon} renk={renk} />
         <ThemedText style={styles.oyunBaslik} numberOfLines={3}>
           {c(baslik)}
         </ThemedText>
@@ -55,18 +78,15 @@ function OyunKutusu({ href, ikon, baslik, aciklama }: Bolum) {
 }
 
 // Hızlı erişim kutusu; açıklama ekran okuyucuya ipucu olarak verilir.
-function MenuKarti({ href, ikon, baslik, aciklama, genislik }: Bolum & { genislik: ViewStyle }) {
-  const t = useTheme();
+function MenuKarti({ href, ikon, baslik, aciklama, renk, genislik }: Bolum & { genislik: ViewStyle }) {
   const c = useCeviri();
   return (
     <Link href={href} asChild>
       <PanelDugme
-        style={StyleSheet.flatten([styles.menuKarti, genislik])}
+        style={StyleSheet.flatten([styles.menuKarti, genislik, renkliZemin(renk, 0.12)])}
         accessibilityLabel={c(baslik)}
         accessibilityHint={c(aciklama)}>
-        <View style={[styles.ikonKutu, { backgroundColor: t.primarySoft, borderColor: t.primaryBorder }]}>
-          <ThemedText style={styles.ikon}>{ikon}</ThemedText>
-        </View>
+        <IkonKutu ikon={ikon} renk={renk} />
         <ThemedText style={styles.menuBaslik} numberOfLines={3}>
           {c(baslik)}
         </ThemedText>
@@ -123,13 +143,15 @@ export default function AnaSayfa() {
 
       {/* Kırmızı giriş bloğu */}
       <Belir>
-        <View style={[styles.hero, { backgroundColor: t.primary, backgroundImage: t.gradient, boxShadow: t.heroShadow }]}>
+        <View style={[styles.hero, { backgroundColor: t.primary, backgroundImage: `${t.heroIsik}, ${t.gradient}`, boxShadow: t.heroShadow }]}>
           <View style={styles.heroUst}>
             <View style={styles.heroEtiket}>
               <View style={[styles.heroNokta, { backgroundColor: t.onPrimary }]} />
               <ThemedText style={[styles.heroEtiketMetin, { color: t.onPrimary }]}>{c('Takım 2 · Kampüs Sağlık')}</ThemedText>
             </View>
-            <IlkYardimIsareti boyut={52} ters />
+            <Suzul>
+              <IlkYardimIsareti boyut={52} ters />
+            </Suzul>
           </View>
           <ThemedText style={[styles.heroBaslik, { color: t.onPrimary }]}>
             {c('İlk yardım bilgisi,\nher an yanınızda.')}
@@ -275,9 +297,15 @@ const styles = StyleSheet.create({
   },
   heroNokta: { width: 7, height: 7, borderRadius: 4 },
   heroEtiketMetin: { fontSize: 12.5, fontWeight: '600' },
-  heroBaslik: { fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.5 },
+  heroBaslik: { fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.2 },
   heroAlt: { fontSize: 15, lineHeight: 22, color: '#FEE2E2' },
-  heroDugme: { borderRadius: 14, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
+  heroDugme: {
+    borderRadius: 14,
+    paddingVertical: 14,
+    alignItems: 'center',
+    marginTop: 4,
+    boxShadow: '0px 14px 30px -12px rgba(0, 0, 0, 0.45)',
+  },
   heroDugmeMetin: { fontSize: 16, fontWeight: '800' },
   kurulusKart: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1.5, borderRadius: 20, padding: 14 },
   kurulusIkon: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
@@ -294,8 +322,8 @@ const styles = StyleSheet.create({
   klasorIc: { borderWidth: 1, borderRadius: 20, padding: 12, gap: 10 },
   klasorBaslik: { fontSize: 13, fontWeight: '800', letterSpacing: 0.3 },
   ikonKutu: {
-    width: 38,
-    height: 38,
+    width: 42,
+    height: 42,
     borderRadius: 12,
     borderWidth: 1,
     alignItems: 'center',

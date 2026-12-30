@@ -62,7 +62,7 @@ function SesliRehberDugmesi() {
       accessibilityLabel={c('Sesli rehber, görme engelliler için')}
       hitSlop={8}
       style={{
-        paddingHorizontal: 6,
+        paddingHorizontal: 5,
         paddingVertical: 2,
         borderRadius: 999,
         backgroundColor: sesli ? 'rgba(255,255,255,0.3)' : 'transparent',
@@ -74,11 +74,22 @@ function SesliRehberDugmesi() {
 
 // Üst çubuk başlığı: sağdaki düğmelere (SSS, 🔈, 🌐, ⚙️) ve soldaki Geri düğmesine yer kalsın diye
 // genişliği sınırlanır; sığmayan başlık "…" ile kısalır (dar telefonlarda düğmelerin altına girmesin).
-const SAG_DUGMELER = 176;
+// Sağdaki düğmelerin yaklaşık genişliği (px): SSS hapı ~62, her simge ~32, boşluklar dahil.
+const SAG = { hepsi: 176, sssYok: 114, ayarlarYok: 144, yok: 16 } as const;
 const GERI_DUGMESI = 96;
-function UstBaslik({ children, stil, geriVar = true }: { children: string; stil: TextStyle; geriVar?: boolean }) {
+function UstBaslik({
+  children,
+  stil,
+  sag = SAG.hepsi,
+  geriVar = true,
+}: {
+  children: string;
+  stil: TextStyle;
+  sag?: number;
+  geriVar?: boolean;
+}) {
   const { width } = useWindowDimensions();
-  const pay = SAG_DUGMELER + (geriVar ? GERI_DUGMESI : 16);
+  const pay = sag + (geriVar ? GERI_DUGMESI : 16);
   // Web'de genişlik CSS ile hesaplanır: sunucuda ekran genişliği bilinmediği için sayı kullanılırsa
   // sayfa ilk açılırken başlık gereğinden kısa görünürdü.
   const enFazla = (Platform.OS === 'web' ? `calc(100vw - ${pay}px)` : Math.max(96, width - pay)) as TextStyle['maxWidth'];
@@ -101,27 +112,40 @@ function UstDugmeler({ ayarlarDahil = true, sssDahil = true }: { ayarlarDahil?: 
             accessibilityLabel={c('Sık sorulan sorular')}
             hitSlop={8}
             style={{
-              marginRight: 4,
-              paddingHorizontal: 8,
+              marginRight: 2,
+              paddingHorizontal: 6,
               paddingVertical: 3,
               borderRadius: 999,
               borderWidth: 1,
               borderColor: 'rgba(255,255,255,0.55)',
             }}>
-            {/* Kısaltma her dilde ayrı: SSS / FAQ / ЧаВо */}
-            <Text style={{ color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.3 }}>{c('SSS')}</Text>
+            {/* Beyaz daire içinde "?" (kırmızı ❓ emojisi kırmızı çubukta görünmüyordu); kısaltma her dilde ayrı: SSS / FAQ / ЧаВо */}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
+              <View
+                style={{
+                  width: 15,
+                  height: 15,
+                  borderRadius: 8,
+                  backgroundColor: '#FFFFFF',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                <Text style={{ color: '#B91C1C', fontSize: 11, lineHeight: 13, fontWeight: '900' }}>?</Text>
+              </View>
+              <Text style={{ color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.3 }}>{c('SSS')}</Text>
+            </View>
           </Pressable>
         </Link>
       )}
       <SesliRehberDugmesi />
       <Link href="/dil" asChild>
-        <Pressable accessibilityRole="button" accessibilityLabel={c('Dil / Language')} hitSlop={8} style={{ paddingHorizontal: 6 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={c('Dil / Language')} hitSlop={8} style={{ paddingHorizontal: 5 }}>
           <Text style={{ fontSize: 20, lineHeight: 24 }}>🌐</Text>
         </Pressable>
       </Link>
       {ayarlarDahil && (
         <Link href="/ayarlar" asChild>
-          <Pressable accessibilityRole="button" accessibilityLabel={c('Ayarlar')} hitSlop={8} style={{ paddingHorizontal: 6 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={c('Ayarlar')} hitSlop={8} style={{ paddingHorizontal: 5 }}>
             <Text style={{ fontSize: 20, lineHeight: 24 }}>⚙️</Text>
           </Pressable>
         </Link>
@@ -199,9 +223,42 @@ function Gezinti() {
           <Stack.Screen name="canta-kontrol" options={{ title: c('Çanta Kontrolü') }} />
           <Stack.Screen name="saglik-karti" options={{ title: c('Sağlık Kartım') }} />
           <Stack.Screen name="saglik-kuruluslari" options={{ title: c('Sağlık Kuruluşları') }} />
-          <Stack.Screen name="sss" options={{ title: c('Sık sorulan sorular'), headerRight: () => <UstDugmeler sssDahil={false} /> }} />
-          <Stack.Screen name="ayarlar" options={{ title: c('Ayarlar'), headerRight: () => <UstDugmeler ayarlarDahil={false} /> }} />
-          <Stack.Screen name="dil" options={{ title: c('Dil'), headerRight: () => null }} />
+          <Stack.Screen
+            name="sss"
+            options={{
+              title: c('Sık sorulan sorular'),
+              headerRight: () => <UstDugmeler sssDahil={false} />,
+              headerTitle: ({ children }) => (
+                <UstBaslik stil={baslikStili} sag={SAG.sssYok}>
+                  {children}
+                </UstBaslik>
+              ),
+            }}
+          />
+          <Stack.Screen
+            name="ayarlar"
+            options={{
+              title: c('Ayarlar'),
+              headerRight: () => <UstDugmeler ayarlarDahil={false} />,
+              headerTitle: ({ children }) => (
+                <UstBaslik stil={baslikStili} sag={SAG.ayarlarYok}>
+                  {children}
+                </UstBaslik>
+              ),
+            }}
+          />
+          <Stack.Screen
+            name="dil"
+            options={{
+              title: c('Dil'),
+              headerRight: () => null,
+              headerTitle: ({ children }) => (
+                <UstBaslik stil={baslikStili} sag={SAG.yok}>
+                  {children}
+                </UstBaslik>
+              ),
+            }}
+          />
           <Stack.Screen name="izle" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         </Stack>
         <SesliRehber />

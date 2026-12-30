@@ -528,7 +528,7 @@ export const SATIRLAR: [string, string, string, string][] = [
   ['Okuma hızı: {ad}', 'Reading speed: {ad}', 'Lesetempo: {ad}', 'Скорость чтения: {ad}'],
   // ---- Sık sorulan sorular, erişilebilirlik, Günün ipucu ----
   ["Sık sorulan sorular", "Frequently asked questions", "Häufige Fragen", "Частые вопросы"],
-  ["Uygulama hakkında merak edilenler", "What people ask about the app", "Was man über die App wissen möchte", "Что спрашивают о приложении"],
+  ['SSS', 'FAQ', 'FAQ', 'ЧаВо'],
   ["Merak edilenler", "Good to know", "Gut zu wissen", "Полезно знать"],
   ["Uygulamanın nasıl çalıştığı hakkında kısa yanıtlar. Yanıtı görmek için soruya dokunun.", "Short answers about how the app works. Tap a question to see the answer.", "Kurze Antworten dazu, wie die App funktioniert. Tippen Sie auf eine Frage, um die Antwort zu sehen.", "Короткие ответы о том, как работает приложение. Нажмите на вопрос, чтобы увидеть ответ."],
   ["Teşhis koyar mı, ilaç önerir mi?", "Does it diagnose or recommend medicine?", "Stellt sie Diagnosen oder empfiehlt sie Medikamente?", "Ставит ли оно диагноз или советует лекарства?"],

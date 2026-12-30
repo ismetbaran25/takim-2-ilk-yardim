@@ -6,7 +6,7 @@ import { useContext, useEffect } from 'react';
 import { DarkTheme, DefaultTheme, Link, Stack, ThemeProvider, useRouter } from 'expo-router';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, useWindowDimensions, View, type TextStyle } from 'react-native';
 import SesliRehber, { rehberAcilisi } from '@/components/SesliRehber';
 import { YaziTipiHazir } from '@/components/themed-text';
 import { BaslikYazisi } from '@/constants/theme';
@@ -62,7 +62,7 @@ function SesliRehberDugmesi() {
       accessibilityLabel={c('Sesli rehber, görme engelliler için')}
       hitSlop={8}
       style={{
-        paddingHorizontal: 8,
+        paddingHorizontal: 6,
         paddingVertical: 2,
         borderRadius: 999,
         backgroundColor: sesli ? 'rgba(255,255,255,0.3)' : 'transparent',
@@ -72,20 +72,56 @@ function SesliRehberDugmesi() {
   );
 }
 
-// Her ekranın sağ üstündeki 🔊 Sesli rehber, 🌐 Dil ve ⚙️ Ayarlar düğmeleri.
-function UstDugmeler({ ayarlarDahil = true }: { ayarlarDahil?: boolean }) {
+// Üst çubuk başlığı: sağdaki düğmelere (SSS, 🔈, 🌐, ⚙️) ve soldaki Geri düğmesine yer kalsın diye
+// genişliği sınırlanır; sığmayan başlık "…" ile kısalır (dar telefonlarda düğmelerin altına girmesin).
+const SAG_DUGMELER = 176;
+const GERI_DUGMESI = 96;
+function UstBaslik({ children, stil, geriVar = true }: { children: string; stil: TextStyle; geriVar?: boolean }) {
+  const { width } = useWindowDimensions();
+  const pay = SAG_DUGMELER + (geriVar ? GERI_DUGMESI : 16);
+  // Web'de genişlik CSS ile hesaplanır: sunucuda ekran genişliği bilinmediği için sayı kullanılırsa
+  // sayfa ilk açılırken başlık gereğinden kısa görünürdü.
+  const enFazla = (Platform.OS === 'web' ? `calc(100vw - ${pay}px)` : Math.max(96, width - pay)) as TextStyle['maxWidth'];
+  return (
+    <Text numberOfLines={1} style={[stil, { maxWidth: enFazla }]}>
+      {children}
+    </Text>
+  );
+}
+
+// Her ekranın sağ üstündeki SSS, 🔊 Sesli rehber, 🌐 Dil ve ⚙️ Ayarlar düğmeleri.
+function UstDugmeler({ ayarlarDahil = true, sssDahil = true }: { ayarlarDahil?: boolean; sssDahil?: boolean }) {
   const c = useCeviri();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      {sssDahil && (
+        <Link href="/sss" asChild>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={c('Sık sorulan sorular')}
+            hitSlop={8}
+            style={{
+              marginRight: 4,
+              paddingHorizontal: 8,
+              paddingVertical: 3,
+              borderRadius: 999,
+              borderWidth: 1,
+              borderColor: 'rgba(255,255,255,0.55)',
+            }}>
+            {/* Kısaltma her dilde ayrı: SSS / FAQ / ЧаВо */}
+            <Text style={{ color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '800', letterSpacing: 0.3 }}>{c('SSS')}</Text>
+          </Pressable>
+        </Link>
+      )}
       <SesliRehberDugmesi />
       <Link href="/dil" asChild>
-        <Pressable accessibilityRole="button" accessibilityLabel={c('Dil / Language')} hitSlop={8} style={{ paddingHorizontal: 8 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={c('Dil / Language')} hitSlop={8} style={{ paddingHorizontal: 6 }}>
           <Text style={{ fontSize: 20, lineHeight: 24 }}>🌐</Text>
         </Pressable>
       </Link>
       {ayarlarDahil && (
         <Link href="/ayarlar" asChild>
-          <Pressable accessibilityRole="button" accessibilityLabel={c('Ayarlar')} hitSlop={8} style={{ paddingHorizontal: 8 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={c('Ayarlar')} hitSlop={8} style={{ paddingHorizontal: 6 }}>
             <Text style={{ fontSize: 20, lineHeight: 24 }}>⚙️</Text>
           </Pressable>
         </Link>
@@ -119,6 +155,7 @@ function Gezinti() {
   const { dil, okunakli } = useAyarlar();
   const hazir = useContext(YaziTipiHazir);
   const baslikYazisi = hazir && dil !== 'ru' && !okunakli ? { fontFamily: BaslikYazisi.ekstra, fontWeight: 'normal' as const } : { fontWeight: '700' as const };
+  const baslikStili: TextStyle = { color: t.onPrimary, ...baslikYazisi, fontSize: Math.round(17 * olcek) };
   return (
     <ThemeProvider value={koyu ? DarkTheme : DefaultTheme}>
       <StatusBar style="light" />
@@ -131,7 +168,7 @@ function Gezinti() {
               <View style={{ flex: 1, backgroundColor: t.header, backgroundImage: t.headerGradient, boxShadow: t.buttonShadow }} />
             ),
             headerTintColor: t.onPrimary,
-            headerTitleStyle: { color: t.onPrimary, ...baslikYazisi, fontSize: Math.round(17 * olcek) },
+            headerTitle: ({ children }) => <UstBaslik stil={baslikStili}>{children}</UstBaslik>,
             headerRight: () => <UstDugmeler />,
             headerLeft: () => <GeriDugmesi />,
             headerBackVisible: false,
@@ -140,7 +177,18 @@ function Gezinti() {
             // Telefonda ekranlar sağdan kayarak açılır (web'de içerik zaten yumuşakça belirir).
             animation: 'slide_from_right',
           }}>
-          <Stack.Screen name="index" options={{ title: c('Kampüs Sağlık Asistanı'), headerLeft: () => null }} />
+          <Stack.Screen
+            name="index"
+            options={{
+              title: c('Kampüs Sağlık Asistanı'),
+              headerLeft: () => null,
+              headerTitle: ({ children }) => (
+                <UstBaslik stil={baslikStili} geriVar={false}>
+                  {children}
+                </UstBaslik>
+              ),
+            }}
+          />
           <Stack.Screen name="sor" options={{ title: c('Soru Sor') }} />
           <Stack.Screen name="videolar" options={{ title: c('Videolar') }} />
           <Stack.Screen name="duyurular" options={{ title: c('Duyurular') }} />
@@ -151,7 +199,7 @@ function Gezinti() {
           <Stack.Screen name="canta-kontrol" options={{ title: c('Çanta Kontrolü') }} />
           <Stack.Screen name="saglik-karti" options={{ title: c('Sağlık Kartım') }} />
           <Stack.Screen name="saglik-kuruluslari" options={{ title: c('Sağlık Kuruluşları') }} />
-          <Stack.Screen name="sss" options={{ title: c('Sık sorulan sorular') }} />
+          <Stack.Screen name="sss" options={{ title: c('Sık sorulan sorular'), headerRight: () => <UstDugmeler sssDahil={false} /> }} />
           <Stack.Screen name="ayarlar" options={{ title: c('Ayarlar'), headerRight: () => <UstDugmeler ayarlarDahil={false} /> }} />
           <Stack.Screen name="dil" options={{ title: c('Dil'), headerRight: () => null }} />
           <Stack.Screen name="izle" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />

@@ -1,5 +1,7 @@
 // src/components/SesliRehber.tsx
-// Görme engelliler için sesli rehber (yalnızca Türkçe, web). Üst çubuktaki 🔊 düğmesiyle açılır.
+// Görme engelliler için sesli rehber (web). Üst çubuktaki 🔊 düğmesiyle açılır.
+// Okuma seçili dilde yapılır (Türkçe, İngilizce, Almanca, Rusça). Sesli komutlar (🎤) yalnızca Türkçede var;
+// diğer dillerde Komut düğmesi ve Alt+K gösterilmez (komut sözcükleri yalnızca Türkçe yazıldı).
 // - Sayfa açılınca yalnızca sayfanın başlığını söyler (ör. "Kampüs Sağlık Asistanı"); devamını okumaz.
 // - Oku düğmesi / Alt+O / "oku" komutu: ekranda ne yazdığını ve nerede olduğunu okur (üst çubuk / ekran / aşağıda).
 // - Tab tuşuyla bir düğmeye gelince o düğmeyi okur.
@@ -12,7 +14,9 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
 import { ara112 } from '@/lib/acil';
-import { useAyarlar } from '@/lib/ayarlar';
+import { useAyarlar, useCeviri } from '@/lib/ayarlar';
+import type { Dil } from '@/i18n/diller';
+import { c as cevirDisarida } from '@/i18n/diller';
 import { tanimaSinifi } from '@/lib/dikte';
 import { KOMUT_LISTESI, komutuCoz } from '@/lib/sesliKomut';
 import {
@@ -25,19 +29,27 @@ import {
   sustur,
 } from '@/lib/sesliOkuma';
 
-export const REHBER_ACILIS =
+const REHBER_ACILIS =
   'Sesli rehber açıldı. Her sayfa açıldığında sayfanın adını söyleyeceğim. Ekranda ne yazdığını duymak için Oku düğmesine ya da Alt artı O tuşlarına basın. Sesli komut için Komut düğmesine ya da Alt artı K tuşlarına basın. Komutları duymak için yardım deyin.';
+const REHBER_ACILIS_KOMUTSUZ =
+  'Sesli rehber açıldı. Her sayfa açıldığında sayfanın adını söyleyeceğim. Ekranda ne yazdığını duymak için Oku düğmesine ya da Alt artı O tuşlarına basın.';
+
+/** Rehber açılınca söylenen cümle; sesli komut yalnızca Türkçede olduğu için diğer dillerde komutlardan bahsedilmez. */
+export const rehberAcilisi = (dil: Dil) => (dil === 'tr' ? REHBER_ACILIS : cevirDisarida(REHBER_ACILIS_KOMUTSUZ));
 
 export default function SesliRehber() {
   const t = useTheme();
   const router = useRouter();
   const yol = usePathname();
   const { dil, sesli } = useAyarlar();
+  const c = useCeviri();
   const [destek, setDestek] = useState(false);
   const [dinliyor, setDinliyor] = useState(false);
   const [durum, setDurum] = useState('');
   const oncekiYol = useRef(yol);
-  const etkin = destek && sesli && dil === 'tr';
+  const etkin = destek && sesli;
+  // Sesli komut sözcükleri (src/lib/sesliKomut.ts) yalnızca Türkçe.
+  const komutVar = dil === 'tr';
 
   // Destek, sayfa açıldıktan sonra kontrol edilir (web'de sunucu ve tarayıcı çıktısı aynı kalsın diye).
   useEffect(() => {
@@ -127,7 +139,7 @@ export default function SesliRehber() {
       else if (e.altKey && e.code === 'KeyO') {
         e.preventDefault();
         ekraniOku();
-      } else if (e.altKey && e.code === 'KeyK') {
+      } else if (komutVar && e.altKey && e.code === 'KeyK') {
         e.preventDefault();
         komutDinle();
       }
@@ -157,15 +169,17 @@ export default function SesliRehber() {
         </View>
       )}
       <View style={styles.satir}>
-        <Dugme ikon="🔊" yazi="Oku" etiket="Ekranı sesli oku" onPress={ekraniOku} renk={t.primary} />
-        <Dugme ikon="⏹" yazi="Dur" etiket="Okumayı durdur" onPress={sustur} renk="#374151" />
-        <Dugme
-          ikon="🎤"
-          yazi={dinliyor ? 'Dinliyor' : 'Komut'}
-          etiket="Sesli komut ver"
-          onPress={komutDinle}
-          renk={dinliyor ? '#16A34A' : t.primary}
-        />
+        <Dugme ikon="🔊" yazi={c('Oku')} etiket={c('Ekranı sesli oku')} onPress={ekraniOku} renk={t.primary} />
+        <Dugme ikon="⏹" yazi={c('Dur')} etiket={c('Okumayı durdur')} onPress={sustur} renk="#374151" />
+        {komutVar && (
+          <Dugme
+            ikon="🎤"
+            yazi={dinliyor ? 'Dinliyor' : 'Komut'}
+            etiket="Sesli komut ver"
+            onPress={komutDinle}
+            renk={dinliyor ? '#16A34A' : t.primary}
+          />
+        )}
       </View>
     </View>
   );

@@ -26,10 +26,12 @@ export default function Sor() {
   const c = useCeviri();
   const { dil, sesli, sesHizi, sesHiziSec } = useAyarlar();
   const olcek = useYaziOlcegi();
-  // Yanıtı sesli okuma (yalnızca Türkçe, web). Sesli rehber açıksa yanıt gelince kendiliğinden okunur.
+  // Yanıtı sesli okuma (web, her dilde). Sesli rehber açıksa yanıt gelince kendiliğinden okunur.
+  // Asistan çoğu zaman Türkçe yanıt verdiği için: yanıtta Türkçeye özgü harf (ğ, ı, ş, İ) varsa Türkçe sesle okunur,
+  // yoksa seçili dilin sesiyle. Böylece Türkçe yanıt yabancı bir sesle bozuk okunmaz.
   const [okumaVar, setOkumaVar] = useState(false);
   const [okunuyor, setOkunuyor] = useState(false);
-  const sesliOkuGoster = okumaVar && dil === 'tr';
+  const sesliOkuGoster = okumaVar;
   useEffect(() => {
     const id = requestAnimationFrame(() => setOkumaVar(okumaDestegi()));
     return () => {
@@ -42,9 +44,15 @@ export default function Sor() {
   function yanitiOku(metin: string) {
     const no = ++okumaNo.current;
     setOkunuyor(true);
-    konus(['Asistanın yanıtı.', ...cumlelereBol(metin)], () => {
-      if (okumaNo.current === no) setOkunuyor(false);
-    });
+    const yanitDili = /[ğışĞİŞ]/.test(metin) ? 'tr' : dil;
+    const giris = yanitDili === 'tr' ? 'Asistanın yanıtı.' : c('Asistanın yanıtı.');
+    konus(
+      [giris, ...cumlelereBol(metin)],
+      () => {
+        if (okumaNo.current === no) setOkunuyor(false);
+      },
+      yanitDili,
+    );
   }
   function okumayiDurdur() {
     okumaNo.current++;
@@ -208,20 +216,20 @@ export default function Sor() {
                 <Pressable
                   onPress={() => (okunuyor ? okumayiDurdur() : yanitiOku(cevap))}
                   accessibilityRole="button"
-                  accessibilityLabel={okunuyor ? 'Okumayı durdur' : 'Yanıtı sesli oku'}
+                  accessibilityLabel={okunuyor ? c('Okumayı durdur') : c('Yanıtı sesli oku')}
                   style={({ pressed }) => [
                     styles.sesliDugme,
                     { backgroundColor: okunuyor ? t.primary : t.primarySoft, borderColor: t.primaryBorder, opacity: pressed ? 0.8 : 1 },
                   ]}>
                   <ThemedText style={[styles.sesliMetin, { color: okunuyor ? t.onPrimary : t.primaryText }]}>
-                    {okunuyor ? '⏹  Durdur' : '🔊  Sesli oku'}
+                    {okunuyor ? c('⏹  Durdur') : c('🔊  Sesli oku')}
                   </ThemedText>
                 </Pressable>
               )}
             </View>
             {sesliOkuGoster && (
-              <View style={styles.hizlar} accessibilityRole="radiogroup" accessibilityLabel="Okuma hızı">
-                <ThemedText style={[styles.hizEtiket, { color: t.textSecondary }]}>Hız:</ThemedText>
+              <View style={styles.hizlar} accessibilityRole="radiogroup" accessibilityLabel={c('Okuma hızı')}>
+                <ThemedText style={[styles.hizEtiket, { color: t.textSecondary }]}>{c('Hız:')}</ThemedText>
                 {SES_HIZLARI.map((h) => {
                   const secili = sesHizi === h.id;
                   return (
@@ -230,7 +238,7 @@ export default function Sor() {
                       onPress={() => hizSec(h.id)}
                       accessibilityRole="radio"
                       accessibilityState={{ checked: secili }}
-                      accessibilityLabel={`Okuma hızı: ${h.ad}`}
+                      accessibilityLabel={c('Okuma hızı: {ad}', { ad: c(h.ad) })}
                       style={({ pressed }) => [
                         styles.hiz,
                         {
